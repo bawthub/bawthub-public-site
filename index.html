@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BawtHub — Watch the agents work.</title>
-<meta name="description" content="A self-hosted, always-on family of real coding agents you steer by watching them work — every tool call and its result, rendered live. Most agent tools hide the work. BawtHub shows it." />
-<meta property="og:title" content="BawtHub — Watch the agents work." />
-<meta property="og:description" content="Observable agentic development: a self-hosted team of real coding agents you steer by watching, not by firing a message into a black box. Full tool calls and results, live." />
+<title>BawtHub — Watch the agents work. Trace what changed.</title>
+<meta name="description" content="A self-hosted, always-on family of real coding agents you steer while they work — live reasoning, complete tool results, screenshots, changed files, and the final diff." />
+<meta property="og:title" content="BawtHub — Watch the agents work. Trace what changed." />
+<meta property="og:description" content="Observable, traceable agentic development: watch the reasoning, tools, artifacts, and changed files — then steer the active turn before the work lands." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://bawthub.com" />
 <meta name="theme-color" content="#050a13" />
@@ -146,6 +146,7 @@
   .gtile{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#070d18;box-shadow:0 20px 60px rgba(0,0,0,.4);transition:transform .2s,border-color .2s}
   .gtile:hover{transform:translateY(-3px);border-color:var(--line-strong)}
   .gtile img{display:block;width:100%;height:230px;object-fit:cover;object-position:top left}
+  .gtile.launcher img{object-position:center 68%}
   .gtile figcaption{padding:13px 16px;font-size:12.5px;color:var(--muted);font-family:var(--mono);border-top:1px solid var(--line);display:flex;align-items:center;gap:8px}
   .gtile figcaption::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent,var(--cyan));box-shadow:0 0 8px var(--accent,var(--cyan))}
   .phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
@@ -176,6 +177,21 @@
   .wi h4{margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-.015em}
   .wi p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
   .wi p b{color:#dde7f7;font-weight:600}
+
+
+
+  /* TRACEABLE WORK FLOW */
+  .trace{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 0;padding:0;list-style:none}
+  .trace-card{position:relative;padding:24px 22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));min-height:174px}
+  .trace-card::after{content:"→" / "";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0a1322;border:1px solid var(--line-strong);color:var(--cyan);font-family:var(--mono);font-size:13px}
+  .trace-card:last-child::after{display:none}
+  .trace-num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:13px}
+  .trace-card h3{margin:0 0 9px;font-size:18px;letter-spacing:-.01em}
+  .trace-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+  .trace-card p b{color:#dde7f7;font-weight:600}
+  .trace-proof{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px;padding:18px 22px;border-radius:16px;border:1px solid rgba(79,209,255,.24);background:linear-gradient(120deg,rgba(79,209,255,.08),rgba(139,92,246,.05));color:#cdd9eb;font-size:14.5px}
+  .trace-proof b{color:#fff}
+  .trace-proof code{white-space:nowrap;color:var(--cyan);font-size:12px}
 
   /* BOTS ROSTER */
   .bots-intro{margin:0 0 20px;max-width:720px}
@@ -306,6 +322,8 @@
     .split,.split.rev,.why-grid{grid-template-columns:1fr;gap:28px}
     .whatis{grid-template-columns:1fr}
     .phones{grid-template-columns:repeat(3,1fr)}
+    .trace{grid-template-columns:repeat(2,1fr)}
+    .trace-card:nth-child(2)::after{display:none}
     .bet{padding:44px 28px}
   }
   @media(max-width:600px){
@@ -331,6 +349,11 @@
     .step:has(.actor.bot){--accent:var(--cyan)}
     .privnote{flex-direction:column;gap:12px}
     .phones{grid-template-columns:repeat(2,1fr);gap:12px}
+    .trace{grid-template-columns:1fr;gap:26px}
+    .trace-card{min-height:0}
+    .trace-card::after{content:"↓" / "";right:auto;left:22px;top:auto;bottom:-26px;transform:none}
+    .trace-card:nth-child(2)::after{display:grid}
+    .trace-proof{align-items:flex-start;flex-direction:column;gap:8px}
   }
   /* ZOOM AFFORDANCE + LIGHTBOX */
   .shot,.gtile{cursor:zoom-in}
@@ -415,22 +438,37 @@
     decay/supersede, summaries, user profile; per-bot + shared pool).
   - BawtHub frontend: Vite 8 SPA + React 19 + Hono API (TypeScript). NOT
     Next.js anymore (migrated). Zustand store, TanStack Query. Chat, voice
-    (STT/TTS/hotword), 3D avatar, the Relay/Tasks dashboards, Docker/Unraid.
+    (STT/TTS/hotword), Live2D + VRM avatars, Relay/Tasks, Repos, Studio,
+    provider/model administration, Docker/Unraid.
   - Agent bridges: Claude Code SDK, Codex, OpenClaw — Redis-fanout, common
     AgentEvent protocol. Streaming tool calls + results into one UI is THE
-    focal engineering problem and the biggest struggle. Every recent commit
-    is observability work: turn-card metadata (exact time, latency,
+    focal engineering problem and the biggest struggle. The observability
+    surface includes turn-card metadata (exact time, latency,
     token/context, model), +N/-N diff chips on Write/Edit cards, sub-agent
     tool nesting under Agent cards, live-streamed pending questions,
     relay timeline cards, approval-policy gate.
-  - Agent task system: Projects (markdown-defined) → Tasks. Lifecycle:
-    Create → Plan (PM bot refines) → Dispatch (clean context) → Execute
-    (streams progress via REST callbacks) → Review → human sign-off.
-    Agents set REVIEW, only humans mark COMPLETED. MCP tools for
-    tasks/projects + the full memory layer + inter-bot messaging.
+  - Agent task system: Projects (markdown-defined) → Tasks. Dispatch reuses
+    or creates a task-bound background conversation without rotating the
+    user's live chat. Linked turns + changed files roll back into task detail.
+    Agents set REVIEW; only humans mark COMPLETED. Durable inter-bot delivery
+    can steer an active turn or start one safe fallback turn.
+
+  CURRENT DIFFERENTIATOR (2026-08)
+  --------------------------------
+  Observability now extends through the code trail: live reasoning, lossless
+  tool results, screenshots, context/cost, persisted changed files grouped by
+  repository, author + turn + task attribution, full diff workspace, scoped
+  commits, and mid-turn steering. The public story is "watch it work, trace
+  what changed, steer it before it lands."
 
   CHANGELOG
   ---------
+  2026-08-19 — Extended the public story from live observability through the
+               code trail: reasoning, complete results, artifacts, changed-file
+               attribution, mid-turn steering, task-bound conversations, Repos,
+               and scoped commits. Added the prompt-to-patch provenance flow,
+               refreshed supporting surfaces, stack/origin copy, metadata, and
+               the real current launcher capture. No fabricated app UI.
   2026-07-04b — Removed the crafted/fabricated hero tool-call card (Nick:
                "no fake crap in my site"). Hero now shows a REAL
                dev.bawthub.com capture in a browser frame, structured
@@ -469,6 +507,7 @@
     </a>
     <div class="nav-links">
       <a href="#observe">Observability</a>
+      <a href="#provenance">Code trail</a>
       <a href="#team">The team</a>
       <a href="#whatis">What it is</a>
       <a href="#stack">Stack</a>
@@ -488,7 +527,7 @@
     <div>
       <div class="eyebrow"><span class="dot"></span> Self-hosted · Always-on · Still private</div>
       <h1>Watch the agents<br/><span class="accent">actually work.</span></h1>
-      <p class="lede">A self-hosted, always-on family of <b>real coding agents</b> you steer by <b>watching them work</b> — every tool call and its result, live. Not a message fired into a black box.</p>
+      <p class="lede">A self-hosted, always-on family of <b>real coding agents</b> you steer while they work — live reasoning, complete tool results, screenshots, changed files, and the final diff. Not a message fired into a black box.</p>
       <div class="actions">
         <a class="cta" href="https://github.com/zenoran/llm-bawt" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -497,9 +536,9 @@
         <a class="secondary" href="#observe">See it work ↓</a>
       </div>
       <div class="meta-row">
-        <span><b>Full tool calls</b> + results</span>
-        <span><b>A team</b>, one workspace</span>
-        <span><b>Runs 24/7</b> on your box</span>
+        <span><b>Live reasoning</b> + full results</span>
+        <span><b>Changed files</b> + provenance</span>
+        <span><b>Steer mid-turn</b>, no restart</span>
       </div>
     </div>
 
@@ -537,12 +576,12 @@
       </div>
       <div class="vs-col us">
         <h3>BawtHub</h3>
-        <div class="sub">Same guts, made watchable</div>
+        <div class="sub">Same guts, made traceable</div>
         <ul>
           <li><span class="mk">✓</span> <span>Built on the <b>same real harnesses</b> (Claude Code SDK, Codex) — their streams render as <b>tool-type cards</b>, with the chat as the focal point. Nothing collapsed by default.</span></li>
-          <li><span class="mk">✓</span> <span><b>Latency, token cost, model, +/− diff</b> on the same row. The receipts, not a summary — and they're still there to <b>scroll back</b> through later.</span></li>
-          <li><span class="mk">✓</span> <span>Many agents, <b>one board</b> — each turn in its own lane instead of sharing a terminal.</span></li>
-          <li><span class="mk">✓</span> <span>It's <b>your box</b>. Self-hosted, multi-agent, and it keeps working while you're away.</span></li>
+          <li><span class="mk">✓</span> <span><b>Reasoning, complete output, screenshots, context, and cost</b> stay attached to the turn. The receipts, not a summary.</span></li>
+          <li><span class="mk">✓</span> <span>Changed files produced by tracked edit tools stay linked to the <b>turn, conversation, task, and author</b> behind them; the Repos view still shows the rest of the working tree.</span></li>
+          <li><span class="mk">✓</span> <span><b>Interrupt and steer an active turn</b>, then watch it resume with the correction instead of starting over.</span></li>
         </ul>
       </div>
     </div>
@@ -551,8 +590,9 @@
   <!-- OBSERVABILITY RECEIPTS -->
   <section class="section">
     <div class="section-head">
-      <div class="kicker">The guts, on purpose</div>
-      <h2>A tool call is a card. <em>Not a spinner.</em></h2>
+      <div class="kicker">From prompt to patch</div>
+      <h2>The answer is only the last line. <em>The work stays visible.</em></h2>
+      <p class="lede2">Follow reasoning as it streams, inspect complete tool output, open artifacts inline, and watch changed files collect by repository.</p>
     </div>
 
     <div class="split">
@@ -563,11 +603,49 @@
       </div>
       <div class="copy">
         <div class="annots">
-          <div class="annot"><span class="n">tool</span><span><b>Name + backend</b> — <code>Bash</code> via <code>claude code</code>, with a green check when it completes.</span></div>
-          <div class="annot"><span class="n">args</span><span><b>The actual command</b> and its output, verbatim. No "ran a command" abstraction.</span></div>
-          <div class="annot"><span class="n">meta</span><span><b>Exact time · payload size · latency · token count</b> on the row, so cost is never a surprise.</span></div>
+          <div class="annot"><span class="n">think</span><span><b>Live reasoning</b> stays separate from the answer, including resumed bursts after an interruption.</span></div>
+          <div class="annot"><span class="n">tool</span><span><b>The real command and complete result</b> — preview it inline, load the full output, or download it.</span></div>
+          <div class="annot"><span class="n">proof</span><span><b>Screenshots and generated artifacts</b> render where the tool produced them instead of disappearing into a log.</span></div>
+          <div class="annot"><span class="n">meta</span><span><b>Time · latency · model · context · tokens · cost</b> remain attached to the turn.</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- CODE PROVENANCE -->
+  <section class="section" id="provenance">
+    <div class="section-head">
+      <div class="kicker">Code provenance</div>
+      <h2>Changed files stay attached to <em>the work that produced them</em>.</h2>
+      <p class="lede2">The trail does not end when the agent stops typing. Open a turn's persisted diff, inspect the live working tree across repositories, and follow tracked edits back to their conversation, task, and author.</p>
+    </div>
+
+    <ol class="trace" aria-label="Prompt-to-patch provenance flow">
+      <li class="trace-card">
+        <div class="trace-num">01 · turn</div>
+        <h3>Watch the work happen.</h3>
+        <p>Reasoning, tools, results, artifacts, and interventions share one ordered timeline.</p>
+      </li>
+      <li class="trace-card">
+        <div class="trace-num">02 · files</div>
+        <h3>See exactly what moved.</h3>
+        <p>Changed files collect by repository with additions, deletions, and committed state.</p>
+      </li>
+      <li class="trace-card">
+        <div class="trace-num">03 · diff</div>
+        <h3>Open the actual patch.</h3>
+        <p>Compare persisted turn snapshots or inspect the current working tree in the full Repos workspace.</p>
+      </li>
+      <li class="trace-card">
+        <div class="trace-num">04 · commit</div>
+        <h3>Ship only the right slice.</h3>
+        <p>Select related files across the workspace and create one <b>conversation-scoped commit</b>.</p>
+      </li>
+    </ol>
+    <div class="trace-proof">
+      <span><b>One navigable chain for tracked edits:</b> author → conversation → turn → task → repository → diff.</span>
+      <code>prompt → patch → review</code>
     </div>
   </section>
 
@@ -576,14 +654,14 @@
     <div class="section-head">
       <div class="kicker">Agents you define</div>
       <h2>Not a chatbot. A <em>team you shape</em>, sharing one box.</h2>
-      <p class="lede2">Give each agent its own personality, model, voice, and specialty — then edit its behavior on the fly. One filesystem, many agents, working in parallel while you watch the whole board.</p>
+      <p class="lede2">Give each agent its own personality, model, voice, and specialty. One filesystem, many agents, with every active and recent turn visible on the same board.</p>
     </div>
 
     <div class="split rev" style="margin-bottom:40px">
       <div class="copy">
-        <h3>Edit any agent's behavior, live.</h3>
-        <p>Every agent is a system prompt you own. Open the editor, rewrite how it thinks or what it's for, save — the next turn runs the new personality. Model, voice, tools, and agent backend are all yours to set per bot.</p>
-        <p>Tool count, duration, token pressure, model — on every card. A review queue only <b>you</b> approve. Close your laptop; they keep working, <b>24/7</b>, on hardware you own.</p>
+        <h3>One board, many agents.</h3>
+        <p>Relay renders every active and recent turn as a rich chat card: prompt, reasoning, tool activity, duration, context, model, changed files, and linked task. Filter the team, open the full conversation, or steer a working agent directly from its card.</p>
+        <p>Switch between a focused split view and a full-screen live grid. Close your laptop; the team keeps working, <b>24/7</b>, on hardware you own.</p>
       </div>
       <div class="shot">
         <div class="bar"><span></span><span></span><span></span><span class="url">dev.bawthub.com/tasks</span></div>
@@ -676,20 +754,20 @@
   <section class="section" id="surfaces">
     <div class="section-head">
       <div class="kicker">Every surface, same guts</div>
-      <h2>Chat, voice, tasks — <em>one system</em>.</h2>
+      <h2>Chat, voice, tasks, repos, and media — <em>one system</em>.</h2>
     </div>
     <div class="gallery">
       <figure class="gtile" style="--accent:var(--cyan)">
-        <img src="/images/ui-projects.jpg" alt="The BawtHub Projects &amp; Tasks board: 14 projects with color tags, open/done status counts, and assigned bots." loading="lazy" />
-        <figcaption>Tasks · projects, steps, sign-off</figcaption>
+        <img src="/images/ui-projects.jpg" alt="The BawtHub Projects and Tasks board with project status, task counts, and assigned bots." loading="lazy" />
+        <figcaption>Tasks · projects, steps, human sign-off</figcaption>
       </figure>
       <figure class="gtile" style="--accent:var(--violet)">
         <img src="/images/ui-voice.webp" alt="The BawtHub voice interface: a glowing orb with a live transcript and call controls." loading="lazy" />
         <figcaption>Voice · sub-second STT/TTS, hotword</figcaption>
       </figure>
-      <figure class="gtile" style="--accent:var(--teal)">
-        <img src="/images/ui-home.jpg" alt="The BawtHub home launcher: a flip clock and tiles for voice, chat, avatar, tools, docker, tasks." loading="lazy" />
-        <figcaption>Home · the cockpit, self-hosted</figcaption>
+      <figure class="gtile launcher" style="--accent:var(--teal)">
+        <img src="/images/ui-home-2026.webp" alt="The BawtHub home launcher with entry points for its chat, voice, task, repository, media, and system surfaces." loading="lazy" />
+        <figcaption>Home · chat, tasks, repos, studio, self-hosted</figcaption>
       </figure>
       <figure class="gtile" style="--accent:var(--amber)">
         <img src="/images/ui-tables.jpg" alt="A BawtHub chat showing Loopy rendering a rich comparison table — Harness plan mode vs. Task system — with inline code, emoji markers, and structured analysis." loading="lazy" />
@@ -850,7 +928,7 @@
     <div class="section-head">
       <div class="kicker">Agent task system</div>
       <h2>Plan, dispatch, <em>review</em>.</h2>
-      <p class="lede2">An agent refines the plan, a bot executes it in clean context, you sign off. Agents mark work for review — <b>only you mark it done</b>.</p>
+      <p class="lede2">Dispatch work into a task-bound conversation without disturbing the chat you are using. Every linked turn and changed file rolls back into task detail for review — <b>only you mark it done</b>.</p>
     </div>
 
     <div class="flow">
@@ -869,19 +947,19 @@
       <div class="step">
         <div class="num">03</div>
         <h4>Dispatch</h4>
-        <p>Plan goes to a bot in a <b>clean context</b> — only the project markdown and the task plan.</p>
+        <p>Reuse or create a <b>task-bound background conversation</b> without rotating the user's active chat.</p>
         <span class="actor bot">Bot</span>
       </div>
       <div class="step">
         <div class="num">04</div>
         <h4>Execute</h4>
-        <p>Bot works the steps, streaming every tool call + result to the Relay via REST callbacks.</p>
+        <p>Turns, tools, inter-bot handoffs, and changed files remain linked to the work.</p>
         <span class="actor bot">Bot</span>
       </div>
       <div class="step">
         <div class="num">05</div>
         <h4>Sign off</h4>
-        <p>You approve or send it back. Revision rounds keep the same context. Done means done.</p>
+        <p>Inspect the conversations and diffs, reply with changes, then approve. Done means done.</p>
         <span class="actor human">Human</span>
       </div>
     </div>
@@ -916,14 +994,14 @@
   <!-- FEATURES (demoted) -->
   <section class="section" id="features">
     <div class="section-head">
-      <div class="kicker">Also true, just not the headline</div>
-      <h2>Real features, <em>demoted on purpose</em>.</h2>
+      <div class="kicker">Supporting surfaces</div>
+      <h2>One system, <em>more ways into it</em>.</h2>
     </div>
     <div class="feat">
       <div class="fcard c1">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
         <h4>One conversation, every device</h4>
-        <p>Web, voice, CLI — same session. Type in the browser, continue in the terminal.</p>
+        <p>The same bot, history, and persistent work trail across web, voice, and CLI surfaces.</p>
       </div>
       <div class="fcard c2">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 3 2 5 2 7h10c0-2 2-4 2-7a7 7 0 0 0-7-7z"/><path d="M9 20h6"/></svg></div>
@@ -932,8 +1010,23 @@
       </div>
       <div class="fcard c3">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M7 6v12M17 6v12M2 10v4M22 10v4"/></svg></div>
-        <h4>Sub-second voice</h4>
-        <p>Low-latency STT/TTS, hotword, a 3D avatar. Talk to any bot; it talks back.</p>
+        <h4>Voice, speech, and avatars</h4>
+        <p>Low-latency STT/TTS, long-form downloadable speech, hotword, and 2D Live2D or 3D VRM avatars.</p>
+      </div>
+      <div class="fcard c1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+        <h4>Durable conversations</h4>
+        <p>Search per-bot threads, pin chat beside another page, or run two agents side by side. Dropped streams recover.</p>
+      </div>
+      <div class="fcard c2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4Z"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></div>
+        <h4>Switchable personas</h4>
+        <p>Change a bot's live behavior without replacing its identity, history, model route, voice, or tools.</p>
+      </div>
+      <div class="fcard c3">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 15 3-3 2 2 3-4 2 3"/></svg></div>
+        <h4>Image, video, and speech studios</h4>
+        <p>Compare image providers, create with references, generate video, or render and download long-form speech.</p>
       </div>
     </div>
   </section>
@@ -949,7 +1042,7 @@
     <div class="section-head">
       <div class="kicker">Origin</div>
       <h2>It started as a <em>CLI</em>.</h2>
-      <p class="lede2">From a one-line shell command to a team of agents you watch build software. Same core API the whole way.</p>
+      <p class="lede2">From a one-line shell command to a team whose work stays visible from prompt to patch. Same core API the whole way.</p>
     </div>
 
     <div class="timeline">
@@ -983,6 +1076,11 @@
         <h4>Make the work the surface.</h4>
         <p>The Relay: live turn metadata, <b>+/− diff chips</b>, nested sub-agent tools, streamed approvals. The crown jewel — <b>you watch the agents work.</b></p>
       </div>
+      <div class="tl-item a1">
+        <div class="tl-era">v6 · traceable agent work</div>
+        <h4>Connect the prompt to the patch.</h4>
+        <p>Conversations, tasks, turns, authors, and changed files form one navigable trail. The work is not only observable — <b>it is attributable.</b></p>
+      </div>
     </div>
   </section>
 
@@ -998,7 +1096,7 @@
   <!-- FOOTER -->
   <div class="footer">
     <div class="f-disc">Not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI, xAI, Google, Docker, PostgreSQL, Redis, or any other company or service referenced here. All product names, logos, and trademarks are the property of their respective owners, used here only to identify the tools this project integrates.</div>
-    <div>BawtHub · observable agentic development</div>
+    <div>BawtHub · observable, traceable agentic development</div>
     <div class="f-links">
       <a href="https://github.com/zenoran/llm-bawt" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
