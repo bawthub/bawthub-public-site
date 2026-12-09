@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BawtHub — Watch the agents work. Trace what changed.</title>
-<meta name="description" content="A self-hosted, always-on family of real coding agents you steer while they work — live reasoning, complete tool results, screenshots, changed files, and the final diff." />
-<meta property="og:title" content="BawtHub — Watch the agents work. Trace what changed." />
+<title>BawtHub — Your own bot team, one command away.</title>
+<meta name="description" content="Install with one command on macOS or Linux. A self-hosted, always-on family of real coding agents you steer while they work — live reasoning, complete tool results, screenshots, changed files, and the final diff." />
+<meta property="og:title" content="BawtHub — Your own bot team, one command away." />
 <meta property="og:description" content="Observable, traceable agentic development: watch the reasoning, tools, artifacts, and changed files — then steer the active turn before the work lands." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://bawthub.com" />
@@ -377,6 +377,91 @@
     *{animation:none!important;scroll-behavior:auto}
     .lb,.lb-stage{transition:none}
   }
+  /* TASK-2953: installer hero */
+  h1.h1-install{font-size:clamp(38px,4.9vw,62px);line-height:1}
+  .install{margin:0 0 18px;border:1px solid var(--line-strong);border-radius:14px;background:#060d19;box-shadow:0 0 0 1px rgba(79,209,255,.08),0 18px 40px rgba(0,0,0,.35);overflow:hidden;max-width:640px}
+  .install-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .install pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 ui-monospace,"SF Mono",Menlo,monospace;color:#dff3ff;white-space:pre-wrap;word-break:break-all}
+  .install .pr{color:var(--cyan);margin-right:8px;user-select:none}
+  .copy{font:600 12px/1 inherit;font-family:inherit;padding:7px 12px;border-radius:999px;border:1px solid rgba(79,209,255,.45);background:rgba(79,209,255,.12);color:#e8f8ff;cursor:pointer}
+  .copy:hover{background:rgba(79,209,255,.22)}
+  .copy.done{border-color:var(--green);color:var(--green);background:rgba(101,232,155,.12)}
+  .install-steps{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:7px;max-width:640px;counter-reset:st}
+  .install-steps li{counter-increment:st;position:relative;padding-left:30px;color:var(--muted);font-size:14.5px;line-height:1.5}
+  .install-steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:rgba(139,92,246,.22);color:#d9ccff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+  .install-steps b{color:var(--text)}
+  .install-steps code,.cx-notes code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.92em;color:#cfe9ff;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px}
+
+  /* TASK-2953: shared visual controls */
+  .viz .pa,.viz .cx{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:22px}
+  .pa-controls{display:flex;flex-wrap:wrap;gap:14px 26px;margin-bottom:22px}
+  .ctl{display:flex;flex-direction:column;gap:7px}
+  .ctl-l{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
+  .seg,.chips{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button,.chips button{font:500 13.5px/1 inherit;font-family:inherit;padding:9px 13px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer;min-height:36px;transition:all .15s}
+  .seg button[aria-pressed="true"]{background:rgba(79,209,255,.16);border-color:rgba(79,209,255,.6);color:#fff}
+  .chips button{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .chips button[aria-pressed="true"]{background:rgba(139,92,246,.22);border-color:rgba(139,92,246,.75);color:#fff}
+  .pa[data-type="chat"] .ctl-tags{opacity:.35;pointer-events:none}
+  .cx[data-type="chat"] .ctl-sess{opacity:.35;pointer-events:none}
+  .out-head{display:flex;justify-content:space-between;font:12px ui-monospace,"SF Mono",Menlo,monospace;color:var(--dim);margin-bottom:10px;text-transform:lowercase}
+
+  /* prompt assembly */
+  .pa-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
+  .src-group{margin-bottom:18px}
+  .src-group h4{margin:0 0 10px;font-size:14px;color:var(--text);font-weight:600}
+  .tagcards{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .tagcards li{border:1px dashed var(--line-strong);border-radius:12px;padding:10px 12px;display:grid;gap:3px;opacity:.45;transition:all .25s}
+  .tagcards li.on{opacity:1;border-style:solid;border-color:rgba(139,92,246,.7);background:rgba(139,92,246,.10)}
+  .tagcards b{font-family:ui-monospace,"SF Mono",Menlo,monospace;color:#e5dcff;font-size:13px}
+  .tagcards span{color:var(--muted);font-size:13.5px}
+  .tagcards em{font-style:normal;color:var(--teal);font-size:12.5px;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .rules{margin:0;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .rules b{color:var(--text)}
+  .src-note{margin:10px 0 0;color:var(--amber);font-size:13px;display:none}
+  .pa[data-type="chat"] .src-note{display:block}
+  .pa-out{border:1px solid var(--line-strong);border-radius:16px;background:#060d19;padding:14px}
+  .layers{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .layers li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;border-left:3px solid var(--c,var(--cyan));background:rgba(255,255,255,.035);border-radius:8px;padding:9px 12px;font-size:13.5px;transition:opacity .3s,transform .3s}
+  .layers li b{color:#fff;font-weight:600;white-space:nowrap}
+  .layers li span{color:var(--muted)}
+  .layers li.off{display:none}
+  .layers li.pop{animation:pop .45s ease both}
+  @keyframes pop{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+  .l-run{--c:var(--dim)} .l-prof{--c:var(--sky)} .l-base{--c:var(--cyan)} .l-mem{--c:var(--pink)} .l-tool{--c:var(--orange)}
+  .l-glob{--c:var(--violet)} .l-tag{--c:#a78bfa} .l-skill{--c:var(--teal)} .l-wm{--c:var(--gold)} .l-voice{--c:var(--green)} .l-harn{--c:#64748b}
+  .layers .dyn-tags i,.layers .dyn-skills i{font-style:normal;font-family:ui-monospace,"SF Mono",Menlo,monospace;color:#e5dcff}
+  .layers .dyn-skills i{color:var(--teal)}
+  .msg-prefix{margin-top:10px;padding:9px 12px;border-radius:8px;border:1px dashed rgba(101,232,155,.5);color:var(--muted);font-size:13px}
+  .msg-prefix b{color:var(--green)}
+  .msg-prefix.off{display:none}
+
+  /* context window */
+  .cx-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+  .cx-window{border:1px solid var(--line-strong);border-radius:16px;background:#060d19;padding:14px;display:grid;gap:6px}
+  .cx-seg{border-radius:10px;padding:10px 12px;display:grid;gap:2px;font-size:13.5px;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);min-height:var(--h,44px);align-content:start;transition:min-height .35s}
+  .cx-seg b{color:#fff;font-weight:600}
+  .cx-seg span{color:var(--muted)}
+  .cx-seg.off{display:none}
+  .cx-seg.pop{animation:pop .45s ease both}
+  .s-sys{--c:var(--cyan)} .s-sum{--c:var(--violet);--h:60px} .s-rec{--c:var(--sky);--h:96px} .s-ses{--c:var(--teal);--h:110px} .s-tool{--c:var(--orange)} .s-now{--c:var(--green)}
+  .cx-empty{display:none;color:var(--amber);font-size:13px;padding:4px 2px}
+  .cx.empty .cx-empty{display:block}
+  .cx-notes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .cx-notes li{color:var(--muted);font-size:14.5px;line-height:1.55}
+  .cx-notes b{color:var(--text)}
+
+  @media(max-width:900px){
+    .pa-grid,.cx-grid{grid-template-columns:1fr}
+    .pa-out{order:-1}
+  }
+  @media(max-width:600px){
+    .viz .pa,.viz .cx{padding:14px;border-radius:16px}
+    .pa-controls{gap:12px}
+    .layers li{grid-template-columns:1fr}
+    .layers li b{white-space:normal}
+    .install pre{font-size:12.5px}
+  }
 </style>
 </head>
 <body class="noise grid-bg">
@@ -506,6 +591,9 @@
       <span>BawtHub</span>
     </a>
     <div class="nav-links">
+      <a href="#install">Install</a>
+      <a href="#prompt">Prompts</a>
+      <a href="#context">Context</a>
       <a href="#observe">Observability</a>
       <a href="#provenance">Code trail</a>
       <a href="#team">The team</a>
@@ -526,18 +614,28 @@
   <section class="hero">
     <div>
       <div class="eyebrow"><span class="dot"></span> Self-hosted · Always-on · Source-available</div>
-      <h1>Watch the agents<br/><span class="accent">actually work.</span></h1>
-      <p class="lede">A self-hosted, always-on family of <b>real coding agents</b> you steer while they work — live reasoning, complete tool results, screenshots, changed files, and the final diff. Not a message fired into a black box.</p>
+      <h1 class="h1-install">Your own bot team,<br/><span class="accent">one command away.</span></h1>
+      <p class="lede">A self-hosted, always-on family of <b>chat bots and real coding agents</b> you can watch and steer while they work. Paste one line on a Mac or Linux box with Docker, and the installer does the rest.</p>
+      <div class="install" id="install">
+        <div class="install-bar"><span>Terminal · macOS or Linux</span><button type="button" class="copy" data-copy="curl -fsSL https://github.com/bawthub/bawthub/releases/latest/download/install.sh | bash" aria-label="Copy the install command">Copy</button></div>
+        <pre><code><span class="pr">$</span> curl -fsSL https://github.com/bawthub/bawthub/releases/latest/download/install.sh | bash</code></pre>
+      </div>
+      <ol class="install-steps">
+        <li><b>Checks</b> Docker, Compose, git and curl, and tells you the exact fix if one is missing.</li>
+        <li><b>Downloads</b> the latest signed release and writes your settings file once.</li>
+        <li><b>Starts</b> the app, the bot backend, the database and the agent bridge from pinned images.</li>
+        <li><b>Prints</b> the address of your setup page. Run it again with <code>update</code> on the end to upgrade.</li>
+      </ol>
       <div class="actions">
         <a class="cta" href="https://github.com/bawthub/llm-bawt" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           View on GitHub
         </a>
-        <a class="secondary" href="#observe">See it work ↓</a>
+        <a class="secondary" href="#prompt">How a bot's prompt is built ↓</a>
       </div>
       <div class="meta-row">
+        <span><b>One line</b> to install</span>
         <span><b>Live reasoning</b> + full results</span>
-        <span><b>Changed files</b> + provenance</span>
         <span><b>Steer mid-turn</b>, no restart</span>
       </div>
     </div>
@@ -554,6 +652,113 @@
         <source src="/videos/turn-view.mp4"  type="video/mp4" />
       </video>
       <div class="shot-tag">live turn · app.bawthub.com</div>
+    </div>
+  </section>
+
+  <!-- PROMPT ASSEMBLY (TASK-2953): mirrors llm-bawt's PromptBuilder order,
+       the agent bridge layers, tag context and the skills resolver. -->
+  <section class="section viz" id="prompt">
+    <div class="section-head">
+      <div class="kicker">How a bot is put together</div>
+      <h2>Every system prompt is <em>assembled, not written.</em></h2>
+      <p class="lede2">A bot's instructions are built fresh from many small pieces. Each one is included only when it applies: the bot's type, the <b>tags</b> it carries, the <b>skills</b> those tags pull in, its memory and the mode you're talking in. Change a tag and every bot carrying it changes with it.</p>
+    </div>
+
+    <div class="pa" data-type="agent">
+      <div class="pa-controls" role="group" aria-label="Choose a bot to assemble">
+        <div class="ctl"><span class="ctl-l">Bot type</span>
+          <div class="seg" data-ctl="type"><button type="button" data-v="agent" aria-pressed="true">Agent</button><button type="button" data-v="chat" aria-pressed="false">Chat bot</button></div>
+        </div>
+        <div class="ctl ctl-tags"><span class="ctl-l">Tags on this bot</span>
+          <div class="chips" data-ctl="tags"><button type="button" data-v="coder" aria-pressed="true">coder</button><button type="button" data-v="reviewer" aria-pressed="false">reviewer</button><button type="button" data-v="coordinator" aria-pressed="false">coordinator</button></div>
+        </div>
+        <div class="ctl"><span class="ctl-l">Mode</span>
+          <div class="seg" data-ctl="voice"><button type="button" data-v="text" aria-pressed="true">Typing</button><button type="button" data-v="voice" aria-pressed="false">Voice</button></div>
+        </div>
+      </div>
+
+      <div class="pa-grid">
+        <div class="pa-sources">
+          <div class="src-group"><h4>Tags group instructions and skills</h4>
+            <ul class="tagcards">
+              <li data-tag="coder"><b>coder</b><span>“Implement, test, commit.”</span><em>injects git-workflow</em></li>
+              <li data-tag="reviewer"><b>reviewer</b><span>“Review against the real scope.”</span><em>injects code-review · hides deploy-ops</em></li>
+              <li data-tag="coordinator"><b>coordinator</b><span>“Keep work moving.”</span><em>injects task-board</em></li>
+            </ul>
+          </div>
+          <div class="src-group"><h4>Skill rules, most specific wins</h4>
+            <ol class="rules">
+              <li><b>This bot</b> beats its tags</li>
+              <li><b>Its tags</b> beat “all bots”; across tags, <i>hide</i> &gt; <i>inject</i> &gt; <i>available</i></li>
+              <li><b>All bots</b>: every skill available, loaded on demand</li>
+            </ol>
+            <p class="src-note" data-show="chat">Chat bots don't run a coding harness, so skills don't apply to them.</p>
+          </div>
+        </div>
+
+        <div class="pa-out" aria-live="polite">
+          <div class="out-head"><span>system prompt</span><span class="out-count"></span></div>
+          <ol class="layers">
+            <li data-when="agent" class="l-run"><b>Runtime block</b><span>which model is actually answering</span></li>
+            <li data-when="always" class="l-prof"><b>About the user</b><span>profile facts and preferences</span></li>
+            <li data-when="always" class="l-prof"><b>Developed traits</b><span>what this bot has learned about itself</span></li>
+            <li data-when="always" class="l-base"><b>Base prompt or persona</b><span>the bot's own voice; a persona swaps it without editing it</span></li>
+            <li data-when="chat" class="l-mem"><b>Memory digest</b><span>recent moments recalled for this conversation</span></li>
+            <li data-when="chat" class="l-tool"><b>Tool instructions</b><span>in the format this model understands</span></li>
+            <li data-when="always" class="l-glob"><b>Shared instructions</b><span>one house-wide block every bot of this type inherits</span></li>
+            <li data-when="agent" class="l-tag"><b>Your tags and the team</b><span class="dyn-tags"></span></li>
+            <li data-when="agent skills" class="l-skill"><b>Injected skills</b><span class="dyn-skills"></span></li>
+            <li data-when="agent" class="l-wm"><b>Working memory</b><span>the bot's own short to-do list</span></li>
+            <li data-when="chat voice" class="l-voice"><b>Spoken-output rules</b><span>short sentences, nothing that can't be read aloud</span></li>
+            <li data-when="agent" class="l-run"><b>Tool context</b><span>who the bot is when it calls shared tools</span></li>
+            <li data-when="agent" class="l-harn"><b>Harness prompt</b><span>the coding harness's own tools and skill list</span></li>
+          </ol>
+          <div class="msg-prefix" data-when="agent voice"><b>+ on your message:</b> a voice-mode note rides on the message, not the system prompt, so the cached prompt stays byte-identical.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEXT / CONTINUITY (TASK-2953): mirrors history_scope, the token
+       budget, rolling summaries and the agent session seed. -->
+  <section class="section viz" id="context">
+    <div class="section-head">
+      <div class="kicker">Continuity</div>
+      <h2>What the model sees, <em>and where it came from.</em></h2>
+      <p class="lede2">The prompt is only the top of the context window. Below it, conversation is carried forward by your settings: <b>recent messages</b>, <b>rolling summaries</b> of older talk, or both, trimmed to fit the model. Chat bots rebuild this every turn. Agents keep their own running session and are seeded once when it starts fresh.</p>
+    </div>
+
+    <div class="cx" data-type="chat" data-scope="both" data-sess="warm">
+      <div class="pa-controls" role="group" aria-label="Context settings">
+        <div class="ctl"><span class="ctl-l">Bot type</span>
+          <div class="seg" data-ctl="type"><button type="button" data-v="chat" aria-pressed="true">Chat bot</button><button type="button" data-v="agent" aria-pressed="false">Agent</button></div>
+        </div>
+        <div class="ctl"><span class="ctl-l">History setting</span>
+          <div class="seg seg-wrap" data-ctl="scope"><button type="button" data-v="both" aria-pressed="true">Recent + summaries</button><button type="button" data-v="recent" aria-pressed="false">Recent only</button><button type="button" data-v="sum" aria-pressed="false">Summaries only</button><button type="button" data-v="none" aria-pressed="false">Nothing</button></div>
+        </div>
+        <div class="ctl ctl-sess"><span class="ctl-l">Agent session</span>
+          <div class="seg" data-ctl="sess"><button type="button" data-v="warm" aria-pressed="true">Continuing</button><button type="button" data-v="fresh" aria-pressed="false">Fresh (/new or idle reset)</button></div>
+        </div>
+      </div>
+
+      <div class="cx-grid">
+        <div class="cx-window" aria-live="polite">
+          <div class="out-head"><span>context window</span><span class="cx-fill"></span></div>
+          <div class="cx-seg s-sys" data-k="sys"><b>System prompt</b><span>assembled above</span></div>
+          <div class="cx-seg s-sum" data-k="sum"><b>Rolling summaries</b><span class="why"></span></div>
+          <div class="cx-seg s-rec" data-k="rec"><b>Recent messages</b><span class="why"></span></div>
+          <div class="cx-seg s-ses" data-k="ses"><b>Resumed session</b><span>the agent's own running transcript, replayed by its harness</span></div>
+          <div class="cx-seg s-tool" data-k="tool"><b>Recalled on demand</b><span>memory search, older messages and the task board, pulled in by tool calls only when the bot asks</span></div>
+          <div class="cx-seg s-now" data-k="now"><b>Your message</b><span>plus attachments and any mode note</span></div>
+          <div class="cx-empty">Nothing carried over: the bot starts from its prompt alone.</div>
+        </div>
+        <ul class="cx-notes">
+          <li><b>Token budget.</b> Recent messages fill what's left after the prompt, newest first; the oldest drop off.</li>
+          <li><b>Summaries.</b> Once recent talk passes a size limit, older sessions fold into compact summaries in the background, so a long relationship fits in a small window.</li>
+          <li><b>Fresh agent sessions.</b> After <code>/new</code>, or when a long-idle session is reset to keep it lean, the new session is seeded with the same history setting, then continues on its own.</li>
+          <li><b>Same history everywhere.</b> Chat, voice and the phone all read one stored conversation, whichever provider is behind the bot.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -1117,6 +1322,78 @@
   </div>
 </div>
 <script>
+// TASK-2953: install copy button and the two interactive diagrams.
+(function(){
+  document.querySelectorAll('.copy[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      var done = function(){ btn.textContent='Copied'; btn.classList.add('done'); setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('done'); }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function(){});
+    });
+  });
+
+  function wire(root, render){
+    root.querySelectorAll('[data-ctl]').forEach(function(group){
+      var multi = group.classList.contains('chips');
+      group.addEventListener('click', function(e){
+        var b = e.target.closest('button'); if (!b) return;
+        if (multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        else group.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+        render(true);
+      });
+    });
+    render(false);
+  }
+  function val(root, name){ var b = root.querySelector('[data-ctl="'+name+'"] [aria-pressed="true"]'); return b ? b.getAttribute('data-v') : null; }
+  function vals(root, name){ return Array.prototype.map.call(root.querySelectorAll('[data-ctl="'+name+'"] [aria-pressed="true"]'), function(b){ return b.getAttribute('data-v'); }); }
+  function show(el, on, animate){
+    var was = !el.classList.contains('off');
+    el.classList.toggle('off', !on);
+    if (on && animate && !was){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  }
+
+  // Skills each tag pulls in, and resolution across tags: hide > inject > available.
+  var TAG_SKILLS = { coder: { inject: ['git-workflow'] }, reviewer: { inject: ['code-review'], hide: ['deploy-ops'] }, coordinator: { inject: ['task-board'] } };
+  var pa = document.querySelector('.pa');
+  if (pa) wire(pa, function(animate){
+    var type = val(pa, 'type'), voice = val(pa, 'voice') === 'voice', tags = vals(pa, 'tags');
+    pa.setAttribute('data-type', type);
+    var hidden = {}, injected = [];
+    if (type === 'agent') tags.forEach(function(t){ (TAG_SKILLS[t].hide || []).forEach(function(s){ hidden[s] = 1; }); });
+    if (type === 'agent') tags.forEach(function(t){ (TAG_SKILLS[t].inject || []).forEach(function(s){ if (!hidden[s] && injected.indexOf(s) < 0) injected.push(s); }); });
+    pa.querySelectorAll('.tagcards li').forEach(function(li){ li.classList.toggle('on', type === 'agent' && tags.indexOf(li.getAttribute('data-tag')) >= 0); });
+    pa.querySelector('.dyn-tags').innerHTML = tags.length
+      ? 'instructions from <i>' + tags.join('</i>, <i>') + '</i>, plus who else holds which tag'
+      : 'no tags: just the team roster';
+    var hid = Object.keys(hidden);
+    pa.querySelector('.dyn-skills').innerHTML = (injected.length ? 'full text of <i>' + injected.join('</i>, <i>') + '</i>' : '')
+      + (hid.length ? '; <i>' + hid.join('</i>, <i>') + '</i> hidden' : '');
+    var ok = { always: true, agent: type === 'agent', chat: type === 'chat', voice: voice, skills: type === 'agent' && injected.length > 0 };
+    var count = 0;
+    pa.querySelectorAll('.layers li, .msg-prefix').forEach(function(el){
+      var on = el.getAttribute('data-when').split(' ').every(function(w){ return ok[w]; });
+      show(el, on, animate);
+      if (on && el.tagName === 'LI') count++;
+    });
+    pa.querySelector('.out-count').textContent = count + ' sections';
+  });
+
+  var cx = document.querySelector('.cx');
+  if (cx) wire(cx, function(animate){
+    var type = val(cx, 'type'), scope = val(cx, 'scope'), fresh = val(cx, 'sess') === 'fresh';
+    cx.setAttribute('data-type', type);
+    var recent = scope === 'both' || scope === 'recent', sums = scope === 'both' || scope === 'sum';
+    var seeded = type === 'chat' || fresh;   // chat rebuilds every turn; an agent is seeded only when its session starts
+    var on = { sys: true, sum: sums && seeded, rec: recent && seeded, ses: type === 'agent' && !fresh, tool: true, now: true };
+    var why = type === 'chat' ? 'reloaded from the database on every turn' : 'seeded once into the fresh session';
+    cx.querySelectorAll('.cx-seg').forEach(function(el){ show(el, on[el.getAttribute('data-k')], animate); });
+    cx.querySelector('.s-sum .why').textContent = 'older sessions, folded in the background; ' + why;
+    cx.querySelector('.s-rec .why').textContent = 'newest kept, oldest trimmed to the token budget; ' + why;
+    cx.classList.toggle('empty', !on.sum && !on.rec && !on.ses);
+    var parts = (on.sum ? 1 : 0) + (on.rec ? 2 : 0) + (on.ses ? 3 : 0);
+    cx.querySelector('.cx-fill').textContent = ['light', 'light', 'medium', 'full', 'full', 'full', 'full'][parts] + ' window';
+  });
+})();
 (function(){
   var lb=document.getElementById('lb'),frame=document.getElementById('lbFrame'),
       closeBtn=document.getElementById('lbClose'),lastFocus=null;
