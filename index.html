@@ -383,9 +383,9 @@
   .install-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);font-family:ui-monospace,"SF Mono",Menlo,monospace}
   .install pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 ui-monospace,"SF Mono",Menlo,monospace;color:#dff3ff;white-space:pre-wrap;word-break:break-all}
   .install .pr{color:var(--cyan);margin-right:8px;user-select:none}
-  .copy{font:600 12px/1 inherit;font-family:inherit;padding:7px 12px;border-radius:999px;border:1px solid rgba(79,209,255,.45);background:rgba(79,209,255,.12);color:#e8f8ff;cursor:pointer}
-  .copy:hover{background:rgba(79,209,255,.22)}
-  .copy.done{border-color:var(--green);color:var(--green);background:rgba(101,232,155,.12)}
+  .copy[data-copy]{font:600 12px/1 inherit;font-family:inherit;padding:7px 12px;border-radius:999px;border:1px solid rgba(79,209,255,.45);background:rgba(79,209,255,.12);color:#e8f8ff;cursor:pointer}
+  .copy[data-copy]:hover{background:rgba(79,209,255,.22)}
+  .copy[data-copy].done{border-color:var(--green);color:var(--green);background:rgba(101,232,155,.12)}
   .install-steps{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:7px;max-width:640px;counter-reset:st}
   .install-steps li{counter-increment:st;position:relative;padding-left:30px;color:var(--muted);font-size:14.5px;line-height:1.5}
   .install-steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:rgba(139,92,246,.22);color:#d9ccff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
@@ -404,6 +404,9 @@
   .chips button[aria-pressed="true"]{background:rgba(139,92,246,.22);border-color:rgba(139,92,246,.75);color:#fff}
   .pa[data-type="chat"] .ctl-tags{opacity:.35;pointer-events:none}
   .cx[data-type="chat"] .ctl-sess{opacity:.35;pointer-events:none}
+  .cx.scope-idle .ctl-scope .seg{opacity:.35;pointer-events:none}
+  .ctl-hint{display:none;color:var(--amber);font-size:12.5px;margin-top:6px}
+  .cx.scope-idle .ctl-hint{display:block}
   .out-head{display:flex;justify-content:space-between;font:12px ui-monospace,"SF Mono",Menlo,monospace;color:var(--dim);margin-bottom:10px;text-transform:lowercase}
 
   /* prompt assembly */
@@ -734,8 +737,9 @@
         <div class="ctl"><span class="ctl-l">Bot type</span>
           <div class="seg" data-ctl="type"><button type="button" data-v="chat" aria-pressed="true">Chat bot</button><button type="button" data-v="agent" aria-pressed="false">Agent</button></div>
         </div>
-        <div class="ctl"><span class="ctl-l">History setting</span>
+        <div class="ctl ctl-scope"><span class="ctl-l">History setting</span>
           <div class="seg seg-wrap" data-ctl="scope"><button type="button" data-v="both" aria-pressed="true">Recent + summaries</button><button type="button" data-v="recent" aria-pressed="false">Recent only</button><button type="button" data-v="sum" aria-pressed="false">Summaries only</button><button type="button" data-v="none" aria-pressed="false">Nothing</button></div>
+          <div class="ctl-hint">A continuing agent already has its own session, so this only applies when it starts fresh.</div>
         </div>
         <div class="ctl ctl-sess"><span class="ctl-l">Agent session</span>
           <div class="seg" data-ctl="sess"><button type="button" data-v="warm" aria-pressed="true">Continuing</button><button type="button" data-v="fresh" aria-pressed="false">Fresh (/new or idle reset)</button></div>
@@ -1392,6 +1396,7 @@
     cx.querySelector('.s-sum .why').textContent = 'older sessions, folded in the background; ' + why;
     cx.querySelector('.s-rec .why').textContent = 'newest kept, oldest trimmed to the token budget; ' + why;
     cx.classList.toggle('empty', !on.sum && !on.rec && !on.ses);
+    cx.classList.toggle('scope-idle', !seeded);
     var parts = (on.sum ? 1 : 0) + (on.rec ? 2 : 0) + (on.ses ? 3 : 0);
     cx.querySelector('.cx-fill').textContent = ['light', 'light', 'medium', 'full', 'full', 'full', 'full'][parts] + ' window';
   });
