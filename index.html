@@ -705,8 +705,8 @@
           </div>
         </div>
 
-        <div class="pa-out" aria-live="polite">
-          <div class="ctx-head"><h3>System prompt</h3><span class="ctx-total"></span></div>
+        <div class="pa-out">
+          <div class="ctx-head"><h3>System prompt</h3><span class="ctx-total" aria-live="polite"></span></div>
           <div class="ctx-bar" aria-hidden="true"></div>
           <ol class="layers">
             <li data-when="agent" class="l-run" data-tok="120"><b>Runtime block</b><span>which model is actually answering</span></li>
@@ -753,10 +753,10 @@
       </div>
 
       <div class="cx-grid">
-        <div class="cx-window" aria-live="polite">
-          <div class="ctx-head"><h3>In the context</h3><span class="ctx-total"></span></div>
+        <div class="cx-window">
+          <div class="ctx-head"><h3>In the context</h3><span class="ctx-total" aria-live="polite"></span></div>
           <div class="ctx-bar" aria-hidden="true"></div>
-          <div class="cx-seg s-sys" data-k="sys" data-tok="0"><b>System prompt</b><span>assembled above, sized to the bot you picked</span></div>
+          <div class="cx-seg s-sys" data-k="sys" data-tok="0"><b>System prompt</b><span>the prompt you assembled above</span></div>
           <div class="cx-seg s-sum" data-k="sum" data-tok="2500"><b>Rolling summaries</b><span class="why"></span></div>
           <div class="cx-seg s-rec" data-k="rec" data-tok="14000"><b>Recent messages</b><span class="why"></span></div>
           <div class="cx-seg s-ses" data-k="ses" data-tok="38000"><b>Resumed session</b><span>the agent's own running transcript, replayed by its harness</span></div>
@@ -1381,6 +1381,7 @@
 
   // Skills each tag pulls in, and resolution across tags: hide > inject > available.
   var TAG_SKILLS = { coder: { inject: ['git-workflow'] }, reviewer: { inject: ['code-review'], hide: ['deploy-ops'] }, coordinator: { inject: ['task-board'] } };
+  var paTotal = 13800, cxRender = null;
   var pa = document.querySelector('.pa');
   if (pa) wire(pa, function(animate){
     var type = val(pa, 'type'), voice = val(pa, 'voice') === 'voice', tags = vals(pa, 'tags');
@@ -1403,11 +1404,12 @@
       if (on && el.tagName === 'LI') count++;
     });
     pa.querySelector('.l-skill').setAttribute('data-tok', injected.length * 1100);
-    bar(pa, [].slice.call(pa.querySelectorAll('.layers li')));
+    paTotal = bar(pa, [].slice.call(pa.querySelectorAll('.layers li')));
+    if (cxRender) cxRender(animate);
   });
 
   var cx = document.querySelector('.cx');
-  if (cx) wire(cx, function(animate){
+  if (cx) wire(cx, cxRender = function(animate){
     var type = val(cx, 'type'), scope = val(cx, 'scope'), fresh = val(cx, 'sess') === 'fresh';
     cx.setAttribute('data-type', type);
     var recent = scope === 'both' || scope === 'recent', sums = scope === 'both' || scope === 'sum';
@@ -1415,7 +1417,7 @@
     var on = { sys: true, sum: sums && seeded, rec: recent && seeded, ses: type === 'agent' && !fresh, tool: true, now: true };
     var why = type === 'chat' ? 'reloaded from the database on every turn' : 'seeded once into the fresh session';
     cx.querySelectorAll('.cx-seg').forEach(function(el){ show(el, on[el.getAttribute('data-k')], animate); });
-    cx.querySelector('.s-sys').setAttribute('data-tok', type === 'agent' ? 13800 : 9400);
+    cx.querySelector('.s-sys').setAttribute('data-tok', paTotal);
     bar(cx, [].slice.call(cx.querySelectorAll('.cx-seg')));
     cx.querySelector('.s-sum .why').textContent = 'older sessions, folded in the background; ' + why;
     cx.querySelector('.s-rec .why').textContent = 'newest kept, oldest trimmed to the token budget; ' + why;
