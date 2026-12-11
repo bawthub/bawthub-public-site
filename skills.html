@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skills · BawtHub</title>
+  <meta name="description" content="The agent skills that ship with BawtHub, read live from the public llm-bawt repository.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap">
+  <style>
+    :root{--bg:#091222;--panel:#101d30;--panel2:#14233a;--line:#2b3d55;--text:#f3f6ff;--muted:#b2c2d5;--soft:#8a9eb8;--cyan:#68ddf6;--mint:#76e8c6;--violet:#b5a0ff;--gold:#f1c580;--mono:'SF Mono','Fira Code','Cascadia Code','JetBrains Mono',Consolas,monospace;--sans:'Satoshi',ui-sans-serif,system-ui,sans-serif}
+    *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}::selection{background:var(--cyan);color:var(--bg)}
+    .wrap{width:min(100% - 64px,1200px);margin-inline:auto}
+    .nav{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:28px;border-bottom:1px solid #ffffff1b}.brand{display:inline-flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:-.05em;white-space:nowrap}.brand img{width:36px;height:36px;border-radius:10px}.nav-links{display:flex;gap:30px;color:var(--muted);font-size:14px}.nav-links a:hover{color:var(--cyan)}.nav-links a[aria-current]{color:var(--text)}.nav-source{border:1px solid #68ddf65c;color:var(--cyan);padding:10px 15px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap}.nav-source:hover{background:#68ddf618}
+    .head{padding:56px 0 30px}.kicker{font:11px var(--mono);color:var(--cyan);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}h1{font-size:clamp(40px,5vw,60px);letter-spacing:-.06em;line-height:1.05;margin:0;font-weight:700}.lede{color:var(--muted);font-size:17px;max-width:720px;margin:16px 0 0}.lede a{color:var(--cyan);border-bottom:1px solid #68ddf670}.src{font:11px var(--mono);color:var(--soft);margin-top:12px}
+    .layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;padding-bottom:90px;align-items:start}
+    .side{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px}
+    .side h2{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:8px 10px 8px;font-weight:400}
+    .skill-link{display:block;padding:8px 10px;border-radius:8px;font-size:14px;color:#dce6f3}.skill-link:hover{background:#ffffff0d}.skill-link[aria-current]{background:#68ddf61a;color:var(--cyan)}
+    .files{margin:2px 0 8px 10px;border-left:1px solid var(--line);padding-left:6px}.files a{display:block;padding:4px 8px;border-radius:6px;font:12px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere}.files a:hover{color:var(--text)}.files a[aria-current]{color:var(--cyan)}
+    .pick{display:none;width:100%;min-height:44px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:0 12px;font:15px var(--sans);margin-bottom:18px}
+    .doc{min-width:0;border:1px solid var(--line);border-radius:16px;background:#0c1626;padding:34px clamp(18px,4vw,46px)}
+    .crumb{font:11px var(--mono);color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.crumb a{color:var(--cyan)}
+    .desc{border-left:3px solid var(--mint);background:#76e8c60d;padding:12px 16px;border-radius:0 10px 10px 0;color:#d6e5f2;font-size:15px;margin:0 0 26px}
+    .md{color:#dbe5f1;font-size:16px;line-height:1.7;overflow-wrap:break-word}.md h1{font-size:34px;margin:0 0 18px}.md h2{font-size:24px;letter-spacing:-.03em;margin:34px 0 12px;padding-top:6px;border-top:1px solid var(--line)}.md h3{font-size:18px;margin:26px 0 8px}.md h1,.md h2,.md h3,.md h4{scroll-margin-top:16px}
+    .md a{color:var(--cyan);border-bottom:1px solid #68ddf650}.md a:hover{border-color:var(--cyan)}.md code{font:.86em var(--mono);background:#ffffff10;border-radius:5px;padding:2px 5px}.md pre{background:#060d18;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto}.md pre code{background:none;padding:0;font-size:13px;line-height:1.55}
+    .md table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px;margin:16px 0}.md th,.md td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}.md th{background:var(--panel2)}.md blockquote{margin:16px 0;padding:4px 16px;border-left:3px solid var(--violet);color:var(--muted)}.md hr{border:0;border-top:1px solid var(--line)}.md img{max-width:100%}
+    .note{color:var(--muted)}.err{color:var(--gold)}
+    .footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--soft);font-size:13px}
+    @media(max-width:860px){.wrap{width:min(100% - 28px,1200px)}.nav{min-height:68px}.nav-links{display:none}.brand{font-size:18px}.brand img{width:30px;height:30px}.nav-source{padding:8px 10px;font-size:11px}.head{padding:36px 0 20px}.layout{grid-template-columns:1fr;gap:0}.side{display:none}.pick{display:block}.doc{padding:22px 16px;border-radius:12px}.md{font-size:16px}.md h1{font-size:28px}}
+  </style>
+</head>
+<body>
+  <header class="wrap"><nav class="nav" aria-label="Main navigation"><a class="brand" href="./"><img src="images/app-icon-192.png" alt="" width="36" height="36">BawtHub</a><div class="nav-links"><a href="./#install">Install</a><a href="./#whatis">What it is</a><a href="./#stack">Stack</a><a href="skills.html" aria-current="page">Skills</a></div><a class="nav-source" href="https://github.com/bawthub/llm-bawt/tree/master/tenant-skills" target="_blank" rel="noopener noreferrer">Skills source ↗</a></nav></header>
+  <main class="wrap">
+    <div class="head">
+      <p class="kicker">Agent skills</p>
+      <h1>The skills every BawtHub bot ships with</h1>
+      <p class="lede">These are the instructions BawtHub's agents load to work on tasks, commits, reviews, ops and the product itself. This page reads them live from the <a href="https://github.com/bawthub/llm-bawt/tree/master/tenant-skills" target="_blank" rel="noopener noreferrer">public llm-bawt repository</a>, so it always shows the published version.</p>
+      <p class="src" id="src"></p>
+    </div>
+    <div class="layout">
+      <aside class="side" aria-label="Skills"><h2>Skills</h2><nav id="list"><p class="note" style="padding:0 10px">Loading…</p></nav></aside>
+      <div>
+        <label class="sr" for="pick" hidden>Choose a skill</label>
+        <select class="pick" id="pick" aria-label="Choose a skill or page"></select>
+        <article class="doc"><div class="crumb" id="crumb"></div><div id="desc"></div><div class="md" id="md"><p class="note">Loading…</p></div></article>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap footer">BawtHub · skills read from github.com/bawthub/llm-bawt · <a href="./" style="color:var(--cyan)">Back to the main page</a></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script>
+  (() => {
+    const REPO = 'bawthub/llm-bawt', BRANCH = 'master', ROOT = 'tenant-skills';
+    const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${ROOT}/`;
+    const BLOB = `https://github.com/${REPO}/blob/${BRANCH}/${ROOT}/`;
+    const TREE_API = `https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`;
+    const TTL = 60 * 60 * 1000;
+    const $ = id => document.getElementById(id);
+    const text = new Map();
+    let skills = [], files = {}, meta = {};
+
+    // Cache in sessionStorage-like localStorage with a one-hour lifetime.
+    function cached(key) { try { const v = JSON.parse(localStorage.getItem(key)); return v && Date.now() - v.t < TTL ? v.d : null; } catch { return null; } }
+    function store(key, d) { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch {} }
+
+    async function getText(path) {
+      if (text.has(path)) return text.get(path);
+      const hit = cached('sk:f:' + path); if (hit != null) { text.set(path, hit); return hit; }
+      const r = await fetch(RAW + path.split('/').map(encodeURIComponent).join('/'));
+      if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+      const t = await r.text(); text.set(path, t); store('sk:f:' + path, t); return t;
+    }
+
+    // One GitHub API call lists every file; the page still works without it.
+    async function loadTree() {
+      let paths = cached('sk:tree');
+      if (!paths) {
+        const r = await fetch(TREE_API);
+        if (!r.ok) throw new Error('tree ' + r.status);
+        const j = await r.json();
+        paths = j.tree.filter(e => e.type === 'blob' && e.path.startsWith(ROOT + '/') && e.path.endsWith('.md')).map(e => e.path.slice(ROOT.length + 1));
+        store('sk:tree', paths);
+      }
+      for (const s of skills) files[s] = paths.filter(p => p.startsWith(s + '/') && p !== s + '/SKILL.md').map(p => p.slice(s.length + 1)).sort();
+    }
+
+    function frontmatter(md) {
+      const m = md.match(/^---\n([\s\S]*?)\n---\n?/);
+      if (!m) return [{}, md];
+      const fm = {};
+      for (const line of m[1].split('\n')) { const k = line.match(/^(\w[\w-]*):\s*(.*)$/); if (k) fm[k[1]] = k[2].replace(/^["']|["']$/g, ''); }
+      return [fm, md.slice(m[0].length)];
+    }
+
+    function resolve(base, rel) {
+      const out = base.split('/'); out.pop();
+      for (const part of rel.split('/')) { if (part === '..') out.pop(); else if (part && part !== '.') out.push(part); }
+      return out.join('/');
+    }
+    const slug = s => s.toLowerCase().trim().replace(/<[^>]+>/g, '').replace(/[^\w\- ]+/g, '').replace(/ /g, '-');
+    const route = (path, anchor) => '#/' + path + (anchor ? '~' + anchor : '');
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    function current() {
+      const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+      const [path, anchor] = h.split('~');
+      if (!path) return { path: (skills[0] || 'agent-system') + '/SKILL.md' };
+      return { path: path.endsWith('.md') ? path : path.replace(/\/$/, '') + '/SKILL.md', anchor };
+    }
+
+    function renderNav(path) {
+      const skill = path.split('/')[0];
+      $('list').innerHTML = skills.map(s => {
+        const on = s === skill;
+        const sub = on && files[s]?.length ? `<div class="files">${files[s].map(f => `<a href="${route(s + '/' + f)}"${path === s + '/' + f ? ' aria-current="page"' : ''}>${esc(f.replace(/\.md$/, ''))}</a>`).join('')}</div>` : '';
+        return `<a class="skill-link" href="${route(s + '/SKILL.md')}"${on ? ' aria-current="true"' : ''} title="${esc(meta[s] || '')}">${esc(s)}</a>${sub}`;
+      }).join('');
+      const opts = [];
+      for (const s of skills) {
+        opts.push(`<option value="${s}/SKILL.md">${esc(s)}</option>`);
+        if (s === skill) for (const f of files[s] || []) opts.push(`<option value="${s}/${f}">  ↳ ${esc(f.replace(/\.md$/, ''))}</option>`);
+      }
+      $('pick').innerHTML = opts.join('');
+      $('pick').value = path;
+    }
+
+    async function show() {
+      const { path, anchor } = current();
+      renderNav(path);
+      $('crumb').innerHTML = `<span>${esc(path)}</span><a href="${BLOB + path}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>`;
+      $('desc').innerHTML = ''; $('md').innerHTML = '<p class="note">Loading…</p>';
+      let md;
+      try { md = await getText(path); } catch (e) { $('md').innerHTML = `<p class="err">Couldn't load ${esc(path)} from GitHub (${esc(e.message)}).</p>`; return; }
+      if (current().path !== path) return;
+      const [fm, body] = frontmatter(md);
+      if (fm.description) $('desc').innerHTML = `<p class="desc">${esc(fm.description)}</p>`;
+      const html = DOMPurify.sanitize(marked.parse(body, { gfm: true }));
+      const el = $('md'); el.innerHTML = html;
+      el.querySelectorAll('h1,h2,h3,h4').forEach(h => { if (!h.id) h.id = slug(h.textContent); });
+      el.querySelectorAll('a[href]').forEach(a => {
+        const href = a.getAttribute('href');
+        if (/^[a-z]+:|^\/\//i.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; return; }
+        const [rel, frag] = href.split('#');
+        if (!rel) { a.href = route(path, frag); return; }
+        const target = resolve(path, rel);
+        const skill = target.split('/')[0];
+        if (target.endsWith('.md') && skills.includes(skill) && !target.startsWith('..')) a.href = route(target, frag);
+        else { a.href = BLOB + target + (frag ? '#' + frag : ''); a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      });
+      if (anchor) document.getElementById(anchor)?.scrollIntoView(); else if (window.scrollY > 300) $('md').closest('.doc').scrollIntoView();
+      document.title = `${path.replace(/\/SKILL\.md$/, '')} · Skills · BawtHub`;
+    }
+
+    async function init() {
+      try {
+        const bundle = JSON.parse(await getText('BUNDLE.json'));
+        skills = bundle.skills || [];
+        if (bundle.revision) $('src').textContent = `Bundle revision ${bundle.revision.slice(0, 9)} · ${skills.length} skills`;
+      } catch (e) { $('list').innerHTML = `<p class="err" style="padding:0 10px">Couldn't load the skill list from GitHub.</p>`; $('md').innerHTML = ''; return; }
+      try { await loadTree(); } catch { /* rate-limited: no reference lists, links still work */ }
+      $('pick').addEventListener('change', e => { location.hash = route(e.target.value); });
+      addEventListener('hashchange', show);
+      show();
+      Promise.all(skills.map(s => getText(s + '/SKILL.md').then(t => { meta[s] = frontmatter(t)[0].description || ''; }).catch(() => {}))).then(() => renderNav(current().path));
+    }
+    init();
+  })();
+  </script>
+</body>
+</html>
