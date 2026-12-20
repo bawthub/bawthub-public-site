@@ -393,7 +393,7 @@
   .install-need{margin:0 0 10px;max-width:640px;color:var(--muted);font-size:14px;line-height:1.5}
   .install-need b{color:var(--text)}
   .install-need a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px}
-  .install-steps code,.cx-notes code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.92em;color:#cfe9ff;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px}
+  .install-steps code,.install-need code,.cx-notes code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.92em;color:#cfe9ff;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px}
 
   /* TASK-2953: shared visual controls */
   .viz .pa,.viz .cx{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:22px}
@@ -627,12 +627,17 @@
     <div>
       <div class="eyebrow"><span class="dot"></span> Self-hosted · Always-on · Source-available</div>
       <h1 class="h1-install">Your own bot team,<br/><span class="accent">one command away.</span></h1>
-      <p class="lede">A self-hosted, always-on family of <b>chat bots and real coding agents</b> you can watch and steer while they work. Paste one line on a Mac or Linux box with Docker, and the installer does the rest.</p>
+      <p class="lede">A self-hosted, always-on family of <b>chat bots and real coding agents</b> you can watch and steer while they work. Paste one line on a Mac, Linux or Windows box with Docker, and the installer does the rest.</p>
       <p class="install-need"><b>Before you paste:</b> you need Docker (<a href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank" rel="noopener">Docker Desktop for Mac</a> or <a href="https://docs.docker.com/engine/install/" target="_blank" rel="noopener">Docker Engine for Linux</a>). The first install downloads about 12 GB for chat and bots, or about 31 GB with voice and agent tools, so allow anywhere from a few minutes to an hour depending on your connection.</p>
       <div class="install" id="install">
         <div class="install-bar"><span>Terminal · macOS or Linux</span><button type="button" class="copy" data-copy="curl -fsSL https://github.com/bawthub/bawthub/releases/latest/download/install.sh | bash" aria-label="Copy the install command">Copy</button></div>
         <pre><code><span class="pr">$</span> curl -fsSL https://github.com/bawthub/bawthub/releases/latest/download/install.sh | bash</code></pre>
       </div>
+      <div class="install" id="install-windows">
+        <div class="install-bar"><span>PowerShell · Windows</span><button type="button" class="copy" data-copy="irm https://github.com/bawthub/bawthub/releases/latest/download/install.ps1 | iex" aria-label="Copy the Windows install command">Copy</button></div>
+        <pre><code><span class="pr">PS&gt;</span> irm https://github.com/bawthub/bawthub/releases/latest/download/install.ps1 | iex</code></pre>
+      </div>
+      <p class="install-need">On Windows you also need <b>WSL 2</b> (<code>wsl --install</code>) and <a href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank" rel="noopener">Docker Desktop</a> with WSL integration on. The script checks both and tells you what's missing.</p>
       <ol class="install-steps">
         <li><b>Checks</b> Docker, Compose, git and curl, and tells you the exact fix if one is missing.</li>
         <li><b>Downloads</b> the latest signed release and writes your settings file once.</li>
@@ -1339,6 +1344,13 @@
   </div>
 </div>
 <script>
+// TASK-3633: on Windows, show the PowerShell line first.
+(function(){
+  var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  if (!/win/i.test(ua)) return;
+  var mac = document.getElementById('install'), win = document.getElementById('install-windows');
+  if (mac && win) mac.parentNode.insertBefore(win, mac);
+})();
 // TASK-2953: install copy button and the two interactive diagrams.
 (function(){
   document.querySelectorAll('.copy[data-copy]').forEach(function(btn){
