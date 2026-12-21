@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BawtHub · Every word your bots say, kept on your own machine</title>
-<meta name="description" content="Self-hosted AI chat and coding agents. Every message, tool call, task, review, approval and cost is stored in your own database, searchable by you and your bots. Only the request to the model provider you pick leaves the box.">
+<meta name="description" content="Self-hosted AI chat and coding agents. Every message, tool call, task, review, approval and cost is stored in your own database, searchable by you and your bots. Model calls go to the providers you choose.">
 <meta property="og:title" content="BawtHub · Every word your bots say, kept on your own machine">
-<meta property="og:description" content="Chat bots and coding agents on hardware you own. The whole record stays local and searchable; no telemetry, no account.">
+<meta property="og:description" content="Chat bots and coding agents on hardware you own. The record stays in your own database and is searchable; no telemetry, no hosted signup.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bawthub.com">
 <meta name="theme-color" content="#0b0c0e">
@@ -261,7 +261,7 @@ footer a:hover{color:var(--amber)}
     <div>
       <div class="eyebrow">Self-hosted AI chat and coding agents</div>
       <h1>Every word your bots say, <em>kept on your own machine.</em></h1>
-      <p class="lede">BawtHub runs chat bots and Claude Code and Codex agents on hardware you own. Every message, tool call, task, review, approval and cost goes into your own database, where you and your bots can search it later. No telemetry, no account. The only thing that leaves is the request to the model provider you picked.</p>
+      <p class="lede">BawtHub runs chat bots and Claude Code and Codex agents on hardware you own. Every message, tool call, task, review, approval and cost goes into your own database, where you and your bots can search it later. No telemetry, no hosted signup. Model calls go to the providers you choose, and tools you turn on, like web search, reach the services they use.</p>
       <div class="cta">
         <a class="btn" href="#install">Install in one line</a>
         <a class="btn ghost" href="#local">What stays local ↓</a>
@@ -280,7 +280,7 @@ footer a:hover{color:var(--amber)}
           <li class="rec"><span class="n">0412</span><span class="k msg">message</span><span class="b">you → coordinator <s>“the setup page sends people to the wrong step”</s></span></li>
           <li class="rec"><span class="n">0413</span><span class="k task">task</span><span class="b">card created, your words quoted first</span></li>
           <li class="rec"><span class="n">0414</span><span class="k msg">handoff</span><span class="b">coordinator → coder <s>delivery survives restarts</s></span></li>
-          <li class="rec"><span class="n">0415</span><span class="k tool">tool</span><span class="b">Read TeamPanel.tsx <s>· full result kept</s></span></li>
+          <li class="rec"><span class="n">0415</span><span class="k tool">tool</span><span class="b">Read TeamPanel.tsx <s>· result kept</s></span></li>
           <li class="rec"><span class="n">0416</span><span class="k tool">tool</span><span class="b">Edit TeamPanel.tsx <s>+12 −3</s></span></li>
           <li class="rec"><span class="n">0417</span><span class="k task">file</span><span class="b">change linked to turn, chat, task, author</span></li>
           <li class="rec"><span class="n">0418</span><span class="k cost">turn</span><span class="b">model · tokens · context · cost</span></li>
@@ -294,7 +294,7 @@ footer a:hover{color:var(--amber)}
       </div>
       <div class="box-f">
         <div class="in"><b>Stored here</b>all of the above, in PostgreSQL on your box</div>
-        <div class="out"><b>Sent out</b>the model request, to the provider you chose</div>
+        <div class="out"><b>Sent out</b>model calls to the providers you chose, and requests from tools you turned on</div>
       </div>
     </div>
   </div>
@@ -306,7 +306,7 @@ footer a:hover{color:var(--amber)}
       <div class="sn">01 · Stays local</div>
       <div>
         <h2>Your data lives <em>where you live.</em></h2>
-        <p>BawtHub is a set of containers on your Mac, Linux box or Windows PC. The history, the memory and the search index all sit in a database on that machine. Nothing is uploaded to a BawtHub cloud, because there isn't one.</p>
+        <p>BawtHub is a set of containers on your Mac, Linux box or Windows PC. The history, the memory and the search index all sit in a database on that machine. The record isn't kept in a BawtHub cloud; it stays in that database.</p>
       </div>
     </div>
     <div class="map">
@@ -315,18 +315,18 @@ footer a:hover{color:var(--amber)}
         <div class="chips">
           <span>messages</span><span>voice transcripts</span><span>tool calls + results</span><span>raw turns</span><span>tasks + steps</span><span>reviews</span><span>approvals</span><span>token use + cost</span><span>memory</span><span>summaries</span><span>search embeddings</span><span>changed files</span><span>repos + worktrees</span><span>secrets, encrypted</span>
         </div>
-        <p class="note">Speech recognition and spoken replies run here too, and so do the headless browser and web crawler your agents use.</p>
+        <p class="note">The bundled speech recognition and spoken replies run here too, and so do the headless browser and crawler your agents drive. The pages they open are on the web, of course.</p>
       </div>
-      <div class="wire"><span class="ln"></span>one request<br>per turn<span class="ln"></span></div>
+      <div class="wire"><span class="ln"></span>model calls<br>+ tools<span class="ln"></span></div>
       <div class="cloud">
-        <div class="lab">The provider you picked</div>
-        <p>Anthropic, OpenAI, xAI, OpenRouter, Moonshot or Z.AI get the turn they answer: the prompt and the context it needs.</p>
-        <p>Run a local model through Ollama or llama.cpp and even that stays home.</p>
+        <div class="lab">The services you chose</div>
+        <p>Hosted providers (Anthropic, OpenAI, xAI, OpenRouter, Moonshot or Z.AI) get what each call needs: the prompt and its context. That includes background jobs like summaries and recall, which can use a different model from chat.</p>
+        <p>Tools you turn on, like web search, contact their own services. A local chat model through Ollama or llama.cpp keeps chat home, but other settings can still reach out.</p>
       </div>
     </div>
     <div class="facts">
-      <div class="fact"><b>No telemetry</b><span>The app doesn't report usage anywhere.</span></div>
-      <div class="fact"><b>No account</b><span>You create the first administrator on your own install.</span></div>
+      <div class="fact"><b>No telemetry</b><span>The app doesn't send usage reports.</span></div>
+      <div class="fact"><b>No hosted signup</b><span>You create the administrator on your own install.</span></div>
       <div class="fact"><b>Your subscriptions</b><span>Sign in with Claude or ChatGPT, or bring an API key.</span></div>
       <div class="fact"><b>Offline install</b><span>A full release bundle carries its images, so the target needs no registry access.</span></div>
     </div>
@@ -339,17 +339,17 @@ footer a:hover{color:var(--amber)}
       <div class="sn">02 · The record</div>
       <div>
         <h2>Nothing happens <em>off the record.</em></h2>
-        <p>Most bot tools show a tidy answer and throw away how they got there. BawtHub keeps the whole trail, and each kind of record has a place in the app where you can open it.</p>
+        <p>Most bot tools show a tidy answer and throw away how they got there. BawtHub keeps the trail, and each kind of record has a place in the app where you can open it.</p>
       </div>
     </div>
     <div class="grid3">
-      <div class="cell"><div class="tag"><span>Messages</span><b>01</b></div><h3>Every conversation</h3><p>Typed chat, voice calls and messages between bots. A model switch partway through keeps the same conversation.</p><div class="where">the search box: messages, sessions, tasks, projects</div></div>
-      <div class="cell"><div class="tag"><span>Tool calls</span><b>02</b></div><h3>The command and its whole result</h3><p>Each call keeps its arguments and complete output, with time, duration and token cost, right where it ran in the turn.</p><div class="where">tool cards in the chat</div></div>
-      <div class="cell"><div class="tag"><span>Raw turns</span><b>03</b></div><h3>Exactly what the model was sent</h3><p>Each turn's request, response and the context it used. If a turn burned tokens, this is where you find out why.</p><div class="where">Tools → Turn Logs</div></div>
+      <div class="cell"><div class="tag"><span>Messages</span><b>01</b></div><h3>Your conversations</h3><p>Typed chat, voice calls and messages between bots. A model switch partway through keeps the same conversation.</p><div class="where">the search box: messages, sessions, tasks, projects</div></div>
+      <div class="cell"><div class="tag"><span>Tool calls</span><b>02</b></div><h3>The command and its result</h3><p>Each call keeps its arguments and output, with time, duration and token cost, right where it ran in the turn.</p><div class="where">tool cards in the chat</div></div>
+      <div class="cell"><div class="tag"><span>Raw turns</span><b>03</b></div><h3>What the model was sent</h3><p>Each turn's request, response and the context it used. If a turn burned tokens, this is where you find out why.</p><div class="where">Tools → Turn Logs</div></div>
       <div class="cell"><div class="tag"><span>Tasks</span><b>04</b></div><h3>Every card and step</h3><p>Who owns it, each step and its output, the activity behind it and earlier versions of its description. Your original words stay at the top.</p><div class="where">Tasks: board, queue, projects</div></div>
       <div class="cell"><div class="tag"><span>Reviews</span><b>05</b></div><h3>Verdicts with their evidence</h3><p>Each review names the revision it checked. Every finding has a severity and an outcome: open, fixed, deferred or withdrawn.</p><div class="where">the Reviews part of each card</div></div>
       <div class="cell"><div class="tag"><span>Approvals</span><b>06</b></div><h3>Asked and answered</h3><p>When a bot wants to do something you've gated, the request and your answer are both kept, along with what ran.</p><div class="where">Tools → Approvals</div></div>
-      <div class="cell"><div class="tag"><span>Costs</span><b>07</b></div><h3>What each turn used</h3><p>Model, tokens, context and cost stay on every reply, and each provider's quota refreshes after every turn.</p><div class="where">under each reply · Settings → Quotas · Tasks → Retro</div></div>
+      <div class="cell"><div class="tag"><span>Costs</span><b>07</b></div><h3>What each turn used</h3><p>Model, tokens, context and cost stay on each reply.</p><div class="where">under each reply · Tasks → Retro</div></div>
       <div class="cell"><div class="tag"><span>Code</span><b>08</b></div><h3>Files tied to the work</h3><p>Edits from a bot's tools stay linked to the turn, conversation, task and author. Releases record which cards shipped in them.</p><div class="where">Repos · Tasks → Releases</div></div>
       <div class="cell"><div class="tag"><span>Memory</span><b>09</b></div><h3>What the bots learned</h3><p>Long-term memories about you and your work, background summaries of older talk, and each bot's own working notes.</p><div class="where">Tools → Memory</div></div>
     </div>
@@ -369,7 +369,7 @@ footer a:hover{color:var(--amber)}
       <div class="panel">
         <h3>You</h3>
         <ul>
-          <li><b>One search box</b>Find messages, past sessions, tasks and projects across your bots, filtered by who said it and where.</li>
+          <li><b>One search box</b>Find messages, past sessions, tasks and projects across the bots you can see, filtered by who said it and where.</li>
           <li><b>Open the raw turn</b>Turn Logs shows the exact request and response for any turn.</li>
           <li><b>Read a card's whole story</b>Steps, reviews, findings, linked conversations and changed files in one place.</li>
           <li><b>Query it yourself</b>It's your PostgreSQL database. Point any tool you like at it.</li>
@@ -378,7 +378,7 @@ footer a:hover{color:var(--amber)}
       <div class="panel">
         <h3>The bots</h3>
         <ul>
-          <li><b>Recall in plain words</b>A bot asks a question; a smaller model searches the full history and returns only the relevant quotes, each with where it came from.</li>
+          <li><b>Recall in plain words</b>A bot asks a question; a smaller model searches the history that bot may read and returns only the relevant quotes, each with where it came from.</li>
           <li><b>Memory that's relevant</b>Bots look up what they've learned about you and pull only what fits the current turn.</li>
           <li><b>Only what they may see</b>Recall reads only the history that bot is allowed to read.</li>
         </ul>
@@ -417,9 +417,8 @@ footer a:hover{color:var(--amber)}
     <div class="gap"></div>
     <div class="split rev">
       <ol class="pts">
-        <li><b>Know where your plan stands</b>The provider's quota refreshes after every turn, so you see how much is left before you hit the limit.</li>
-        <li><b>Every bot on one board</b>Relay shows each active and recent turn: prompt, tools, duration, model and linked task.</li>
-        <li><b>Close the laptop</b>The agents keep running on your machine while you're away.</li>
+        <li><b>Every bot on one board</b>Relay shows active and recent turns: prompt, tools, duration, model and linked task.</li>
+        <li><b>Close the tab</b>The agents keep running on your server while you're away.</li>
       </ol>
       <figure class="shot" data-r2="relay"><img src="/images/r2/relay-1440.webp" width="1440" height="900" alt="The Relay grid: six bots' latest turns side by side, each with prompt, response, tool count, duration, context use and model" loading="lazy"><figcaption>Relay, every bot's turns</figcaption></figure>
     </div>
@@ -436,9 +435,9 @@ footer a:hover{color:var(--amber)}
       </div>
     </div>
     <div class="stack">
-      <div class="layer"><div class="l">recent messages</div><p><b>Word for word.</b> Your last few exchanges are never trimmed.</p></div>
+      <div class="layer"><div class="l">recent messages</div><p><b>Word for word.</b> Your latest exchanges go in as written.</p></div>
       <div class="layer"><div class="l">older stretches</div><p><b>Summaries, written in the background</b> when a conversation goes quiet, so a reset never stops to compact.</p></div>
-      <div class="layer"><div class="l">months back</div><p><b>Recall on request.</b> A smaller model searches the full history and returns the quotes that matter.</p></div>
+      <div class="layer"><div class="l">months back</div><p><b>Recall on request.</b> A smaller model searches the history that bot may read and returns the quotes that matter.</p></div>
       <div class="layer"><div class="l">one long turn</div><p><b>Auto-compact</b> keeps a single long-running turn from hitting the wall.</p></div>
       <div class="layer"><div class="l">your dial</div><p><b>Per bot</b>, choose more summaries and less history or the other way round, and cap each.</p></div>
     </div>
@@ -548,7 +547,7 @@ footer a:hover{color:var(--amber)}
     <div class="prov">
       <div class="panel"><h3>Subscriptions</h3><div class="list">Claude Pro or Max<br>ChatGPT Plus or Pro<br>Z.AI GLM Coding Plan<br>Kimi For Coding</div></div>
       <div class="panel"><h3>API keys</h3><div class="list">Anthropic<br>OpenAI<br>xAI<br>OpenRouter<br>Moonshot</div></div>
-      <div class="panel"><h3>On your hardware</h3><div class="list">Ollama<br>llama.cpp</div><p style="margin-top:10px">Nothing leaves at all.</p></div>
+      <div class="panel"><h3>On your hardware</h3><div class="list">Ollama<br>llama.cpp</div><p style="margin-top:10px">Chat stays on your box. Web search and other tools you enable still reach out.</p></div>
     </div>
   </div>
 </section>
@@ -602,7 +601,6 @@ footer a:hover{color:var(--amber)}
         <li><b>Open the address it prints</b>, normally <code>http://localhost:3000</code>, and use the one-time setup link to create your administrator.</li>
         <li><b>Sign in with Claude or ChatGPT</b>, or enter a provider API key.</li>
         <li><b>Add a model, name your first bot</b> and send it a message.</li>
-        <li><b>Update</b> by running the line again. Your settings and data are kept.</li>
       </ol>
     </div>
   </div>
