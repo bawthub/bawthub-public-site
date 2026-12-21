@@ -637,7 +637,7 @@
         <div class="install-bar"><span>PowerShell · Windows</span><button type="button" class="copy" data-copy="irm https://github.com/bawthub/bawthub/releases/latest/download/install.ps1 | iex" aria-label="Copy the Windows install command">Copy</button></div>
         <pre><code><span class="pr">PS&gt;</span> irm https://github.com/bawthub/bawthub/releases/latest/download/install.ps1 | iex</code></pre>
       </div>
-      <p class="install-need">On Windows you also need <b>WSL 2</b> (<code>wsl --install</code>) and <a href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank" rel="noopener">Docker Desktop</a> with WSL integration on. The script checks both and tells you what's missing.</p>
+      <p class="install-need">On Windows you don't need Docker Desktop: the script turns on <b>WSL 2</b> and sets up Docker inside it for you. If Windows needs a restart to finish turning WSL on, sign back in and the install carries on by itself.</p>
       <ol class="install-steps">
         <li><b>Checks</b> Docker, Compose, git and curl, and tells you the exact fix if one is missing.</li>
         <li><b>Downloads</b> the latest signed release and writes your settings file once.</li>
