@@ -295,16 +295,7 @@ footer.site a{color:var(--dim)}
       <li><b>You set the mix</b> of summaries and raw history for each bot.</li>
     </ul>
   </div>
-  <div>
-    <div class="recall" aria-label="Illustrative recall exchange">
-      <div class="q"><span>&gt;</span> why did we switch the backup job to nightly?</div>
-      <div class="a">
-        <div>"Weekly left a six-day gap on the database; nightly it is."<i>thread &middot; 14 weeks ago</i></div>
-        <div>"Changed the schedule and checked the first run finished."<i>tool call &middot; Bash &middot; same day</i></div>
-      </div>
-    </div>
-    <p class="note">Illustration of the shape of a recall answer; not a real conversation.</p>
-  </div>
+  <figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/recall-390.webp"/><img src="images/r2/recall-1440.webp" alt="A context_recall tool box with 3 findings and the quoted source, then a reply citing the exact message IDs" loading="lazy" width="1440" height="900"/></picture><figcaption>A real recall: the bot quotes the earlier request and cites the message IDs it came from.</figcaption></figure>
 </div></section>
 
 <!-- 05 AGENTS -->
@@ -372,9 +363,12 @@ footer.site a{color:var(--dim)}
       <p>Each bot has its own model, personality and memory. They hand work to each other, and the task board shows who is on what, what's waiting on you, and what's done. Each card keeps its steps, reviews and results; finished pages land in the Playground.</p>
     </div>
   </div>
+  <div style="margin-bottom:18px"><figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/board-390.webp"/><img src="images/r2/board-1440.webp" alt="Task board with the fleet strip of bots and their status above Review, Doing, Waiting, To do and Done lanes" loading="lazy" width="1440" height="900"/></picture><figcaption>The task board: each bot's status up top, then Review, Doing, Waiting, To do and Done.</figcaption></figure></div>
   <div class="grid2">
     <figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/card-390.webp"/><img src="images/r2/card-1440.webp" alt="Task card detail with status, priority, owner, Where to look links and result attachments" loading="lazy" width="1440" height="900"/></picture><figcaption>A task card: status, owner, where to look, and the results attached to it.</figcaption></figure>
     <figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/playground-390.webp"/><img src="images/r2/playground-1440.webp" alt="Playground inbox listing web pages bots delivered, each with a one-line note" loading="lazy" width="1440" height="900"/></picture><figcaption>Playground: bots deliver pages and artifacts here, each with a note.</figcaption></figure>
+  </div>
+  <div style="margin-top:18px"><figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/relay-390.webp"/><img src="images/r2/relay-1440.webp" alt="Relay grid of six bots' latest turns side by side, including messages bots sent each other, with tool count, duration, context and model" loading="lazy" width="1440" height="900"/></picture><figcaption>Relay: every bot's latest turn side by side, including the messages they send each other.</figcaption></figure>
   </div>
 </div></section>
 
@@ -389,12 +383,13 @@ footer.site a{color:var(--dim)}
 </div></section>
 
 <!-- 11 VOICE & PHONE -->
-<section id="voice"><div class="wrap">
+<section id="voice"><div class="wrap split rev">
   <div class="txt">
     <div class="kicker">11 &middot; Voice and phone</div>
     <h2 style="margin:14px 0 20px">Talk to it. <em>Speech stays local</em> too.</h2>
     <p>Talk to your bots or dictate into the message box. Speech recognition and speech output both run on your own hardware. Use it from any browser, including your phone.</p>
   </div>
+  <figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/voice-call-390.webp"/><img src="images/r2/voice-call-1440.webp" alt="A voice call in progress: the composer reads Listening, with call timer, Mute and End, and the chat still visible" loading="lazy" width="1440" height="900"/></picture><figcaption>A voice call: the chat stays on screen while you talk.</figcaption></figure>
   
 </div></section>
 
