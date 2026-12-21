@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BawtHub — Every word, on your own hardware</title>
-<meta name="description" content="A self-hosted team of chat bots and coding agents. Every message, tool call, task, review and cost is saved in a database on your own machine, and you or the bots can recall any of it. No account, no telemetry.">
+<meta name="description" content="A self-hosted team of chat bots and coding agents. Messages, tool calls, tasks, reviews and costs are saved in a database on your own machine, and you or the bots can recall them. No hosted signup, no telemetry.">
 <link rel="icon" href="https://bawthub.com/favicon.svg" type="image/svg+xml">
 <style>
 :root{
@@ -142,9 +142,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="tag">Self-hosted · no account · no telemetry</span>
-    <h1>Everything is recorded. <em>None of it is in our cloud.</em></h1>
-    <p class="lede">BawtHub runs a team of chat bots and real coding agents on your own machine. Every message, tool call, task, review and cost goes into a database you own, and you or any bot can pull it back up later with quotes from where it happened. The only thing that leaves your machine is the request to the AI provider you picked.</p>
+    <span class="tag">Self-hosted · no hosted signup · no telemetry</span>
+    <h1>Everything is recorded. <em>The record stays on your machine.</em></h1>
+    <p class="lede">BawtHub runs a team of chat bots and real coding agents on your own machine. Every message, tool call, task, review and cost goes into a database you own, and you, or a bot with permission, can pull it back up later with quotes from where it happened. What goes out is what you turn on: prompts to the model providers you pick, and any web or voice services you enable.</p>
     <div class="cta">
       <a class="btn" href="#install">Install in one line</a>
       <a class="btn ghost" href="https://github.com/bawthub/llm-bawt">View the source ↗</a>
@@ -156,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <!-- rows repeated twice for a seamless loop -->
       <div class="row"><span class="t">00:13:02</span><span class="k-msg">message</span><span>you → coder: "the toolbar falls off on phones"</span></div>
       <div class="row"><span class="t">00:13:04</span><span class="k-step">task</span><span>card created · owner: coder · status IN_PROGRESS</span></div>
-      <div class="row"><span class="t">00:13:09</span><span class="k-tool">tool</span><span>Read AvatarToolbar.tsx · 1,612 lines · full output kept</span></div>
+      <div class="row"><span class="t">00:13:09</span><span class="k-tool">tool</span><span>Read AvatarToolbar.tsx · 1,612 lines · output saved to the turn</span></div>
       <div class="row"><span class="t">00:13:41</span><span class="k-tool">tool</span><span>Edit AvatarToolbar.tsx · +84 −12 · linked to turn</span></div>
       <div class="row"><span class="t">00:14:20</span><span class="k-git">commit</span><span>0b76a04 fit the toolbar at 390px · author coder</span></div>
       <div class="row"><span class="t">00:14:22</span><span class="k-cost">cost</span><span>turn: 38k tokens in · 4.1k out · model + price saved</span></div>
@@ -167,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <div class="row"><span class="t">00:19:31</span><span class="k-msg">message</span><span>coder → you: "fixed and checked on dev"</span></div>
       <div class="row"><span class="t">00:13:02</span><span class="k-msg">message</span><span>you → coder: "the toolbar falls off on phones"</span></div>
       <div class="row"><span class="t">00:13:04</span><span class="k-step">task</span><span>card created · owner: coder · status IN_PROGRESS</span></div>
-      <div class="row"><span class="t">00:13:09</span><span class="k-tool">tool</span><span>Read AvatarToolbar.tsx · 1,612 lines · full output kept</span></div>
+      <div class="row"><span class="t">00:13:09</span><span class="k-tool">tool</span><span>Read AvatarToolbar.tsx · 1,612 lines · output saved to the turn</span></div>
       <div class="row"><span class="t">00:13:41</span><span class="k-tool">tool</span><span>Edit AvatarToolbar.tsx · +84 −12 · linked to turn</span></div>
       <div class="row"><span class="t">00:14:20</span><span class="k-git">commit</span><span>0b76a04 fit the toolbar at 390px · author coder</span></div>
       <div class="row"><span class="t">00:14:22</span><span class="k-cost">cost</span><span>turn: 38k tokens in · 4.1k out · model + price saved</span></div>
@@ -186,7 +186,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   <p class="lede">Most AI tools keep a chat log and lose the rest when the session ends. BawtHub stores the whole trail in its own database, on your machine, and ties each piece to the conversation, task and bot it came from.</p>
   <div class="grid g3" style="margin-top:32px">
     <div class="card"><span class="k k-msg">messages</span><h3>Every conversation</h3><p>Chat, voice and phone all write to one history per bot. Older talk is folded into summaries, but the original messages stay searchable.</p></div>
-    <div class="card"><span class="k k-tool">tool calls</span><h3>The real command and full output</h3><p>Not a one-line summary: the arguments, the complete result, screenshots and files a tool produced, attached to the turn that ran it.</p></div>
+    <div class="card"><span class="k k-tool">tool calls</span><h3>The real command and full output</h3><p>Not a one-line summary: the arguments, the result, screenshots and files a tool produced, attached to the turn that ran it.</p></div>
     <div class="card"><span class="k k-step">tasks</span><h3>Steps, receipts and outcomes</h3><p>Each card keeps its owner, status changes, steps and their output, test receipts, screenshots and a plain "what changed".</p></div>
     <div class="card"><span class="k k-rev">reviews &amp; decisions</span><h3>Who said yes, and why</h3><p>Review verdicts and findings, approvals for service actions, and the arbiter's ship or hold calls are saved with the card.</p></div>
     <div class="card"><span class="k k-cost">costs</span><h3>Model, tokens, time, price</h3><p>Every turn records which model answered, its latency, context size, token counts and cost, so you can see where the money went.</p></div>
@@ -197,10 +197,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section id="local"><div class="wrap">
   <span class="tag">02 · Where it lives</span>
   <h2>Your record stays in your house.</h2>
-  <p class="lede">The whole record sits in PostgreSQL on the machine you installed BawtHub on. There's no BawtHub account to sign up for, no telemetry, and no hosted copy for us to lose or read.</p>
+  <p class="lede">The whole record sits in PostgreSQL on the machine you installed BawtHub on. There's no hosted BawtHub signup and no telemetry, and we don't keep a copy. You still create a local admin login for your own install.</p>
   <div class="grid g2" style="margin-top:32px">
     <div class="card"><span class="k k-step">stays on your machine</span><h3>Your data</h3><p>Messages and summaries, tool calls and their output, task cards, reviews, long-term memory, usage and costs, voices and avatars. You can query the database yourself.</p></div>
-    <div class="card"><span class="k k-cost">leaves your machine</span><h3>Only the model call</h3><p>When a bot answers, the request goes to the AI provider you chose for it, under your own key or subscription. Point a bot at a local model and nothing leaves at all.</p></div>
+    <div class="card"><span class="k k-cost">leaves your machine</span><h3>What you send out</h3><p>A hosted model gets the prompt and the context it needs, under your own key or subscription. Background jobs can use a different model, and web search or voice tools you turn on contact their services. Pointing a chat bot at a local model doesn't by itself make the install offline.</p></div>
   </div>
 </div></section>
 
@@ -229,7 +229,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   <div class="split">
     <div>
       <p class="lede">Make as many bots as you like. Each gets its own personality, model, voice and tools. Tags give them jobs: a tag carries its own instructions and skills, so changing one tag changes every bot that wears it.</p>
-      <p>Bots hand work to each other on task cards and send each other messages. You see every active and recent turn on one board, and you can steer any of them mid-turn without starting over. Close your laptop; they keep going on hardware you own.</p>
+      <p>Bots hand work to each other on task cards and send each other messages. You see every active and recent turn on one board, and you can steer any of them mid-turn without starting over. Close your laptop; they keep going on the machine running BawtHub.</p>
     </div>
     <figure class="shot"><picture><source media="(max-width:560px)" srcset="images/r2/relay-390.webp"><img src="images/r2/relay-1440.webp" alt="Relay grid showing six bots' latest turns side by side" loading="lazy"></picture><figcaption>Relay: each bot's latest turn, with prompt, reply, tool count, time and model.</figcaption></figure>
   </div>
@@ -289,7 +289,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section id="models"><div class="wrap">
   <span class="tag">08 · Models</span>
   <h2>Any model, same history.</h2>
-  <p class="lede">Behind every bot is one OpenAI-compatible API. Switch the model behind a conversation when a provider's limit runs out and keep going; the memory and the record don't change.</p>
+  <p class="lede">Behind every bot is one OpenAI-compatible API. Switch the model behind a conversation and keep going; the memory and the record don't change.</p>
   <div class="pills">
     <span>Anthropic Claude</span><span>OpenAI</span><span>xAI Grok</span><span>local models</span><span>Claude Code SDK</span><span>Codex</span>
   </div>
@@ -306,7 +306,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <div class="cmd"><small>Mac · Linux</small><code>curl -fsSL https://github.com/bawthub/bawthub/releases/latest/download/install.sh | bash</code><button data-copy>Copy</button></div>
     <div class="cmd"><small>Windows</small><code>irm https://github.com/bawthub/bawthub/releases/latest/download/install.ps1 | iex</code><button data-copy>Copy</button></div>
   </div>
-  <p class="note">On Windows you don't need Docker Desktop: the script turns on WSL 2 and sets up Docker inside it. If Windows needs a restart, sign back in and the install carries on. The first install downloads about 12 GB for chat and bots, or about 31 GB with voice and agent tools. Run it again with <span class="mono">update</span> on the end to upgrade.</p>
+  <p class="note">On Windows you don't need Docker Desktop: the script turns on WSL 2 and sets up Docker inside it. If Windows needs a restart, sign back in and the install carries on.</p>
 </div></section>
 
 <footer><div class="wrap">
