@@ -283,7 +283,7 @@ footer p{max-width:720px;margin:0 0 10px}
     <p class="sub">Each kind of record has its own table, linked to the turn, bot, task and person it belongs to.</p>
     <div class="rec-grid">
       <div class="rec"><span class="tag k message">Messages</span><h3>Every conversation</h3><p>Each bot's history with you, plus the messages bots deliver to each other.</p><div class="tbl">messages · inter_bot_deliveries</div></div>
-      <div class="rec"><span class="tag k tool">Tool calls</span><h3>The command and the whole result</h3><p>What a bot ran, with its arguments and the result it got back.</p><div class="tbl">tool_call_records · tool_call_result_payloads</div></div>
+      <div class="rec"><span class="tag k tool">Tool calls</span><h3>The command and its result</h3><p>What a bot ran, with its arguments and the result it got back.</p><div class="tbl">tool_call_records · tool_call_result_payloads</div></div>
       <div class="rec"><span class="tag k tokens">Tokens &amp; time</span><h3>What every answer cost</h3><p>Model, fresh and cached input tokens, output tokens and timing for each model response.</p><div class="tbl">llm_response_records · turn_logs</div></div>
       <div class="rec"><span class="tag k diff">Changed files</span><h3>The actual patch</h3><p>Files an agent edited, tied to the turn and task, with the diff saved next to them.</p><div class="tbl">turn_changed_files · turn_diff_payloads</div></div>
       <div class="rec"><span class="tag k step">Tasks</span><h3>Steps and handoffs</h3><p>Every card, its steps and their output, who held it, and each edit to its title and description.</p><div class="tbl">AgentTask · AgentStep · AgentActivity · AgentTaskTextRevision</div></div>
