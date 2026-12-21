@@ -160,6 +160,8 @@ h3{font-size:22px;line-height:1.2}
 .shot figcaption b{color:var(--text);font-weight:500}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
 .shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots.pair{grid-template-columns:minmax(0,3.2fr) minmax(0,1fr);align-items:start}
+.shot picture,.shot img{display:block}
 .bigshot{margin-top:44px}
 .phone-shot{max-width:320px;justify-self:center}
 
@@ -256,7 +258,9 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   .lg-rows li{grid-template-columns:58px 60px minmax(0,1fr);gap:6px;padding:6px 12px}
   .lg-rows .a{display:none}
   .box-head span:nth-child(2){display:none}
-  .two,.shots,.shots.three,.small ul,.vols{grid-template-columns:1fr}
+  .two,.shots,.shots.three,.shots.pair,.small ul,.vols{grid-template-columns:1fr}
+  .shots.pair .shot.ph{display:none}
+  .shot{max-width:320px;margin-left:auto;margin-right:auto;width:100%}
   .side{padding:22px}
   .roles{grid-template-columns:1fr}
   .chain{grid-template-columns:1fr}
@@ -440,7 +444,8 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
 <span class="c">bot ›</span> <span class="w">OK: the restart reset is a known, accepted trade-off. Not reopening it.</span></div>
 
     <div class="shots" data-r2="recall">
-      <!-- R2_RECALL_SHOTS -->
+      <figure class="shot"><picture><source media="(max-width:760px)" srcset="images/r2/recall-390.webp" width="390" height="844"/><img src="images/r2/recall-1440.webp" width="1440" height="900" loading="lazy" alt="A chat where the bot runs context_recall, gets three findings, and answers citing the message IDs it came from."/></picture><figcaption><b>Recall, with receipts.</b> The bot asks its history a question, and the answer cites the exact messages it came from.</figcaption></figure>
+      <figure class="shot"><picture><source media="(max-width:760px)" srcset="images/r2/chat-tools-390.webp" width="390" height="844"/><img src="images/r2/chat-tools-1440.webp" width="1440" height="900" loading="lazy" alt="A chat showing tool boxes for ToolSearch, WebFetch and a Bash command, with the Bash box open on its command and output."/></picture><figcaption><b>Every tool call, kept.</b> The real command and its output stay in the chat, with duration, context use and model under the reply.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -475,7 +480,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
         <p class="fine">Sign in with the Claude or ChatGPT subscription you already pay for, use a Z.AI or Kimi coding-plan key, or plain API keys. Switch the model behind a bot and keep the same conversation.</p>
       </div>
       <div data-r2="team">
-        <!-- R2_TEAM_SHOT -->
+        <figure class="shot"><picture><source media="(max-width:760px)" srcset="images/r2/relay-390.webp" width="390" height="844"/><img src="images/r2/relay-1440.webp" width="1440" height="900" loading="lazy" alt="The Relay grid: six bots' latest turns side by side, each with prompt, response, tool count, duration and model."/></picture><figcaption><b>Relay.</b> Every bot's latest turn side by side: what it was asked, what it did, how long it took and which model ran it.</figcaption></figure>
       </div>
     </div>
   </div>
@@ -499,7 +504,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
 
     <div class="split">
       <div data-r2="work">
-        <!-- R2_WORK_SHOT -->
+        <figure class="shot"><picture><source media="(max-width:760px)" srcset="images/r2/board-390.webp" width="390" height="844"/><img src="images/r2/board-1440.webp" width="1440" height="900" loading="lazy" alt="The task board: a strip of bots with their status and card counts above the Review, Doing, Waiting, To do and Done lanes."/></picture><figcaption><b>The board.</b> Each bot's status and cards across the top; every card's lane below, including what it's waiting on.</figcaption></figure>
       </div>
       <ul class="bul">
         <li><b>Watch it think and act.</b>Reasoning streams apart from the answer. Tool calls show the real command and its result, inline.</li>
@@ -508,6 +513,10 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
         <li><b>One place to look.</b>Pages, mockups and reports bots make for you arrive in Playground, attached to the card they belong to.</li>
         <li><b>See the whole team at once.</b>Relay shows every bot's live and recent turns side by side.</li>
       </ul>
+    </div>
+    <div class="shots">
+      <figure class="shot"><picture><source media="(max-width:760px)" srcset="images/r2/card-390.webp" width="390" height="844"/><img src="images/r2/card-1440.webp" width="1440" height="900" loading="lazy" alt="A task card: status, priority and owner, Where to look links into Playground, and attached result screenshots."/></picture><figcaption><b>A card.</b> Status, owner, where to look and the screenshots the bot attached as proof.</figcaption></figure>
+      <figure class="shot"><picture><source media="(max-width:760px)" srcset="images/r2/playground-390.webp" width="390" height="844"/><img src="images/r2/playground-1440.webp" width="1440" height="900" loading="lazy" alt="The Playground inbox listing pages and artifacts bots delivered, each with a one-line note."/></picture><figcaption><b>Playground.</b> Pages and mockups bots make for you land here, each with a one-line note.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -540,8 +549,9 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
         </ul>
       </div>
     </div>
-    <div class="shots" data-r2="voice">
-      <!-- R2_VOICE_SHOTS -->
+    <div class="shots pair" data-r2="voice">
+      <figure class="shot"><picture><source media="(max-width:760px)" srcset="images/r2/voice-call-390.webp" width="390" height="844"/><img src="images/r2/voice-call-1440.webp" width="1440" height="900" loading="lazy" alt="A voice call in progress: the composer reads Listening, with the call timer, Mute and End, and the chat still visible."/></picture><figcaption><b>A call, in the chat.</b> Talk or type; the conversation stays on screen and in the record.</figcaption></figure>
+      <figure class="shot ph"><img src="images/r2/voice-call-390.webp" width="390" height="844" loading="lazy" alt="The same voice call on a phone."/><figcaption><b>On your phone.</b></figcaption></figure>
     </div>
   </div>
 </section>
@@ -641,7 +651,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   const close = () => { lb.classList.remove('on'); lb.querySelectorAll('img').forEach(n => n.remove()); };
   document.querySelectorAll('.shot').forEach(f => f.addEventListener('click', () => {
     const src = f.querySelector('img');
-    const el = document.createElement('img'); el.src = f.dataset.full || src.src; el.alt = src.alt;
+    const el = document.createElement('img'); el.src = src.currentSrc || src.src; el.alt = src.alt;
     lb.appendChild(el); lb.classList.add('on');
   }));
   lb.addEventListener('click', close);
