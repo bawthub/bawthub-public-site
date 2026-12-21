@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>BawtHub: your AI agents, on the record, on your own machine</title>
-<meta name="description" content="Self-hosted web UI for AI chat and coding agents. Every message, tool call, task and review is stored in your own database, and your bots can search it. No telemetry, no account." />
+<meta name="description" content="Self-hosted web UI for AI chat and coding agents. Every message, tool call, task and review is stored in your own database, and your bots can search it. No telemetry, no hosted signup." />
 <meta name="theme-color" content="#070b12" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <!--
@@ -65,9 +65,9 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 
 <header class="hero"><div class="wrap split">
   <div>
-    <div class="eyebrow">Self-hosted · no telemetry · no account</div>
+    <div class="eyebrow">Self-hosted · no telemetry · no hosted signup</div>
     <h1>Everything your AI does, on the record. On your machine.</h1>
-    <p class="lead">BawtHub is a web UI for AI chat and coding agents that you host yourself. Every message, tool call, task and review is stored in your own database, where you and your bots can search it later. The only thing that leaves is the request to the AI provider you chose.</p>
+    <p class="lead">BawtHub is a web UI for AI chat and coding agents that you host yourself. Every message, tool call, task and review is stored in your own database, where you and your bots can search it later. What goes out is what you turn on: the prompt and context sent to the model providers you pick, and any web or voice services you enable.</p>
     <div class="cta"><a class="btn pri" href="#install">Install it</a><a class="btn" href="#local">What stays home</a></div>
   </div>
   <figure><div class="shot" data-slot="hero"><picture><source media="(max-width:600px)" srcset="/images/r2/chat-tools-390.webp"><img src="/images/r2/chat-tools-1440.webp" alt="A bot's tool calls shown as cards, with the Bash command and its output expanded" loading="lazy" /></picture></div></figure>
@@ -76,7 +76,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 <section id="local"><div class="wrap">
   <div class="eyebrow">Stays local</div>
   <h2>Your history lives in your house.</h2>
-  <p class="lead">Run it on your own Mac, Linux box or Windows PC and use it from any browser, including your phone. There's no BawtHub cloud to send anything to.</p>
+  <p class="lead">Run it on your own Mac, Linux box or Windows PC and use it from any browser, including your phone. There's no BawtHub account and no telemetry; the record sits in your database.</p>
   <div class="flow">
     <div class="box home"><h3>On your machine <span class="tag">your database</span></h3>
       <ul class="ticks">
@@ -84,15 +84,16 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
         <li><b>Tool calls</b>, their results, timing and token counts</li>
         <li><b>Tasks</b>, what each bot is working on and what's done</li>
         <li><b>Memory and summaries</b> each bot keeps</li>
-        <li><b>Voice</b>: speech recognition and speech both run on your hardware</li>
+        <li><b>Turn history</b>: which model ran, how long it took, the tokens it used</li>
       </ul></div>
-    <div class="arrow">only the<span></span>model request</div>
-    <div class="box"><h3>The provider you picked</h3>
+    <div class="arrow">prompt + context<span></span>per request</div>
+    <div class="box"><h3>Services you choose</h3>
       <ul class="ticks">
         <li>Claude (Pro or Max) or ChatGPT (Plus or Pro) sign-in</li>
         <li>API keys for Anthropic, OpenAI, xAI, OpenRouter, Moonshot</li>
         <li>Z.AI GLM Coding Plan or Kimi For Coding</li>
-        <li>Or nothing leaves at all: local models through Ollama or llama.cpp</li>
+        <li>Local models through Ollama or llama.cpp</li>
+        <li>Web search, voice or other tools, only if you enable them</li>
       </ul></div>
   </div>
 </div></section>
@@ -104,8 +105,8 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
     <p class="lead">Agent work doesn't scroll by as text. Every tool call gets its own card: what it did, how long it took, what it cost in tokens and which model ran it. Open one to see the exact change.</p>
     <ul class="ticks">
       <li><b>Context you can read:</b> tap the token count under any reply to see what's filling the context.</li>
-      <li><b>Quota before the wall:</b> after every turn the provider's quota refreshes, so you see what's left of your plan before you run out.</li>
-      <li><b>Audit later:</b> every turn and tool call is stored, so you can find exactly where a spike came from.</li>
+      <li><b>Usage in view:</b> a reply's provider popup shows the model and how much of your plan's quota is used.</li>
+      <li><b>Audit later:</b> turns and tool calls are stored, so you can go back and see what a bot did.</li>
     </ul>
   </div>
   <figure><div class="shot" data-slot="toolcards"><picture><source media="(max-width:600px)" srcset="/images/r2/relay-390.webp"><img src="/images/r2/relay-1440.webp" alt="The Relay: six bots' latest turns side by side, each with tool count, duration, context and model" loading="lazy" /></picture></div><figcaption>The Relay: every bot's latest turn, with tools, time, context and model.</figcaption></figure>
@@ -120,7 +121,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
     <ul class="ticks">
       <li><b>Recent messages stay word for word.</b> Your last exchanges are never trimmed.</li>
       <li><b>Older stretches become summaries</b>, written in the background when a conversation goes quiet.</li>
-      <li><b>Old details on request:</b> a smaller model searches the full history and returns the relevant quotes with their sources.</li>
+      <li><b>Old details on request:</b> a smaller model searches the history that bot is allowed to see and returns the relevant quotes with their sources.</li>
       <li><b>Long turns compact themselves</b>, and you set the mix of summaries and history per bot.</li>
     </ul>
   </div>
@@ -148,11 +149,11 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   <div>
     <div class="eyebrow">Voice and more</div>
     <h2>Talk to it. It talks back, locally.</h2>
-    <p class="lead">Call your bots or dictate into the message box. Speech recognition and speech run on your own hardware, not a voice cloud.</p>
+    <p class="lead">Call your bots or dictate into the message box. Voice runs through the speech services your install has set up.</p>
     <ul class="ticks">
       <li><b>3D avatars:</b> give a bot a VRM character that moves while it speaks.</li>
       <li><b>Android app:</b> a thin shell that makes a BawtHub call a real phone call for headsets and the car.</li>
-      <li><b>It runs itself:</b> BawtHub can restart, update and repair its own services, behind the same approvals.</li>
+      <li><b>Its own ops:</b> bots can run BawtHub's service actions, behind the approvals you set.</li>
     </ul>
   </div>
   <figure><div class="shot" data-slot="voice"><picture><source media="(max-width:600px)" srcset="/images/r2/voice-call-390.webp"><img src="/images/r2/voice-call-1440.webp" alt="A voice call in progress, with the chat still visible" loading="lazy" /></picture></div></figure>
@@ -170,8 +171,8 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 </div></section>
 
 <section class="final"><div class="wrap">
-  <h2>Keep every word. Keep it home.</h2>
-  <p class="lead" style="margin:0 auto 28px">No telemetry. No account to sign up for.</p>
+  <h2>Keep the record. Keep it home.</h2>
+  <p class="lead" style="margin:0 auto 28px">No telemetry. No hosted signup. Your record, in your database.</p>
   <a class="btn pri" href="#install">Install BawtHub</a>
 </div></section>
 
