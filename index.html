@@ -64,13 +64,13 @@ nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
 
 /* hero */
 .hero{padding:80px 0 70px;border-bottom:1px solid var(--rule)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
 .eyebrow{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:22px}
 .lede{font-size:20px;color:#d6cfc2;max-width:36em;margin:26px 0 30px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
 .term{background:#07080a;border:1px solid var(--rule2);border-radius:10px;overflow:hidden}
 .term-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--rule);font:12px var(--mono);color:var(--dim)}
-.term pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.5 var(--mono);color:#e7dfcf}
+.term pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 var(--mono);color:#e7dfcf}
 .term .pr{color:var(--amber);margin-right:10px;user-select:none}
 .copy{min-height:32px;padding:0 12px;border-radius:6px;background:var(--ink3);color:var(--tx);border:1px solid var(--rule2);font:12px var(--mono);cursor:pointer}
 .copy:hover{border-color:var(--amber)}
@@ -159,9 +159,8 @@ figure{margin:0}
 .shot img{width:100%;height:auto}
 .shot figcaption{padding:10px 14px;font:12px var(--mono);color:var(--mu);border-top:1px solid var(--rule)}
 .shot figcaption::before{content:"current build · ";color:var(--green)}
-.split{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.split.rev{grid-template-columns:.75fr 1.25fr}
-.split.rev>:first-child{order:2}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
+.split.rev{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
 .pts{list-style:none;margin:0;padding:0;counter-reset:p}
 .pts li{counter-increment:p;padding:16px 0;border-top:1px solid var(--rule);color:var(--mu);font-size:15.5px}
 .pts li:first-child{border-top:0}
@@ -391,8 +390,10 @@ footer a:hover{color:var(--amber)}
       <div class="call">context_recall(query="setup page chat model button, why it changed")</div>
       <p class="who">Bot</p>
       <p class="a">People who had already connected a provider were still told to connect one. The fix sends them to add a chat model instead, and the reviewer asked for a shorter label because the button adds the model for every selected bot. <span class="cite">message</span><span class="cite">task · review</span><span class="cite">task · step</span></p>
-      <p class="ex">Example exchange. Real answers link each quote to the record it came from.</p>
+      <p class="ex">Example exchange. Real answers cite the record each quote came from.</p>
     </div>
+    <div class="gap"></div>
+    <figure class="shot"><img src="/images/r2/recall-1440.webp" width="1440" height="900" alt="A real recall in BawtHub: the bot calls context_recall, gets three findings with the quoted source, and answers citing the exact message IDs" loading="lazy"><figcaption>a real recall, citing message IDs</figcaption></figure>
   </div>
 </section>
 
@@ -406,7 +407,7 @@ footer a:hover{color:var(--amber)}
       </div>
     </div>
     <div class="split">
-      <figure class="shot" data-r2="tool-cards"><img src="/images/r2/PLACEHOLDER-tool-cards" alt="Tool cards in a BawtHub chat: a file read opened to its result and an edit showing its diff, each with timing and token counts" loading="lazy"><figcaption>tool cards in a chat turn</figcaption></figure>
+      <figure class="shot" data-r2="tool-cards"><img src="/images/r2/chat-tools-1440.webp" width="1440" height="900" alt="A BawtHub chat turn: ToolSearch, WebFetch and Bash each in their own box with timing and tokens, the Bash box open to its command and output, then the reply with duration, context, provider and model" loading="lazy"><figcaption>tool cards in a chat turn</figcaption></figure>
       <ol class="pts">
         <li><b>Every call is a card</b>What it did, how long it took, what it cost in tokens and which model ran it. Open one for the exact change.</li>
         <li><b>Steer mid-turn</b>Send a correction while the agent is working. It picks it up and carries on rather than starting over.</li>
@@ -420,7 +421,7 @@ footer a:hover{color:var(--amber)}
         <li><b>Every bot on one board</b>Relay shows each active and recent turn: prompt, tools, duration, model and linked task.</li>
         <li><b>Close the laptop</b>The agents keep running on your machine while you're away.</li>
       </ol>
-      <figure class="shot" data-r2="relay"><img src="/images/r2/PLACEHOLDER-relay" alt="The Relay board listing several bots' current and recent turns" loading="lazy"><figcaption>Relay, every bot's turns</figcaption></figure>
+      <figure class="shot" data-r2="relay"><img src="/images/r2/relay-1440.webp" width="1440" height="900" alt="The Relay grid: six bots' latest turns side by side, each with prompt, response, tool count, duration, context use and model" loading="lazy"><figcaption>Relay, every bot's turns</figcaption></figure>
     </div>
   </div>
 </section>
@@ -495,7 +496,7 @@ footer a:hover{color:var(--amber)}
         <div class="panel"><h3>Task board</h3><p>What each bot is working on, what's waiting on you and what's done. Projects group related cards; Retro and Releases show what shipped and what it took.</p></div>
         <div class="panel"><h3>Campus</h3><p>A live map of your bots. Each has a house where it works, and you can watch tasks move between them.</p></div>
       </div>
-      <figure class="shot" data-r2="tasks"><img src="/images/r2/PLACEHOLDER-tasks" alt="The BawtHub task board" loading="lazy"><figcaption>the task board</figcaption></figure>
+      <figure class="shot" data-r2="tasks"><img src="/images/r2/board-1440.webp" width="1440" height="900" alt="The BawtHub task board: a fleet strip with each bot's status above Review, Doing, Waiting, To do and Done lanes" loading="lazy"><figcaption>the task board</figcaption></figure>
     </div>
   </div>
 </section>
@@ -568,7 +569,9 @@ footer a:hover{color:var(--amber)}
     </div>
     <div class="gap"></div>
     <div class="phones" data-r2="phone">
-      <figure class="shot"><img src="/images/r2/PLACEHOLDER-phone" alt="BawtHub chat on a phone" loading="lazy"><figcaption>chat on a phone</figcaption></figure>
+      <figure class="shot"><img src="/images/r2/voice-call-390.webp" width="390" height="844" alt="A voice call on a phone: the chat stays visible and the composer reads Listening, with mute and end buttons" loading="lazy"><figcaption>a voice call</figcaption></figure>
+      <figure class="shot"><img src="/images/r2/chat-tools-390.webp" width="390" height="844" alt="A chat on a phone with a Bash tool box opened to its command and output" loading="lazy"><figcaption>tool calls on a phone</figcaption></figure>
+      <figure class="shot"><img src="/images/r2/board-390.webp" width="390" height="844" alt="The task board on a phone: fleet strip and lane tabs" loading="lazy"><figcaption>the board on a phone</figcaption></figure>
     </div>
   </div>
 </section>
