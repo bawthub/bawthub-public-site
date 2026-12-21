@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BawtHub · a flight recorder for your AI team</title>
-<meta name="description" content="A self-hosted team of chat bots and coding agents. Every message, tool call, task step, review, approval and token is logged in a database on your own machine, and you or the bots can recall any of it.">
+<meta name="description" content="A self-hosted team of chat bots and coding agents. Every message, tool call, task step, review, approval and token is logged in a database on your own machine, and you, or any bot you give access, can recall it later.">
 <meta name="theme-color" content="#07080b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="BawtHub · a flight recorder for your AI team">
-<meta property="og:description" content="Every message, tool call, task step, review and token, logged on your own hardware and recallable later.">
+<meta property="og:description" content="Every message, tool call, task step, review and token, kept on your own hardware and recallable later.">
 <meta property="og:image" content="/images/r2/relay-1440.webp">
 <style>
 :root{
@@ -222,12 +222,12 @@ footer p{max-width:720px;margin:0 0 10px}
     <div>
       <p class="eyebrow">Recording · self-hosted</p>
       <h1>A flight recorder<br>for your <span class="hl">AI team.</span></h1>
-      <p class="lede">BawtHub runs a team of chat bots and coding agents on your own machine. Every message, tool call, task step, review, approval and token is written to a database on that machine, and you or the bots can pull any of it back up later.</p>
+      <p class="lede">BawtHub runs a team of chat bots and coding agents on your own machine. Every message, tool call, task step, review, approval and token is written to a database on that machine. You can pull it back up later, and so can any bot you let read it.</p>
       <div class="cta">
         <a class="btn primary" href="#install">Install with one line</a>
         <a class="btn" href="https://github.com/bawthub/bawthub">View on GitHub</a>
       </div>
-      <div class="facts"><span>Mac, Linux, Windows</span><span>Runs in Docker</span><span>Bring any model</span><span>Source-available</span></div>
+      <div class="facts"><span>Mac, Linux, Windows</span><span>Runs in Docker</span><span>Bring your own models</span><span>Source-available</span></div>
     </div>
 
     <div class="box" aria-label="Illustration: records being written to a database on your machine">
@@ -246,15 +246,15 @@ footer p{max-width:720px;margin:0 0 10px}
 <section id="home" style="padding-top:40px">
   <div class="wrap">
     <p class="eyebrow">Where it lives</p>
-    <h2>The record never leaves your box.<br><span class="hl">Only the question does.</span></h2>
-    <p class="sub">BawtHub isn't a service we host. The installer starts the app, the database and the bots on your hardware. What goes out is exactly what a model needs to answer, sent to the provider you chose.</p>
+    <h2>The record stays on your box.<br><span class="hl">What goes out is what you turn on.</span></h2>
+    <p class="sub">BawtHub isn't a service we host. The installer starts the app, the database and the bots on your hardware. What goes out is the prompt and context each model call needs, plus whatever the services you switch on send, to the providers you choose.</p>
     <div class="split">
       <div class="card home">
         <h3>Stays on your machine</h3>
         <ul>
           <li><b>Every conversation</b>, including what bots send each other.</li>
-          <li><b>Tool calls</b> with their arguments and complete output.</li>
-          <li><b>Tasks, steps, reviews and approvals</b>, with their full history.</li>
+          <li><b>Tool calls</b> with their arguments and results.</li>
+          <li><b>Tasks, steps, reviews and approvals</b>, with their history.</li>
           <li><b>Memory</b>, and the search index over it, built by a small embedding model that runs on your CPU.</li>
           <li><b>Token and timing logs</b> for every model response.</li>
           <li><b>The default voices</b>: speech-to-text and text-to-speech run locally (on the CPU, or on an NVIDIA GPU if you have one).</li>
@@ -263,10 +263,11 @@ footer p{max-width:720px;margin:0 0 10px}
       <div class="card away">
         <h3>Goes out only when you set it up</h3>
         <ul>
-          <li><b>Model calls.</b> Each turn sends its prompt and context to the provider that bot uses. Point a bot at a local model and that stays home too.</li>
+          <li><b>Model calls.</b> Each turn sends its prompt and context, which can include history and memory, to the provider that bot uses. Point a bot at a local model and that stays home too.</li>
+          <li><b>Background models</b> for recall and summaries, which read history excerpts and can use a different provider from the bot.</li>
           <li><b>Tools that reach the web</b>, like search or fetching a page, when a bot uses them.</li>
           <li><b>Optional cloud voices</b>, such as Azure Speech, if you add a key.</li>
-          <li><b>Updates</b>: the installer downloads signed releases and images from GitHub.</li>
+          <li><b>Install and updates</b>: the installer downloads signed releases and images from GitHub, and can register a name for your box on your network.</li>
         </ul>
       </div>
     </div>
@@ -279,10 +280,10 @@ footer p{max-width:720px;margin:0 0 10px}
   <div class="wrap">
     <p class="eyebrow">The record</p>
     <h2>Every speck of data, written down.</h2>
-    <p class="sub">Nothing is summarised away to save space. Each kind of record has its own table, linked to the turn, bot, task and person it belongs to.</p>
+    <p class="sub">Each kind of record has its own table, linked to the turn, bot, task and person it belongs to.</p>
     <div class="rec-grid">
-      <div class="rec"><span class="tag k message">Messages</span><h3>Every conversation</h3><p>Each bot's full history with you, plus every message bots deliver to each other.</p><div class="tbl">messages · inter_bot_deliveries</div></div>
-      <div class="rec"><span class="tag k tool">Tool calls</span><h3>The command and the whole result</h3><p>What a bot ran, with its arguments and complete output, not a truncated preview.</p><div class="tbl">tool_call_records · tool_call_result_payloads</div></div>
+      <div class="rec"><span class="tag k message">Messages</span><h3>Every conversation</h3><p>Each bot's history with you, plus the messages bots deliver to each other.</p><div class="tbl">messages · inter_bot_deliveries</div></div>
+      <div class="rec"><span class="tag k tool">Tool calls</span><h3>The command and the whole result</h3><p>What a bot ran, with its arguments and the result it got back.</p><div class="tbl">tool_call_records · tool_call_result_payloads</div></div>
       <div class="rec"><span class="tag k tokens">Tokens &amp; time</span><h3>What every answer cost</h3><p>Model, fresh and cached input tokens, output tokens and timing for each model response.</p><div class="tbl">llm_response_records · turn_logs</div></div>
       <div class="rec"><span class="tag k diff">Changed files</span><h3>The actual patch</h3><p>Files an agent edited, tied to the turn and task, with the diff saved next to them.</p><div class="tbl">turn_changed_files · turn_diff_payloads</div></div>
       <div class="rec"><span class="tag k step">Tasks</span><h3>Steps and handoffs</h3><p>Every card, its steps and their output, who held it, and each edit to its title and description.</p><div class="tbl">AgentTask · AgentStep · AgentActivity · AgentTaskTextRevision</div></div>
@@ -301,7 +302,7 @@ footer p{max-width:720px;margin:0 0 10px}
         <p class="eyebrow">Recall</p>
         <h2>Ask what happened.<br><span class="hl">Get the quote.</span></h2>
         <ul class="points">
-          <li><span class="ic">?</span><div><b>Plain-language recall</b><span>Ask "what did I ask you about Python?" A separate model searches the history for the bot and returns short quotes, so the bot's own context stays clean.</span></div></li>
+          <li><span class="ic">?</span><div><b>Plain-language recall</b><span>Ask "what did I ask you about Python?" A separate model, which can be a different provider, searches the history the bot is allowed to read and returns short quotes, so the bot's own context stays clean.</span></div></li>
           <li><span class="ic">#</span><div><b>Cited down to the message</b><span>The answer names the exact messages it came from, and the bot can open the conversation around any of them.</span></div></li>
           <li><span class="ic">⌕</span><div><b>Exact search</b><span>Find a literal phrase or ID across the bots you're allowed to read, or browse a time window.</span></div></li>
           <li><span class="ic">↺</span><div><b>Forgetting is reversible</b><span>Hide messages from a bot's memory and restore them later. Hiding doesn't delete anything.</span></div></li>
@@ -323,13 +324,13 @@ footer p{max-width:720px;margin:0 0 10px}
         <p class="eyebrow">Watch it work</p>
         <h2>Nothing happens off camera.</h2>
         <ul class="points">
-          <li><span class="ic">▸</span><div><b>Every tool call, live</b><span>Each call appears as it runs, with the real command and its full output when you open it.</span></div></li>
+          <li><span class="ic">▸</span><div><b>Every tool call, live</b><span>Each call appears as it runs, with the real command and its output when you open it.</span></div></li>
           <li><span class="ic">↪</span><div><b>Steer mid-turn</b><span>Send a message while an agent is working. It reads your correction and carries on instead of starting over.</span></div></li>
           <li><span class="ic">Σ</span><div><b>Numbers on every reply</b><span>Time taken, context used, provider and model sit under each answer.</span></div></li>
         </ul>
       </div>
       <div class="duo">
-        <figure class="shot"><button type="button" data-full="/images/r2/chat-tools-1440.webp" aria-label="Enlarge: chat with live tool calls"><img src="/images/r2/chat-tools-1440.webp" width="1440" height="900" alt="A chat where the bot searches tools, fetches python.org and runs a Bash command that writes and runs hello.py, with the command and output expanded." loading="lazy"></button><figcaption><b>real capture</b> · tool calls with full output</figcaption></figure>
+        <figure class="shot"><button type="button" data-full="/images/r2/chat-tools-1440.webp" aria-label="Enlarge: chat with live tool calls"><img src="/images/r2/chat-tools-1440.webp" width="1440" height="900" alt="A chat where the bot searches tools, fetches python.org and runs a Bash command that writes and runs hello.py, with the command and output expanded." loading="lazy"></button><figcaption><b>real capture</b> · tool calls with their output</figcaption></figure>
         <figure class="shot phone"><button type="button" data-full="/images/r2/chat-tools-390.webp" aria-label="Enlarge: tool calls on a phone"><img src="/images/r2/chat-tools-390.webp" width="390" height="844" alt="The same chat on a phone with the Bash box expanded." loading="lazy"></button><figcaption>phone</figcaption></figure>
       </div>
     </div>
@@ -343,11 +344,11 @@ footer p{max-width:720px;margin:0 0 10px}
     <h2>Not one chatbot. A team with jobs.</h2>
     <p class="sub">Give each bot a name, a model, a personality and a voice. Tags give it a job: a tag carries instructions and skills, so changing a tag changes every bot that has it.</p>
     <div class="roles">
-      <div class="role"><span class="badge">coder</span><h3>Builds it</h3><p>Coding agents on Claude Code or Codex. Each task gets its own git worktree, so two agents never edit the same files at once.</p></div>
+      <div class="role"><span class="badge">coder</span><h3>Builds it</h3><p>Coding agents on Claude Code or Codex. They can work in separate git worktrees, so two agents don't trip over each other's files.</p></div>
       <div class="role"><span class="badge">reviewer</span><h3>Checks it</h3><p>Reads the actual change against what you asked for and leaves a verdict with findings.</p></div>
       <div class="role"><span class="badge">coordinator</span><h3>Keeps it moving</h3><p>Hands cards to whoever is free, spots stalled work and closes cards once the evidence is in.</p></div>
       <div class="role"><span class="badge">arbiter</span><h3>Merges it</h3><p>Runs the tests that cover a change, merges it and sorts out conflicts between agents.</p></div>
-      <div class="role"><span class="badge">chat</span><h3>Talks with you</h3><p>Everyday companions with long memory and a voice, on any model, including local ones.</p></div>
+      <div class="role"><span class="badge">chat</span><h3>Talks with you</h3><p>Everyday companions with long memory and a voice, on the model you pick, including local ones.</p></div>
       <div class="role"><span class="badge">yours</span><h3>Whatever you need</h3><p>Write a prompt, pick a model and tools, add tags. It's running the moment you save.</p></div>
     </div>
     <div style="margin-top:44px" class="duo">
@@ -366,7 +367,7 @@ footer p{max-width:720px;margin:0 0 10px}
     <ol class="flow">
       <li><b>Ask</b><span>Your words, and any screenshot, go on the card.</span><em>message → card</em></li>
       <li><b>Assign</b><span>A coordinator gives it to a free bot. The handoff is logged.</span><em>activity</em></li>
-      <li><b>Build</b><span>The agent works in its own worktree while you watch.</span><em>tool calls · diffs</em></li>
+      <li><b>Build</b><span>The agent does the work while you watch, in a separate git worktree when you set one up.</span><em>tool calls · diffs</em></li>
       <li><b>Review</b><span>A reviewer leaves a verdict. Findings go back to the builder.</span><em>review · findings</em></li>
       <li><b>Ship</b><span>Focused tests, a commit authored by the bot, a release that records itself.</span><em>commit · release</em></li>
       <li><b>Verify</b><span>The bot checks the live result and puts screenshots on the card.</span><em>receipt</em></li>
@@ -473,7 +474,7 @@ footer p{max-width:720px;margin:0 0 10px}
       <li>Checks for Docker, Compose, git and curl, and tells you the exact fix if one is missing.</li>
       <li>Downloads the latest signed release and writes your settings file once.</li>
       <li>Starts the app, the bot backend, the database and the agent bridge from pinned images.</li>
-      <li>Prints the address of your setup page. Run it again with <code>update</code> on the end to upgrade.</li>
+      <li>Prints the address of your setup page. To upgrade later, run the same install line again.</li>
     </ol>
   </div>
 </section>
@@ -503,7 +504,7 @@ footer p{max-width:720px;margin:0 0 10px}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Example records for the hero illustration (labelled as an illustration on the page).
   const EX = [
-    ['message','you → nova: the clip bar should loop the idle'],
+    ['message','you → coder: the clip bar should loop the idle'],
     ['step','card created with your words + screenshot'],
     ['step','assigned coordinator → coder'],
     ['tool','Read src/avatar/clipBar.tsx · 412 lines'],
@@ -517,7 +518,7 @@ footer p{max-width:720px;margin:0 0 10px}
     ['review','approve · finding resolved'],
     ['approval','restart dev backend · granted'],
     ['memory','“prefers one item at a time”'],
-    ['message','you → nova: why did we change the loop?'],
+    ['message','you → chat bot: why did we change the loop?'],
     ['tool','recall · 3 quotes from 2 cards'],
   ];
   const log = document.getElementById('log'), count = document.getElementById('count'), last = document.getElementById('last');
