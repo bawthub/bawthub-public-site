@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>BawtHub: your bot team's whole record, on your own machine</title>
-<meta name="description" content="BawtHub is a self-hosted team of chat bots and coding agents. Every message, tool call, turn, task, review and memory is recorded in a database on your own machine, and you or any bot can look it up later."/>
+<meta name="description" content="BawtHub is a self-hosted team of chat bots and coding agents. Every message, tool call, turn, task, review and memory is recorded in a database on your own machine, and you, or a bot allowed to read that history, can look it up later."/>
 <meta property="og:title" content="BawtHub: your bot team's whole record, on your own machine"/>
 <meta property="og:description" content="Self-hosted chat bots and coding agents. Everything they say and do is logged, searchable, and kept on your hardware."/>
 <meta name="theme-color" content="#060b14"/>
@@ -305,9 +305,9 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
 <header class="hero" id="top">
   <div class="wrap grid">
     <div>
-      <span class="kicker"><span class="dot"></span>Self-hosted · no account · source-available</span>
+      <span class="kicker"><span class="dot"></span>Self-hosted · no hosted signup · source-available</span>
       <h1>Everything your bots did. <em>On your machine.</em></h1>
-      <p class="lede">BawtHub is a team of chat bots and coding agents that runs on your own computer. <strong>Every message, tool call, turn, task, review and memory is written to a database on your own disk</strong>, and you, or any bot, can look it up later. What has to leave is the model call itself, to the provider you picked.</p>
+      <p class="lede">BawtHub is a team of chat bots and coding agents that runs on your own computer. <strong>Every message, tool call, turn, task, review and memory is written to a database on your own disk</strong>, and you can look it up later, as can any bot allowed to read that history. What has to leave is the model call itself, to the provider you picked.</p>
       <div class="cta">
         <a class="btn pri" href="#install">Install with one line</a>
         <a class="btn" href="#home">What stays, what leaves</a>
@@ -343,7 +343,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   <div class="wrap">
     <div class="folio"><b>01</b><span>Stays home</span><span class="rule"></span><span>what stays, what leaves</span></div>
     <h2>Your history lives on your disk, not in someone's cloud.</h2>
-    <p class="lede">BawtHub has no hosted service and no account to make. The installer starts a PostgreSQL database and storage volumes on your own machine, and <strong>that's where every record goes</strong>. Here is exactly where the line is.</p>
+    <p class="lede">BawtHub has no hosted service and nothing to sign up for: you create your own administrator login on your own install. The installer starts a PostgreSQL database and storage volumes on your own machine, and <strong>that's where every record goes</strong>. Here is exactly where the line is.</p>
 
     <div class="bound">
       <div class="side home">
@@ -393,7 +393,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
       <div class="rec head" role="row"><span>Record</span><span>What's stored</span><span>Where you open it</span></div>
       <div class="rec" style="--c:var(--msg)"><h3>Messages</h3><p>Every message in every chat, with its <b>bot, author, attachments and the model's reasoning</b>. Typing, dictation and calls land in the same conversation. A message you tell a bot to forget is moved to a separate table, not destroyed.</p><div class="where"><span>Chat</span><span>History</span></div></div>
       <div class="rec" style="--c:var(--tool)"><h3>Tool calls</h3><p>Each call's <b>arguments, result, start and end time, duration, errors and approval</b>. Long output is stored in full and can be opened or downloaded, not cut to a preview.</p><div class="where"><span>Tool cards in chat</span><span>Turn logs</span></div></div>
-      <div class="rec" style="--c:var(--step)"><h3>Turns</h3><p>The raw request and response of every bot turn, plus <b>the exact body that went to the provider</b> (credentials stripped), and your subscription quota at that moment.</p><div class="where"><span>Turn logs</span></div></div>
+      <div class="rec" style="--c:var(--step)"><h3>Turns</h3><p>The raw request and response of a bot's turns, plus, where the backend captures it, <b>the body that went to the provider</b> (credentials stripped) and your subscription quota at that moment.</p><div class="where"><span>Turn logs</span></div></div>
       <div class="rec" style="--c:var(--cost)"><h3>Tokens and cost</h3><p><b>Input, output and cache tokens</b> per response and per background job. Cost uses the figure the provider reports or the prices you enter for a model; otherwise it's shown as unknown rather than guessed.</p><div class="where"><span>Usage</span><span>Weekly Retro</span></div></div>
       <div class="rec" style="--c:var(--commit)"><h3>Changed files</h3><p>Files an agent changes, <b>including through shell commands</b>, are tied to the turn and bot that changed them, with before-and-after content. Commits are mapped back to the bot and turn that made them.</p><div class="where"><span>Changes</span><span>Files</span></div></div>
       <div class="rec" style="--c:var(--review)"><h3>Tasks</h3><p>Every card keeps its <b>steps, reviews and findings (file, line, severity, resolution), text revisions, activity</b> and the turns that worked on it.</p><div class="where"><span>Board</span><span>All Tasks</span><span>Releases</span><span>Weekly Retro</span></div></div>
@@ -455,12 +455,12 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   <div class="wrap">
     <div class="folio"><b>04</b><span>The team</span><span class="rule"></span><span>bots you shape</span></div>
     <h2>Not one chatbot. A team on one box.</h2>
-    <p class="lede">Make as many bots as you like, each with <strong>its own model, voice, personality and memory</strong>. Some just chat. Others are coding agents running Claude Code or Codex. They share one filesystem, hand work to each other, and every handoff is recorded.</p>
+    <p class="lede">Make as many bots as you like, each with <strong>its own model, voice, personality and memory</strong>. Some just chat. Others are coding agents running Claude Code or Codex. They hand work to each other through cards and messages, and those handoffs are recorded.</p>
 
     <div class="team">
       <div>
         <div class="roles">
-          <div class="role"><span class="tg" style="background:rgba(255,181,71,.14);color:var(--tool)">coder</span><p>Takes a card, works in its own git worktree, runs the tests that cover the change and commits.</p></div>
+          <div class="role"><span class="tg" style="background:rgba(255,181,71,.14);color:var(--tool)">coder</span><p>Takes a card, can work in a separate git worktree, runs the tests that cover the change and commits.</p></div>
           <div class="role"><span class="tg" style="background:rgba(255,107,181,.14);color:var(--review)">reviewer</span><p>Reviews another bot's change and files findings with file, line and severity.</p></div>
           <div class="role"><span class="tg" style="background:rgba(94,230,255,.12);color:var(--msg)">coordinator</span><p>Keeps the board moving: assigns cards, chases stalls, closes finished work.</p></div>
           <div class="role"><span class="tg" style="background:rgba(94,240,160,.12);color:var(--decide)">your own tag</span><p>Tags carry instructions and skills. Change a tag and every bot wearing it changes.</p></div>
@@ -491,12 +491,12 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   <div class="wrap">
     <div class="folio"><b>05</b><span>The work</span><span class="rule"></span><span>request to commit</span></div>
     <h2>From your request to a commit, one chain you can walk back.</h2>
-    <p class="lede">Ask for something and it becomes a card. The card gets a bot, the bot gets a worktree, and every turn, tool call, changed file and review hangs off that card. <strong>Months later you can walk it backwards</strong>, from a line of code to the sentence that asked for it.</p>
+    <p class="lede">Ask for something and it becomes a card. The card gets a bot, and the turns, tool call, changed file and review hangs off that card. <strong>Months later you can walk it backwards</strong>, from a line of code to the sentence that asked for it.</p>
 
     <div class="chain">
       <div class="link"><span class="n">01 · ask</span><h3>Request</h3><p>Your words, and any screenshot, go on the card.</p></div>
       <div class="link"><span class="n">02 · card</span><h3>Task</h3><p>One owner, a status, steps and dependencies.</p></div>
-      <div class="link"><span class="n">03 · tree</span><h3>Worktree</h3><p>The bundled git skill gives each task its own worktree, so agents don't trample each other.</p></div>
+      <div class="link"><span class="n">03 · tree</span><h3>Worktree</h3><p>Coding agents can follow the bundled git skill and work in a separate worktree, so they don't trample each other.</p></div>
       <div class="link"><span class="n">04 · turns</span><h3>Work</h3><p>Reasoning, tool calls and edits stream live and are linked to the card.</p></div>
       <div class="link"><span class="n">05 · review</span><h3>Review</h3><p>Another bot reviews. Findings are kept; a blocker has to name the failure it prevents.</p></div>
       <div class="link"><span class="n">06 · ship</span><h3>Commit</h3><p>Each commit maps back to the bot and turn that made it, and cards are tagged to a release.</p></div>
@@ -597,7 +597,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
         <li><b>Downloads a signed release.</b> It verifies the release signature, and images are pulled by pinned digest.</li>
         <li><b>Starts everything locally.</b> The app, the bot backend, the agent bridge and its own PostgreSQL database.</li>
         <li><b>Shows your setup page.</b> Sign in with the AI subscriptions or keys you already have, and make your first bot.</li>
-        <li><b>Stays current.</b> Run the same line with <code>update</code> on the end to upgrade. Uninstalling keeps your data unless you ask it to wipe.</li>
+        <li><b>Stays current.</b> Run the install line again to update; your settings and data are kept. Uninstalling keeps your data unless you ask it to wipe. <a href="https://github.com/bawthub/bawthub/blob/main/docs/INSTALL.md#update-change-settings-or-remove">Update and removal guide</a>.</li>
       </ol>
     </div>
   </div>
