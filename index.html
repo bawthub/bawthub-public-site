@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BawtHub: a self-hosted home for your AI bots, with a record of everything they do</title>
-<meta name="description" content="BawtHub is a self-hosted web app for AI chat and coding agents. Every message, tool call, task step and review is stored in your own database, and you or your bots can find any of it later.">
+<title>BawtHub: self-hosted AI chat and coding agents. Everything kept, on your own machine</title>
+<meta name="description" content="BawtHub is a self-hosted web app for AI chat and coding agents. Every message, tool call, task step and review is stored in a database on your own machine, and you or your bots can find any of it later.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{
@@ -263,7 +263,7 @@ footer a{color:var(--dim)}
         <li><b>Your quota refreshes after every turn,</b> so you see how much of your plan is left before you hit the limit.</li>
       </ul>
     </div>
-    <figure class="shot" style="margin:0"><img src="images/r2/relay-1440.webp" alt="The Relay: each bot's latest turn with its tool count, duration, context use and model" loading="lazy"><figcaption>Current dev · Relay, six bots side by side</figcaption></figure>
+    <figure class="shot" style="margin:0"><img src="images/r2/relay-1440.webp" alt="The Relay: each bot's latest turn with its tool count, duration, context use and model"><figcaption>Current dev · Relay, six bots side by side</figcaption></figure>
   </div>
 </section>
 
@@ -281,7 +281,7 @@ footer a{color:var(--dim)}
         <li><b>About 90 small prompts,</b> each with one job, are put together for each session and turn. Change any of them, see what you changed, reset to the default.</li>
       </ul>
     </div>
-    <figure class="shot" style="margin:0"><img src="images/r2/recall-1440.webp" alt="A bot answers from recall, quoting the earlier messages it found and citing their IDs" loading="lazy"><figcaption>Current dev · a recall answer with its sources</figcaption></figure>
+    <figure class="shot" style="margin:0"><img src="images/r2/recall-1440.webp" alt="A bot answers from recall, quoting the earlier messages it found and citing their IDs"><figcaption>Current dev · a recall answer with its sources</figcaption></figure>
   </div>
 </section>
 
@@ -298,7 +298,7 @@ footer a{color:var(--dim)}
         <li><b>Any model behind the agent.</b> A proxy layer lets Claude Code run on other providers' models, like GLM or GPT, and work the same way.</li>
       </ul>
     </div>
-    <figure class="shot" style="margin:0"><img src="images/r2/chat-tools-1440.webp" alt="Chat with tool boxes: a web fetch and a Bash command expanded to show its command and output, then the reply" loading="lazy"><figcaption>Current dev · tool calls, each in its own box</figcaption></figure>
+    <figure class="shot" style="margin:0"><img src="images/r2/chat-tools-1440.webp" alt="Chat with tool boxes: a web fetch and a Bash command expanded to show its command and output, then the reply"><figcaption>Current dev · tool calls, each in its own box</figcaption></figure>
   </div>
 </section>
 
@@ -316,7 +316,7 @@ footer a{color:var(--dim)}
         <li><b>Campus:</b> a live map of your bots. Each has a house where it works, and you can watch tasks move between them.</li>
         <li><b>It runs itself:</b> bots can restart, update and repair BawtHub's own services, behind the same approvals.</li>
       </ul>
-      <figure class="shot" style="margin:0"><img src="images/r2/board-1440.webp" alt="Task board: a fleet strip of bots above Review, Doing, Waiting, To do and Done lanes" loading="lazy"><figcaption>Current dev · the task board</figcaption></figure>
+      <figure class="shot" style="margin:0"><img src="images/r2/board-1440.webp" alt="Task board: a fleet strip of bots above Review, Doing, Waiting, To do and Done lanes"><figcaption>Current dev · the task board</figcaption></figure>
     </div>
   </div>
 </section>
@@ -327,11 +327,11 @@ footer a{color:var(--dim)}
       <div class="eyebrow">07 · Beyond coding</div>
       <h2>The same bots talk, make things and show up on screen.</h2>
     </div>
-    <div class="cards">
-      <div class="card"><img src="images/r2/voice-call-1440.webp" alt="A voice call in progress: the composer reads Listening, with a call timer, Mute and End" loading="lazy"><div class="b"><h3>Voice</h3><p>Talk to your bots or dictate into the message box. Speech recognition and speech both run on your own hardware.</p></div></div>
-      <div class="card"><img src="images/r2/playground-1440.webp" alt="Playground inbox, where bots deliver pages and other artifacts with a one-line note" loading="lazy"><div class="b"><h3>Playground</h3><p>Bots deliver what they make, like a web page or a mockup, to one inbox with a one-line note. It opens right in the app.</p></div></div>
+    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="card"><img src="images/r2/voice-call-1440.webp" alt="A voice call in progress: the composer reads Listening, with a call timer, Mute and End"><div class="b"><h3>Voice</h3><p>Talk to your bots or dictate into the message box. Speech recognition and speech both run on your own hardware.</p></div></div>
+      <div class="card"><img src="images/r2/playground-1440.webp" alt="Playground inbox, where bots deliver pages and other artifacts with a one-line note"><div class="b"><h3>Playground</h3><p>Bots deliver what they make, like a web page or a mockup, to one inbox with a one-line note. It opens right in the app.</p></div></div>
       <div class="card"><div class="b"><h3>Avatars</h3><p>Give a bot a 3D VRM avatar that moves its mouth as it speaks. Three starter avatars ship with BawtHub.</p></div></div>
-      <div class="card"><img src="images/r2/settings-1440.webp" alt="Settings index, including MCP servers, Models, Voices and Host access" loading="lazy"><div class="b"><h3>Tools</h3><p>Connect MCP servers and pick which bots get each one. Web search and a browser are built in.</p></div></div>
+      <div class="card"><img src="images/r2/settings-1440.webp" alt="Settings index, including MCP servers, Models, Voices and Host access"><div class="b"><h3>Tools</h3><p>Connect MCP servers and pick which bots get each one. Web search and a browser are built in.</p></div></div>
     </div>
 
     <div class="head" style="margin:84px 0 0">
