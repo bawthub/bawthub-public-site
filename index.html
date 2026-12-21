@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>BawtHub: every word your agents say, kept on your own machine</title>
+<title>BawtHub: your agents' record, kept on your own hardware</title>
 <meta name="description" content="BawtHub is a self-hosted web UI for AI chat and coding agents. Every message, tool call, task, review and summary is stored in a Postgres database on your hardware, where you and your bots can search it."/>
 <meta name="theme-color" content="#07090d"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
@@ -206,8 +206,8 @@ footer.site a{color:var(--dim)}
 <header class="hero" id="top"><div class="wrap hero-grid">
   <div>
     <div class="kicker">Self-hosted AI chat and coding agents</div>
-    <h1>Nothing your agents do <em>is lost</em>. None of it leaves your machine.</h1>
-    <p class="lede">BawtHub is a web UI for AI chat and coding agents that you host yourself. <b>Every message, tool call, task step, review and summary is written to a Postgres database on your own hardware</b>, where you can search it and your bots can recall it. The only thing that goes out is the request to the model provider you picked.</p>
+    <h1>Nothing your agents do <em>is lost</em>. It's all on your hardware.</h1>
+    <p class="lede">BawtHub is a web UI for AI chat and coding agents that you host yourself. <b>Every message, tool call, task step, review and summary is written to a Postgres database on your own hardware</b>, where you can search it and your bots can recall it. Hosted models you choose receive the prompt and context they need; the record itself stays with you.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#install">Install on your machine</a>
       <a class="btn" href="https://github.com/bawthub/bawthub">Source on GitHub</a>
@@ -224,7 +224,7 @@ footer.site a{color:var(--dim)}
       <li><i class="dot d-a"></i><b>summary</b><s>older stretch</s></li>
       <li><i class="dot d-g"></i><b>memory</b><s>per bot</s></li>
     </ol>
-    <footer>Illustrative. <b>No telemetry, no account to sign up for.</b></footer>
+    <footer>Illustrative. <b>No telemetry. No hosted signup; you create a local admin account.</b></footer>
   </div>
 </div></header>
 
@@ -233,7 +233,7 @@ footer.site a{color:var(--dim)}
   <div class="sec-head">
     <div class="sec-no">02<b>The record</b></div>
     <div>
-      <h2>Every speck of work is <em>written down</em>.</h2>
+      <h2>The work is <em>written down</em>.</h2>
       <p>Most AI tools show you an answer and throw away the work behind it. BawtHub keeps the work. Each kind of record is stored, and each one can be found again later.</p>
     </div>
   </div>
@@ -243,7 +243,7 @@ footer.site a{color:var(--dim)}
     <div class="row"><div>tool calls</div><div>What the tool did, how long it took, its token cost and which model ran it.</div><div>Each call is a card you can open to see the exact change.</div></div>
     <div class="row"><div>tasks &amp; steps</div><div>What each bot is working on, what's waiting on you, and what's done.</div><div>The task board.</div></div>
     <div class="row"><div>reviews</div><div>Findings and verdicts on work that bots hand to each other.</div><div>On the task they belong to.</div></div>
-    <div class="row"><div>usage</div><div>Tokens per reply and per tool call; provider quota after each turn.</div><div>Tap the token count under any reply.</div></div>
+    <div class="row"><div>usage</div><div>Tokens per reply and per tool call; provider quota where the provider reports it.</div><div>Tap the token count under any reply.</div></div>
     <div class="row"><div>summaries &amp; memory</div><div>Background summaries of older stretches; each bot's own memory.</div><div>Bots pull them in automatically; you can read them.</div></div>
   </div>
 </div></section>
@@ -266,20 +266,21 @@ footer.site a{color:var(--dim)}
         <li>Tasks, steps and reviews</li>
         <li>Summaries and per-bot memory</li>
         <li>Bot profiles, prompts and settings</li>
-        <li>Embeddings for search (local model)</li>
-        <li>Speech recognition and speech output</li>
+        <li>Embeddings for search</li>
       </ul>
     </div>
-    <div class="wire"><span>one request per turn</span><div class="ln"></div><b>to the provider you chose</b></div>
+    <div class="wire"><span>prompt and context</span><div class="ln"></div><b>to the services you enable</b></div>
     <div class="box">
-      <div class="tag">Model provider</div>
+      <div class="tag">Services you choose</div>
       <ul>
         <li>Anthropic, OpenAI, xAI, OpenRouter, Moonshot, Z.AI</li>
-        <li>or nobody: Ollama / llama.cpp on your own box</li>
+        <li>Background models for summaries and search, if set to a hosted provider</li>
+        <li>Web search, browser, MCP servers and other tools you turn on</li>
+        <li>Or Ollama / llama.cpp for chat on your own box</li>
       </ul>
     </div>
   </div>
-  <p class="honest"><b>Plainly:</b> when a bot uses a hosted model, the prompt for that turn goes to that provider, under their terms. Your stored history, tool logs, tasks and memory stay in the Postgres database on your machine. With a local model, nothing leaves at all.</p>
+  <p class="honest"><b>Plainly:</b> when a bot uses a hosted model, the prompt for that turn goes to that provider, under their terms. Background models can be separate providers, and tools you enable (web search, browser, voice, MCP servers) contact their own services. What stays on your machine is the record: history, tool logs, tasks, reviews and memory live in your Postgres database. A local chat model alone does not make the install offline.</p>
 </div></section>
 
 <!-- 04 RECALL -->
@@ -287,7 +288,7 @@ footer.site a{color:var(--dim)}
   <div class="txt">
     <div class="kicker">04 &middot; Recall</div>
     <h2 style="margin:14px 0 20px">Ask about <em>months ago</em>. Get quotes, with sources.</h2>
-    <p>When a bot needs something from far back, a smaller model searches the full history and returns only the relevant quotes, with where each one came from. You can query the same database yourself.</p>
+    <p>When a bot needs something from far back, a smaller model searches the full history and returns only the relevant quotes, with where each one came from. A bot recalls only what it is permitted to see. You can query the same database yourself.</p>
     <ul>
       <li><b>Recent messages stay word for word.</b> Your last few exchanges are never trimmed.</li>
       <li><b>Older stretches become summaries</b>, written in the background when a conversation goes quiet.</li>
@@ -313,7 +314,7 @@ footer.site a{color:var(--dim)}
       <p>What it did, how long it took, what it cost in tokens and which model ran it. Open an Edit to see its diff, or a Read to see what came back.</p>
       <ul>
         <li><b>Usage in reach.</b> Tap the token count under any reply to see what fills the context.</li>
-        <li><b>Quota after every turn.</b> See how much of your plan is left before you hit the limit.</li>
+        <li><b>Plan usage in view.</b> For subscriptions that report it, see how much is left before you hit the limit.</li>
         <li><b>Heavy calls get flagged</b>, so you can find exactly where the waste was.</li>
       </ul>
     </div>
@@ -377,7 +378,7 @@ footer.site a{color:var(--dim)}
   <div class="txt">
     <div class="kicker">10 &middot; Repos</div>
     <h2 style="margin:14px 0 20px">Agents in worktrees. <em>You commit</em> from the browser.</h2>
-    <p>Clone a repo, let agents work in separate worktrees, then review the changes and commit from the browser. Every edit that led there is still on its tool card.</p>
+    <p>Clone a repo, let agents work in separate worktrees, then review the changes and commit from the browser. The edits that led there are on their tool cards.</p>
   </div>
   
 </div></section>
@@ -386,8 +387,8 @@ footer.site a{color:var(--dim)}
 <section id="voice"><div class="wrap split rev">
   <div class="txt">
     <div class="kicker">11 &middot; Voice and phone</div>
-    <h2 style="margin:14px 0 20px">Talk to it. <em>Speech stays local</em> too.</h2>
-    <p>Talk to your bots or dictate into the message box. Speech recognition and speech output both run on your own hardware. Use it from any browser, including your phone.</p>
+    <h2 style="margin:14px 0 20px">Talk to it. <em>Or dictate.</em></h2>
+    <p>Talk to your bots or dictate into the message box. Speech recognition and speech can run on your own hardware. Use it from any browser, including your phone.</p>
   </div>
   <figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/voice-call-390.webp"/><img src="images/r2/voice-call-1440.webp" alt="A voice call in progress: the composer reads Listening, with call timer, Mute and End, and the chat still visible" loading="lazy" width="1440" height="900"/></picture><figcaption>A voice call: the chat stays on screen while you talk.</figcaption></figure>
   
@@ -405,7 +406,7 @@ footer.site a{color:var(--dim)}
   <div class="grid3">
     <div class="card"><span class="n">SIGN IN</span><h3>Subscriptions</h3><p>Claude (Pro or Max), ChatGPT (Plus or Pro), Z.AI GLM Coding Plan, Kimi For Coding.</p></div>
     <div class="card"><span class="n">API KEY</span><h3>Provider keys</h3><p>Anthropic, OpenAI, xAI, OpenRouter and Moonshot.</p></div>
-    <div class="card"><span class="n">LOCAL</span><h3>Your own GPU</h3><p>Ollama or llama.cpp. Nothing leaves the machine.</p></div>
+    <div class="card"><span class="n">LOCAL</span><h3>Your own GPU</h3><p>Ollama or llama.cpp, so chat inference runs on your own hardware.</p></div>
   </div>
   <div class="chips"><span class="chip k">MCP servers, per bot</span><span class="chip k">web search built in</span><span class="chip k">browser built in</span></div>
   <div style="margin-top:40px"><figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/settings-390.webp"/><img src="images/r2/settings-1440.webp" alt="Settings index: You, Guidance, Appearance, Navigation, Integrations, MCP servers, Host access, Models, Context, Updates, Users, Voices" loading="lazy" width="1440" height="900"/></picture><figcaption>Settings: models, MCP servers, context budgets, voices and more, all on your install.</figcaption></figure></div>
