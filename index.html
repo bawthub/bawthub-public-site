@@ -27,7 +27,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
   background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(31,78,140,.06) 31px 32px)}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 28px;position:relative;z-index:1}
 code,.mono{font-family:var(--mono)}
 ::selection{background:var(--red);color:#fff}
@@ -49,6 +49,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
 /* hero */
 .hero{padding:76px 0 64px;border-bottom:1px solid var(--rule)}
 .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:start}
+.hero .wrap>*,.split>*,.inst>*,.two>*,.prov>*{min-width:0}
 .eyebrow{font:600 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 h1{font:600 clamp(42px,6vw,74px)/1.02 var(--serif);letter-spacing:-.025em;margin:18px 0 22px}
 h1 em{font-style:italic;color:var(--red)}
