@@ -1,1504 +1,634 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BawtHub — Your own bot team, one command away.</title>
-<meta name="description" content="Install with one command on macOS or Linux. A self-hosted, always-on family of real coding agents you steer while they work — live reasoning, complete tool results, screenshots, changed files, and the final diff." />
-<meta property="og:title" content="BawtHub — Your own bot team, one command away." />
-<meta property="og:description" content="Observable, traceable agentic development: watch the reasoning, tools, artifacts, and changed files — then steer the active turn before the work lands." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://bawthub.com" />
-<meta name="theme-color" content="#050a13" />
-<link rel="icon" type="image/png" sizes="192x192" href="/images/app-icon-192.png" />
-<link rel="icon" type="image/png" sizes="512x512" href="/images/app-icon.png" />
-<link rel="apple-touch-icon" href="/images/app-icon.png" />
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&display=swap" />
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>BawtHub: a bot team that keeps the receipts</title>
+<meta name="description" content="BawtHub is a self-hosted team of chat bots and coding agents. Every message, tool call, task step, review, decision and cost is written down, and you or any bot can pull it back up later."/>
+<meta property="og:title" content="BawtHub: a bot team that keeps the receipts"/>
+<meta property="og:description" content="Self-hosted chat bots and coding agents. Every message, tool call, task step, review, decision and cost is on the record, and retrievable."/>
+<meta property="og:image" content="https://bawthub.com/images/ui-relay.jpg"/>
+<meta name="theme-color" content="#060b14"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://api.fontshare.com"/>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
 <style>
-  :root{
-    --bg-0:#050a13;
-    --bg-1:#07111f;
-    --bg-2:#0c1830;
-    --panel:rgba(12,22,40,0.72);
-    --panel-2:rgba(255,255,255,0.04);
-    --line:rgba(255,255,255,0.10);
-    --line-strong:rgba(255,255,255,0.18);
-    --text:#ecf4ff;
-    --muted:#9cb0cb;
-    --dim:#6b809e;
-    --violet:#8b5cf6;
-    --cyan:#4fd1ff;
-    --teal:#4fffd1;
-    --pink:#ff63d8;
-    --orange:#ff8b4f;
-    --gold:#ffd24f;
-    --green:#65e89b;
-    --emerald:#34d399;
-    --sky:#38bdf8;
-    --amber:#fbbf24;
-    --red:#ff6f7d;
-    --sans:'Satoshi',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --mono:'SF Mono','Fira Code','Cascadia Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box}
-  *{background-repeat:no-repeat !important}
-  .noise::before,.grid-bg::after{background-repeat:repeat !important}
-  html{scroll-behavior:smooth;color-scheme:dark}
-  html,body{margin:0;background:radial-gradient(1200px 720px at 80% -10%, #1a2750 0%, transparent 55%),radial-gradient(900px 560px at 0% 0%, #2a1758 0%, transparent 60%),linear-gradient(180deg,#0a1322 0%,#050a13 60%);background-color:#050a13 !important;color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  body{min-height:100vh;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  code{font-family:var(--mono)}
-  ::selection{background:rgba(79,209,255,.4);color:#fff}
+:root{
+  --ink:#060b14; --ink2:#0a1322; --panel:#0e1829; --panel2:#132036;
+  --line:rgba(160,190,230,.12); --line2:rgba(160,190,230,.22);
+  --text:#e7edf7; --mute:#8a9bb5; --dim:#5b6b85;
+  --msg:#5ee6ff; --tool:#ffb547; --step:#a78bfa; --review:#ff6bb5; --decide:#5ef0a0; --cost:#ffd86b; --commit:#7aa8ff; --deliver:#c4b5fd;
+  --display:"Clash Display",ui-sans-serif,system-ui,sans-serif;
+  --body:"Satoshi",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wrap:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(900px 520px at 85% -10%,rgba(94,230,255,.10),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(167,139,250,.08),transparent 60%),
+   repeating-linear-gradient(0deg,transparent 0 31px,rgba(160,190,230,.035) 31px 32px);}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+code,.mono{font-family:var(--mono)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+section{position:relative;z-index:1}
 
-  .noise::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:radial-gradient(rgba(255,255,255,.8) 0.5px,transparent 0.5px);background-size:14px 14px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,.05));z-index:0}
-  .grid-bg::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 25%,#000 30%,transparent 75%);z-index:0}
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(6,11,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px var(--display);letter-spacing:.01em}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--mute)}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:var(--text)}
+.nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font:600 15px var(--body);text-decoration:none;border:1px solid var(--line2);background:var(--panel);color:var(--text);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:rgba(94,230,255,.5)}
+.btn.pri{background:var(--msg);color:#04121a;border-color:transparent}
+.btn.pri:hover{filter:brightness(1.08)}
 
-  .shell{max-width:1200px;margin:0 auto;padding:24px 24px 80px;position:relative;z-index:1}
+/* ---------- section scaffolding ---------- */
+.sec{padding:120px 0 40px}
+.folio{display:flex;align-items:baseline;gap:14px;font:500 13px var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:14px;margin-bottom:34px}
+.folio b{color:var(--msg);font-weight:500}
+.folio .rule{flex:1}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:0;word-spacing:.12em;margin:0}
+h2{font-size:clamp(34px,4.6vw,58px);line-height:1.02;max-width:16ch}
+h3{font-size:22px;line-height:1.2}
+.lede{font-size:clamp(18px,1.7vw,21px);color:var(--mute);max-width:60ch;margin:22px 0 0}
+.lede strong{color:var(--text);font-weight:500}
+.hl{color:var(--msg)}
 
-  /* NAV */
-  .nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0 0;margin-bottom:56px}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.01em;font-size:18px}
-  .logo{width:40px;height:40px;border-radius:12px;object-fit:cover;display:block;box-shadow:0 12px 36px rgba(91,111,255,.4),inset 0 0 0 1px rgba(255,255,255,.15)}
-  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
-  .nav-links a{transition:color .15s}
-  .nav-links a:hover{color:var(--text)}
-  .nav-right{display:flex;align-items:center;gap:14px}
-  .nav-src{font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:7px;padding:9px 4px;transition:color .15s}
-  .nav-src:hover{color:var(--text)}
-  .cta{padding:11px 20px;border-radius:999px;background:linear-gradient(135deg, rgba(139,92,246,.95), rgba(79,209,255,.95));color:#fff;font-weight:600;font-size:14px;box-shadow:0 10px 28px rgba(79,121,255,.32);transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center;gap:8px}
-  .cta:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(79,121,255,.42)}
-  .cta svg{width:16px;height:16px}
+/* ---------- hero ---------- */
+.hero{padding:72px 0 40px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:start}
+.kicker{display:inline-flex;gap:10px;align-items:center;font:500 13px var(--mono);color:var(--mute);border:1px solid var(--line2);border-radius:99px;padding:6px 12px 6px 8px}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--decide);box-shadow:0 0 0 4px rgba(94,240,160,.15);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(94,240,160,.04)}}
+.hero h1{font-size:clamp(44px,6.4vw,86px);line-height:.98;margin:26px 0 0;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--msg),var(--step) 55%,var(--review));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{margin-top:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;font:500 13px var(--mono);color:var(--dim)}
+.facts span::before{content:"✓ ";color:var(--decide)}
 
-  /* HERO */
-  .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;padding:16px 0 72px}
-  .eyebrow{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:#cde0ff;font-size:13px;font-weight:500;margin-bottom:24px}
-  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2.4s infinite}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-  h1{margin:0 0 22px;font-size:clamp(44px,6.6vw,78px);line-height:.95;letter-spacing:-.045em;font-weight:800;color:#fff}
-  h1 .accent{color:var(--cyan)}
-  .lede{color:var(--muted);font-size:19px;line-height:1.6;max-width:568px;margin-bottom:30px}
-  .lede b{color:#dde7f7;font-weight:600}
-  .actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .secondary{padding:11px 20px;border-radius:999px;border:1px solid var(--line-strong);color:var(--text);background:rgba(255,255,255,.03);font-weight:500;font-size:14px;transition:background .15s,border-color .15s}
-  .secondary:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
-  .meta-row{display:flex;gap:22px;margin-top:34px;font-size:13px;color:var(--dim);flex-wrap:wrap}
-  .meta-row span{display:inline-flex;align-items:center;gap:8px}
-  .meta-row span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-  .meta-row span b{color:var(--text);font-weight:600}
+/* ledger */
+.ledger{background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(94,230,255,.05) inset}
+.lg-head{white-space:nowrap;display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--mute)}
+.lg-head .live{color:var(--decide)}
+.lg-head .sp{flex:1}
+.lg-rows{list-style:none;margin:0;padding:8px 0;font:12.5px/1.45 var(--mono)}
+.lg-rows li{display:grid;grid-template-columns:58px 66px 40px minmax(0,1fr) 44px;gap:10px;padding:7px 16px;align-items:baseline;border-left:2px solid transparent;transition:background .4s,border-color .4s,opacity .5s,transform .5s}
+.lg-rows li.pending{opacity:0;transform:translateY(6px)}
+.lg-rows li.cited{background:rgba(94,240,160,.08);border-left-color:var(--decide)}
+.lg-rows .t{color:var(--dim)}
+.lg-rows .k{font-weight:700;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em}
+.lg-rows .a{color:var(--mute)}
+.lg-rows .x{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-rows .x i{font-style:normal;color:var(--mute)}
+.lg-rows .id{color:var(--dim);text-align:right}
+.k.msg{color:var(--msg)}.k.tool{color:var(--tool)}.k.step{color:var(--step)}.k.review{color:var(--review)}.k.decide{color:var(--decide)}.k.cost{color:var(--cost)}.k.commit{color:var(--commit)}.k.deliver{color:var(--deliver)}
+.recall{border-top:1px solid var(--line);padding:14px 16px 16px;background:rgba(6,11,20,.5)}
+.rq{display:flex;gap:10px;align-items:center;font:13px var(--mono);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:var(--ink)}
+.rq .p{color:var(--decide);white-space:nowrap}
+.rq .q{color:var(--text);min-height:1.2em}
+.rq .caret{width:7px;height:15px;background:var(--msg);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ra{margin-top:12px;font-size:14.5px;line-height:1.55;color:var(--text);opacity:0;transition:opacity .6s}
+.ra.on{opacity:1}
+.ra .cite{font:600 11px var(--mono);color:var(--decide);background:rgba(94,240,160,.1);border:1px solid rgba(94,240,160,.25);border-radius:5px;padding:0 5px;margin:0 2px;white-space:nowrap}
+.ra small{display:block;margin-top:8px;font:12px var(--mono);color:var(--dim)}
 
-  /* hero text ambient glow */
-  .hero > div:first-child{position:relative;background:radial-gradient(ellipse 70% 55% at 28% 30%,rgba(79,209,255,.06),transparent 65%),radial-gradient(ellipse 45% 50% at 72% 60%,rgba(139,92,246,.04),transparent 60%)}
+/* ---------- record table ---------- */
+.records{margin-top:56px;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--ink2)}
+.rec{display:grid;grid-template-columns:220px minmax(0,1fr) 260px;gap:28px;padding:22px 26px;border-top:1px solid var(--line);align-items:start}
+.rec:first-child{border-top:0}
+.rec.head{font:500 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;padding:14px 26px;background:var(--panel)}
+.rec h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.rec h3::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c,var(--msg));flex:none}
+.rec p{margin:0;color:var(--mute);font-size:15.5px}
+.rec p b{color:var(--text);font-weight:500}
+.rec .where{font:13px/1.6 var(--mono);color:var(--mute)}
+.rec .where span{display:inline-block;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:0 4px 5px 0}
+.fine{margin-top:18px;font-size:14px;color:var(--dim);max-width:80ch}
+.fine b{color:var(--mute);font-weight:500}
 
-  /* hero media frame — holds the real screenshot or the demo video */
-  .hero-shot img{height:440px;object-fit:cover;object-position:top left}
-  .hero-shot video{display:block;width:100%;height:auto;background:#070d18}
-  .hero-shot.is-video{background:#070d18}
+/* ---------- recall split ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+.card{background:var(--ink2);border:1px solid var(--line2);border-radius:16px;padding:28px}
+.card .tag{font:500 12px var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.card h3{margin:10px 0 12px;font-size:26px}
+.card p{color:var(--mute);margin:0 0 16px;font-size:16px}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{padding:11px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}
+.card li b{color:var(--text);font-weight:500}
+.card li code{font-size:13px;color:var(--msg)}
+.term{margin-top:18px;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px;font:12.5px/1.6 var(--mono);color:var(--mute);overflow-x:auto;white-space:pre}
+.term .c{color:var(--decide)}.term .y{color:var(--tool)}.term .w{color:var(--text)}.term .d{color:var(--dim)}
 
-  /* SECTION SHELL */
-  .section{margin:120px 0;position:relative}
-  .section-head{margin-bottom:44px;max-width:780px;padding:36px 48px 20px;margin-left:-48px;margin-right:-48px;border-radius:32px;background:radial-gradient(ellipse 75% 90% at 22% 15%,rgba(79,209,255,.05),transparent 62%),radial-gradient(ellipse 55% 80% at 78% 45%,rgba(139,92,246,.035),transparent 60%)}
-  .kicker{font-size:13px;color:var(--cyan);font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
-  .section h2{font-size:clamp(32px,4vw,50px);font-weight:800;margin:0 0 16px;line-height:1.05;letter-spacing:-.03em;color:#fff}
-  .section h2 em{font-style:normal;color:var(--cyan)}
-  .section .lede2{color:var(--muted);font-size:18px;line-height:1.62;max-width:680px}
-  .section .lede2 b{color:#dde7f7;font-weight:600}
+/* ---------- shots ---------- */
+.shot{margin:0;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--panel);cursor:zoom-in;position:relative}
+.shot img,.shot video{width:100%;height:auto}
+.shot figcaption{padding:12px 16px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.shot figcaption b{color:var(--text);font-weight:500}
+.bigshot{margin-top:48px}
 
-  /* CONTRARIAN BET BAND */
-  .bet{margin:120px 0;padding:64px 48px;border-radius:28px;border:1px solid var(--line);position:relative;overflow:hidden;background:radial-gradient(900px 400px at 100% 0%,rgba(139,92,246,.14),transparent 60%),radial-gradient(700px 360px at 0% 100%,rgba(79,209,255,.08),transparent 60%),rgba(9,16,30,.6)}
-  .bet .tag{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);margin-bottom:22px}
-  .bet h2{font-size:clamp(30px,4.4vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:0 0 24px;max-width:900px}
-  .bet h2 .hide{color:var(--dim)}
-  .bet h2 .show{color:var(--cyan)}
-  .bet p{color:var(--muted);font-size:18px;line-height:1.65;max-width:720px;margin:0 0 14px}
-  .bet p b{color:#eaf1ff;font-weight:600}
-  .bet .punch{color:#eaf1ff;font-size:19px;font-weight:600;margin-top:24px;max-width:760px}
-  .bet .punch em{font-style:normal;color:var(--cyan)}
+/* ---------- team ---------- */
+.team{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;margin-top:56px;align-items:start}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role{background:var(--ink2);border:1px solid var(--line2);border-radius:14px;padding:18px}
+.role .tg{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;display:inline-block}
+.role p{margin:10px 0 0;font-size:15px;color:var(--mute)}
+.providers{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.prov{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--ink2)}
+.prov img{width:18px;height:18px;filter:invert(1) brightness(.9);opacity:.85}
+.prov.agent{border-color:rgba(255,181,71,.35);color:var(--text)}
 
-  /* VS */
-  .vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);margin-top:48px}
-  .vs-col{padding:30px 28px;background:rgba(255,255,255,.02)}
-  .vs-col.us{background:linear-gradient(180deg,rgba(79,209,255,.07),rgba(139,92,246,.04));border-left:1px solid var(--line)}
-  .vs-col h3{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-  .vs-col.us h3{color:var(--cyan)}
-  .vs-col .sub{font-size:20px;font-weight:700;margin-bottom:22px;color:var(--text);letter-spacing:-.01em}
-  .vs-col.us .sub{color:var(--cyan)}
-  .vs-col ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
-  .vs-col li{display:grid;grid-template-columns:20px 1fr;gap:11px;align-items:start;color:var(--muted);font-size:15px;line-height:1.5}
-  .vs-col li b{color:var(--text);font-weight:600}
-  .vs-col li .mk{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}
-  .vs-col.them li .mk{background:rgba(255,111,125,.12);color:var(--red)}
-  .vs-col.us li .mk{background:rgba(52,211,153,.14);color:var(--emerald)}
+/* ---------- chain ---------- */
+.chain{margin-top:56px;display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--ink2)}
+.link{padding:22px 18px 24px;border-left:1px solid var(--line);position:relative}
+.link:first-child{border-left:0}
+.link .n{font:500 12px var(--mono);color:var(--dim)}
+.link h3{font-size:18px;margin:8px 0 8px}
+.link p{margin:0;font-size:14.5px;color:var(--mute)}
+.link::after{content:"→";position:absolute;right:-9px;top:20px;color:var(--msg);font:16px var(--mono);z-index:2;background:var(--ink2)}
+.link:last-child::after{display:none}
+.statuses{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.st{font:600 11px var(--mono);letter-spacing:.05em;padding:4px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:40px;align-items:start}
+.bul{list-style:none;margin:0;padding:0}
+.bul li{padding:14px 0;border-top:1px solid var(--line);color:var(--mute);font-size:16px}
+.bul li b{color:var(--text);font-weight:500;display:block;margin-bottom:2px}
 
-  /* SHOT (real screenshot receipts) */
-  .shot{border-radius:18px;overflow:hidden;border:1px solid var(--line-strong);background:#070d18;box-shadow:0 30px 90px rgba(0,0,0,.55);position:relative}
-  .shot img{display:block;width:100%;height:auto}
-  .shot .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
-  .shot .bar span{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.16)}
-  .shot .bar span:nth-child(1){background:rgba(255,111,125,.7)}
-  .shot .bar span:nth-child(2){background:rgba(255,210,79,.7)}
-  .shot .bar span:nth-child(3){background:rgba(101,232,155,.7)}
-  .shot .bar .url{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--dim)}
-  .shot-tag{position:absolute;left:16px;bottom:16px;font-family:var(--mono);font-size:11px;color:#cde0ff;background:rgba(5,10,19,.82);border:1px solid var(--line);border-radius:8px;padding:6px 11px;backdrop-filter:blur(6px)}
-  /* SURFACE GALLERY */
-  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .gtile{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#070d18;box-shadow:0 20px 60px rgba(0,0,0,.4);transition:transform .2s,border-color .2s}
-  .gtile:hover{transform:translateY(-3px);border-color:var(--line-strong)}
-  .gtile img{display:block;width:100%;height:230px;object-fit:cover;object-position:top left}
-  .gtile.launcher img{object-position:center 68%}
-  .gtile figcaption{padding:13px 16px;font-size:12.5px;color:var(--muted);font-family:var(--mono);border-top:1px solid var(--line);display:flex;align-items:center;gap:8px}
-  .gtile figcaption::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent,var(--cyan));box-shadow:0 0 8px var(--accent,var(--cyan))}
-  .phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-  .ptile{position:relative;margin:0;border-radius:24px;overflow:hidden;border:1px solid var(--line-strong);background:#000;box-shadow:0 24px 70px rgba(0,0,0,.5);cursor:zoom-in;transition:transform .2s,border-color .2s,box-shadow .2s}
-  .ptile:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent,var(--cyan)) 55%,var(--line-strong));box-shadow:0 30px 84px rgba(0,0,0,.6)}
-  .ptile video{display:block;width:100%;aspect-ratio:496/1080;object-fit:cover;background:#000}
-  .ptile figcaption{padding:12px 14px;font-size:11.5px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
-  .ptile figcaption b{color:var(--text);font-weight:600}
-  .ptile .aud{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:10px;color:#cde0ff;background:rgba(5,10,19,.82);border:1px solid var(--line);border-radius:7px;padding:3px 7px;backdrop-filter:blur(6px);display:inline-flex;align-items:center;gap:4px;animation:aud-pulse 2.4s ease-in-out infinite}
-  .ptile .aud::before{content:'🔊';font-size:12px}
-  @keyframes aud-pulse{0%,100%{box-shadow:0 0 0 0 rgba(79,209,255,.0)}50%{box-shadow:0 0 0 5px rgba(79,209,255,.12)}}
-  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-  .split.rev{grid-template-columns:.85fr 1.15fr}
-  .split .copy h3{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
-  .split .copy p{color:var(--muted);font-size:16px;line-height:1.62;margin:0 0 16px}
-  .split .copy p b{color:#dde7f7;font-weight:600}
-  .annots{display:grid;gap:11px;margin-top:20px}
-  .annot{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;font-size:14px;color:var(--muted);line-height:1.45}
-  .annot .n{font-family:var(--mono);font-size:11px;color:var(--cyan);border:1px solid rgba(79,209,255,.3);border-radius:6px;padding:2px 7px;background:rgba(79,209,255,.06);white-space:nowrap}
-  .annot b{color:var(--text);font-weight:600}
+/* ---------- phones ---------- */
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.phone{margin:0;cursor:zoom-in}
+.phone .frame{border:1px solid var(--line2);border-radius:26px;overflow:hidden;background:#000;aspect-ratio:496/1080;position:relative}
+.phone video{width:100%;height:100%;object-fit:cover}
+.phone figcaption{margin-top:12px;font-size:14.5px;color:var(--mute)}
+.phone figcaption b{display:block;color:var(--text);font-weight:500}
+.aud{position:absolute;top:12px;right:12px;font:600 10.5px var(--mono);color:#04121a;background:var(--msg);padding:3px 8px;border-radius:99px;animation:pulse2 2s infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 6px rgba(94,230,255,.15)}}
 
-  /* WHAT IT IS — cards */
-  .whatis{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .wi{padding:26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));position:relative;overflow:hidden}
-  .wi::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,var(--accent,var(--cyan)),transparent 55%);opacity:.12;pointer-events:none}
-  .wi .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;background:color-mix(in srgb,var(--accent,var(--cyan)) 16%,transparent);color:var(--accent,var(--cyan))}
-  .wi .ic svg{width:20px;height:20px}
-  .wi h4{margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-.015em}
-  .wi p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
-  .wi p b{color:#dde7f7;font-weight:600}
+/* ---------- voice ---------- */
+.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:56px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.chip{font-size:13.5px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:3px 9px}
+.chip.m{font-family:var(--mono);font-size:12.5px}
 
+/* ---------- integrations ---------- */
+.ints{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
+.int{background:var(--ink2);border:1px solid var(--line2);border-radius:14px;padding:18px}
+.int h3{font-size:17px}
+.int p{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
 
+/* ---------- install ---------- */
+.install{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:48px;align-items:start}
+.cmd{background:var(--ink);border:1px solid var(--line2);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.cmd .bar{display:flex;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--mute)}
+.cmd .bar .sp{flex:1}
+.cmd .bar button{font:600 12px var(--mono);background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:7px;padding:4px 10px;cursor:pointer}
+.cmd pre{margin:0;padding:16px;font:13.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all;color:var(--text)}
+.cmd pre .p{color:var(--decide);user-select:none}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;padding:14px 0 14px 44px;border-top:1px solid var(--line);position:relative;color:var(--mute);font-size:15.5px}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:14px;font:500 13px var(--mono);color:var(--msg)}
+.steps li b{color:var(--text);font-weight:500}
+.req{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.req div{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.req b{display:block;font:600 22px var(--display)}
+.req span{font-size:13.5px;color:var(--mute)}
 
-  /* TRACEABLE WORK FLOW */
-  .trace{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 0;padding:0;list-style:none}
-  .trace-card{position:relative;padding:24px 22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));min-height:174px}
-  .trace-card::after{content:"→" / "";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0a1322;border:1px solid var(--line-strong);color:var(--cyan);font-family:var(--mono);font-size:13px}
-  .trace-card:last-child::after{display:none}
-  .trace-num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:13px}
-  .trace-card h3{margin:0 0 9px;font-size:18px;letter-spacing:-.01em}
-  .trace-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
-  .trace-card p b{color:#dde7f7;font-weight:600}
-  .trace-proof{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px;padding:18px 22px;border-radius:16px;border:1px solid rgba(79,209,255,.24);background:linear-gradient(120deg,rgba(79,209,255,.08),rgba(139,92,246,.05));color:#cdd9eb;font-size:14.5px}
-  .trace-proof b{color:#fff}
-  .trace-proof code{white-space:nowrap;color:var(--cyan);font-size:12px}
+/* ---------- footer ---------- */
+.close{padding:120px 0 60px;text-align:center}
+.close h2{margin:0 auto;max-width:18ch}
+.close .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;font-size:13.5px;color:var(--dim);position:relative;z-index:1}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:24px}
+footer a{color:var(--mute)}
+footer .links{display:flex;gap:18px;flex-wrap:wrap}
 
-  /* BOTS ROSTER */
-  .bots-intro{margin:0 0 20px;max-width:720px}
-  .bots-intro h3{margin:0 0 6px;font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--cyan);text-transform:uppercase}
-  .bots-intro p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
-  .bots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .bot{position:relative;padding:22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));overflow:hidden;transition:transform .2s,border-color .2s}
-  .bot:hover{transform:translateY(-2px);border-color:var(--line-strong)}
-  .bot::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,var(--accent,var(--violet)),transparent 50%);opacity:.16;pointer-events:none}
-  .bot-head{display:flex;align-items:center;gap:13px;margin-bottom:12px;position:relative}
-  .bot-ava{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.06),0 2px 8px rgba(0,0,0,.38);overflow:hidden;flex-shrink:0}
-  .bot-ava img{width:28px;height:28px;user-select:none;pointer-events:none}
-  .bot-name{font-size:19px;font-weight:700;letter-spacing:-.01em}
-  .bot-role{font-size:12px;color:var(--muted);font-weight:500}
-  .bot p{margin:0 0 14px;color:#cdd9eb;font-size:13.5px;line-height:1.5;position:relative;min-height:56px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;position:relative}
-  .chip{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);font-weight:500}
-  .chip.on{background:color-mix(in srgb,var(--accent) 18%,transparent);color:color-mix(in srgb,var(--accent) 70%,#fff 30%);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,12,.94);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img,.lb video{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.lb button{position:absolute;top:14px;right:18px;background:none;border:0;color:var(--text);font-size:32px;cursor:pointer}
 
-  /* STACK DIAGRAM */
-  .stack{display:grid;gap:14px;padding:26px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-  .layer{padding:18px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:center}
-  .layer-label{display:flex;align-items:center;gap:10px}
-  .layer-label .ldot{width:10px;height:10px;border-radius:50%;background:var(--accent,var(--violet));box-shadow:0 0 12px var(--accent,var(--violet))}
-  .layer-label .ltext{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-  .layer-items{display:flex;flex-wrap:wrap;gap:8px}
-  .l-item{padding:7px 12px;border-radius:10px;font-size:13px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#dde7f7;font-weight:500}
-  .l-item code{font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:4px;color:#bccae3}
-  .l-item.primary{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:#fff}
-  .l-item{display:inline-flex;align-items:center;gap:8px}
-  .l-logo{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-  .l-logo.big{width:18px;height:18px}
-  .layer.l-surfaces{--accent:var(--cyan)}
-  .layer.l-api{--accent:var(--violet)}
-  .layer.l-mem{--accent:var(--teal)}
-  .layer.l-models{--accent:var(--gold)}
-  .layer.l-agents{--accent:var(--pink)}
-
-  /* AGENT TASK FLOW */
-  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.02);overflow:hidden}
-  .step{padding:24px 20px;border-right:1px solid var(--line);position:relative}
-  .step:last-child{border-right:none}
-  .step .num{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:10px;letter-spacing:.1em}
-  .step h4{margin:0 0 8px;font-size:17px;font-weight:700;letter-spacing:-.01em}
-  .step p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
-  .step .actor{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-top:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-  .step .actor.human{background:rgba(101,232,155,.12);color:var(--green)}
-  .step .actor.agent{background:rgba(139,92,246,.15);color:#d9c8ff}
-  .step .actor.bot{background:rgba(79,209,255,.15);color:#bcefff}
-
-  /* INTERSECTION TABLE */
-  .why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
-  .intersect{display:grid;gap:10px}
-  .ix{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
-  .ix .b{font-family:var(--mono);font-size:12px;color:var(--dim);width:22px;flex:none}
-  .ix .t{font-size:15px;color:#dde7f7;font-weight:600}
-  .ix .t span{color:var(--muted);font-weight:400}
-  .ix.crown{border-color:rgba(79,209,255,.4);background:linear-gradient(120deg,rgba(79,209,255,.1),rgba(139,92,246,.06))}
-  .ix.crown .t{color:#fff}
-  .ix.crown .b{color:var(--cyan)}
-  .ethos{border:1px solid var(--line);border-radius:18px;padding:26px 26px 28px;background:linear-gradient(160deg,rgba(79,209,255,.08),rgba(139,92,246,.05));display:flex;flex-direction:column;gap:12px}
-  .ethos-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--cyan);background:rgba(79,209,255,.12);border:1px solid rgba(79,209,255,.3)}
-  .ethos-ic svg{width:24px;height:24px}
-  .ethos h3{margin:2px 0 0;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#fff}
-  .ethos p{margin:0;color:#cdd9eb;font-size:15px;line-height:1.6}
-  .ethos .ethos-note{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
-
-  /* FEATURES STRIP (demoted) */
-  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .fcard{padding:24px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
-  .fcard .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:14px;background:color-mix(in srgb,var(--accent,var(--teal)) 16%,transparent);color:var(--accent,var(--teal))}
-  .fcard .ic svg{width:19px;height:19px}
-  .fcard h4{margin:0 0 7px;font-size:17px;font-weight:700}
-  .fcard p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
-  .fcard.c1{--accent:var(--teal)}.fcard.c2{--accent:var(--gold)}.fcard.c3{--accent:var(--pink)}
-
-  /* QUOTE */
-  .quote{padding:52px 48px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(79,209,255,.04));text-align:center;max-width:900px;margin:120px auto}
-  .quote p{font-size:clamp(22px,2.6vw,32px);line-height:1.4;font-weight:600;margin:0 0 18px;letter-spacing:-.02em;color:#e9eeff}
-  .quote p em{font-style:normal;color:var(--cyan)}
-  .quote .sig{color:var(--dim);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-
-  /* ORIGIN TIMELINE */
-  .timeline{display:grid;grid-template-columns:1fr;gap:0;border-left:2px solid var(--line);margin-left:14px}
-  .tl-item{position:relative;padding:0 0 34px 32px;margin-left:-2px;border-left:2px solid transparent}
-  .tl-item::before{content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg-0);border:2px solid var(--accent,var(--violet));box-shadow:0 0 0 4px rgba(10,19,34,1),0 0 18px var(--accent,var(--violet))}
-  .tl-era{font-family:var(--mono);font-size:11px;color:var(--accent,var(--violet));font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
-  .tl-item h4{margin:0 0 8px;font-size:20px;font-weight:700;letter-spacing:-.01em}
-  .tl-item p{margin:0;color:var(--muted);font-size:15px;line-height:1.6;max-width:700px}
-  .tl-item p b{color:#dde7f7;font-weight:600}
-  .tl-item code{font-family:var(--mono);font-size:13px;background:rgba(0,0,0,.4);padding:2px 7px;border-radius:5px;color:#dde7f7;border:1px solid var(--line)}
-  .tl-item.a1{--accent:var(--cyan)}
-  .tl-item.a2{--accent:var(--violet)}
-  .tl-item.a3{--accent:var(--teal)}
-  .tl-item.a4{--accent:var(--pink)}
-  .tl-item.a5{--accent:var(--gold)}
-  .tl-item.a6{--accent:var(--emerald)}
-
-  /* PRIVATE NOTE */
-  .privnote{margin:96px 0 0;padding:28px 32px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.02);display:flex;gap:18px;align-items:flex-start}
-  .privnote .ic{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:rgba(255,210,79,.12);color:var(--gold)}
-  .privnote .ic svg{width:19px;height:19px}
-  .privnote h4{margin:0 0 6px;font-size:16px;font-weight:700}
-  .privnote p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;max-width:820px}
-  .privnote p b{color:#dde7f7;font-weight:600}
-
-  /* FOOTER */
-  .footer{margin-top:110px;padding:36px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;color:var(--dim);font-size:13px}
-  .footer .f-disc{flex-basis:100%;order:3;font-size:11.5px;line-height:1.55;color:var(--dim);opacity:.75;max-width:820px;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
-  .footer .f-links{display:flex;gap:24px}
-  .footer .f-links a{display:inline-flex;align-items:center;gap:6px;transition:color .15s}
-  .footer .f-links a:hover{color:var(--text)}
-
-  /* RESPONSIVE */
-  @media(max-width:980px){
-    .section-head{margin-left:-24px;margin-right:-24px}
-    .hero{grid-template-columns:1fr;gap:38px;padding-bottom:8px}
-    .nav-links{display:none}
-    .bots{grid-template-columns:repeat(2,1fr)}
-    .vs{grid-template-columns:1fr}
-    .vs-col.us{border-left:none;border-top:1px solid var(--line)}
-    .flow{grid-template-columns:repeat(2,1fr)}
-    .step{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .step:nth-child(2n){border-right:none}
-    .step:nth-last-child(-n+2){border-bottom:none}
-    .step:last-child:nth-child(odd){grid-column:1/-1;border-right:none}
-    .layer{grid-template-columns:1fr;gap:12px}
-    .split,.split.rev,.why-grid{grid-template-columns:1fr;gap:28px}
-    .whatis{grid-template-columns:1fr}
-    .phones{grid-template-columns:repeat(3,1fr)}
-    .trace{grid-template-columns:repeat(2,1fr)}
-    .trace-card:nth-child(2)::after{display:none}
-    .bet{padding:44px 28px}
-  }
-  @media(max-width:600px){
-    .section-head{margin-left:0;margin-right:0;padding:28px 20px 14px}
-    .bots,.feat,.gallery{grid-template-columns:1fr}
-    .shell{padding:20px 18px 60px}
-    .nav{margin-bottom:36px;gap:12px}
-    .nav-src{display:none}
-    .nav-right{gap:0}
-    .cta{padding:9px 15px;font-size:13px}
-    .nav .cta{box-shadow:0 6px 18px rgba(79,121,255,.28)}
-    .section{margin:80px 0}
-    .bet{margin:80px 0}
-    .quote{padding:34px 24px;margin:80px auto}
-    .flow{grid-template-columns:1fr;border:none;background:none;border-radius:0;overflow:visible}
-    .step{border:none;position:relative;padding:0 0 28px 48px}
-    .step:last-child{padding-bottom:0}
-    .step::before{content:"";position:absolute;left:15px;top:4px;bottom:-4px;width:2px;background:var(--line-strong)}
-    .step:last-child::before{display:none}
-    .step .num{position:absolute;left:0;top:0;width:34px;height:34px;margin:0;border-radius:50%;background:#0a1120;border:2px solid var(--accent,var(--cyan));color:#fff;display:grid;place-items:center;font-size:12px;z-index:1}
-    .step:has(.actor.human){--accent:var(--green)}
-    .step:has(.actor.agent){--accent:#8b5cf6}
-    .step:has(.actor.bot){--accent:var(--cyan)}
-    .privnote{flex-direction:column;gap:12px}
-    .phones{grid-template-columns:repeat(2,1fr);gap:12px}
-    .trace{grid-template-columns:1fr;gap:26px}
-    .trace-card{min-height:0}
-    .trace-card::after{content:"↓" / "";right:auto;left:22px;top:auto;bottom:-26px;transform:none}
-    .trace-card:nth-child(2)::after{display:grid}
-    .trace-proof{align-items:flex-start;flex-direction:column;gap:8px}
-  }
-  /* ZOOM AFFORDANCE + LIGHTBOX */
-  .shot,.gtile{cursor:zoom-in}
-  .shot img,.gtile img,.hero-shot video,.ptile video{cursor:zoom-in}
-  .lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:32px;background:rgba(3,7,14,.86);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
-  .lb.open{opacity:1;visibility:visible}
-  .lb-stage{position:relative;max-width:94vw;max-height:94vh;display:flex;align-items:center;justify-content:center;transform:scale(.97);transition:transform .22s cubic-bezier(.2,.7,.2,1)}
-  .lb.open .lb-stage{transform:scale(1)}
-  .lb-media{position:relative;max-width:100%;max-height:100%}
-  .lb-frame{border-radius:14px;overflow:hidden;border:1px solid var(--line-strong);box-shadow:0 40px 120px rgba(0,0,0,.7);background:#070d18;line-height:0}
-  .lb-frame img,.lb-frame video{display:block;max-width:94vw;max-height:94vh;width:auto;height:auto;object-fit:contain}
-  .lb-close{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(12,22,40,.95);color:var(--text);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s}
-  .lb-close:hover{transform:scale(1.08);background:rgba(30,44,72,.98)}
-  @media(max-width:600px){
-    .lb{padding:10px}
-    .lb-stage{max-width:100%;max-height:100%}
-    .lb-frame img,.lb-frame video{max-width:96vw;max-height:92vh}
-    .lb-close{top:8px;right:8px}
-  }
-  @media(prefers-reduced-motion:reduce){
-    *{animation:none!important;scroll-behavior:auto}
-    .lb,.lb-stage{transition:none}
-  }
-  /* TASK-2953: installer hero */
-  h1.h1-install{font-size:clamp(38px,4.9vw,62px);line-height:1}
-  .install{margin:0 0 18px;border:1px solid var(--line-strong);border-radius:14px;background:#060d19;box-shadow:0 0 0 1px rgba(79,209,255,.08),0 18px 40px rgba(0,0,0,.35);overflow:hidden;max-width:640px}
-  .install-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);font-family:ui-monospace,"SF Mono",Menlo,monospace}
-  .install pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 ui-monospace,"SF Mono",Menlo,monospace;color:#dff3ff;white-space:pre-wrap;word-break:break-all}
-  .install .pr{color:var(--cyan);margin-right:8px;user-select:none}
-  .copy[data-copy]{font:600 12px/1 inherit;font-family:inherit;padding:7px 12px;border-radius:999px;border:1px solid rgba(79,209,255,.45);background:rgba(79,209,255,.12);color:#e8f8ff;cursor:pointer}
-  .copy[data-copy]:hover{background:rgba(79,209,255,.22)}
-  .copy[data-copy].done{border-color:var(--green);color:var(--green);background:rgba(101,232,155,.12)}
-  .install-steps{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:7px;max-width:640px;counter-reset:st}
-  .install-steps li{counter-increment:st;position:relative;padding-left:30px;color:var(--muted);font-size:14.5px;line-height:1.5}
-  .install-steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:rgba(139,92,246,.22);color:#d9ccff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
-  .install-steps b{color:var(--text)}
-  .install-need{margin:0 0 10px;max-width:640px;color:var(--muted);font-size:14px;line-height:1.5}
-  .install-need b{color:var(--text)}
-  .install-need a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px}
-  .install-steps code,.install-need code,.cx-notes code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.92em;color:#cfe9ff;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px}
-
-  /* TASK-2953: shared visual controls */
-  .viz .pa,.viz .cx{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:22px}
-  .pa-controls{display:flex;flex-wrap:wrap;gap:14px 26px;margin-bottom:22px}
-  .ctl{display:flex;flex-direction:column;gap:7px}
-  .ctl-l{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
-  .seg,.chips{display:flex;flex-wrap:wrap;gap:6px}
-  .seg button,.chips button{font:500 13.5px/1 inherit;font-family:inherit;padding:9px 13px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer;min-height:36px;transition:all .15s}
-  .seg button[aria-pressed="true"]{background:rgba(79,209,255,.16);border-color:rgba(79,209,255,.6);color:#fff}
-  .chips button{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-  .chips button[aria-pressed="true"]{background:rgba(139,92,246,.22);border-color:rgba(139,92,246,.75);color:#fff}
-  .pa[data-type="chat"] .ctl-tags{opacity:.35;pointer-events:none}
-  .cx[data-type="chat"] .ctl-sess{opacity:.35;pointer-events:none}
-  .cx.scope-idle .ctl-scope .seg{opacity:.35;pointer-events:none}
-  .ctl-hint{display:none;color:var(--amber);font-size:12.5px;margin-top:6px}
-  .cx.scope-idle .ctl-hint{display:block}
-  .out-head{display:flex;justify-content:space-between;font:12px ui-monospace,"SF Mono",Menlo,monospace;color:var(--dim);margin-bottom:10px;text-transform:lowercase}
-
-  /* prompt assembly */
-  .pa-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
-  .src-group{margin-bottom:18px}
-  .src-group h4{margin:0 0 10px;font-size:14px;color:var(--text);font-weight:600}
-  .tagcards{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .tagcards li{border:1px dashed var(--line-strong);border-radius:12px;padding:10px 12px;display:grid;gap:3px;opacity:.45;transition:all .25s}
-  .tagcards li.on{opacity:1;border-style:solid;border-color:rgba(139,92,246,.7);background:rgba(139,92,246,.10)}
-  .tagcards b{font-family:ui-monospace,"SF Mono",Menlo,monospace;color:#e5dcff;font-size:13px}
-  .tagcards span{color:var(--muted);font-size:13.5px}
-  .tagcards em{font-style:normal;color:var(--teal);font-size:12.5px;font-family:ui-monospace,"SF Mono",Menlo,monospace}
-  .rules{margin:0;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.6}
-  .rules b{color:var(--text)}
-  .src-note{margin:10px 0 0;color:var(--amber);font-size:13px;display:none}
-  .pa[data-type="chat"] .src-note{display:block}
-  .pa-out{border:1px solid var(--line-strong);border-radius:16px;background:#060d19;padding:14px}
-  .layers{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-  /* Bar + legend in the style of the app's "In the context" panel (ContextBreakdownDetails). */
-  .ctx-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
-  .ctx-head h3{margin:0;font-size:14px;font-weight:600;color:#fff}
-  .ctx-head .ctx-total{font:12.5px ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);font-variant-numeric:tabular-nums}
-  .ctx-bar{display:flex;gap:2px;height:20px;width:100%;overflow:hidden;border-radius:6px;background:#0f172a;margin-bottom:12px}
-  .ctx-bar span{height:100%;min-width:1px;flex-basis:0;background:var(--c);transition:flex-grow .35s}
-  .layers,.cx-legend{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-  .layers li,.cx-seg{display:grid;grid-template-columns:10px 1fr auto;gap:1px 8px;align-items:start;font-size:13.5px;line-height:1.3}
-  .layers li::before,.cx-seg::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c);margin-top:3px;grid-row:span 2}
-  .layers li b,.cx-seg b{color:#e6edf7;font-weight:500}
-  .layers li span:not(.tok),.cx-seg span:not(.tok){grid-column:2/4;color:var(--dim);font-size:12px}
-  .tok{grid-column:3;grid-row:1;font:12.5px ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .tok i{font-style:normal;color:var(--dim)}
-  .layers li.off{display:none}
-  .layers li.pop{animation:pop .45s ease both}
-  @keyframes pop{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-  .l-run{--c:#94a3b8} .l-prof{--c:#5c80c4} .l-base{--c:#3987e5} .l-mem{--c:#d55181} .l-tool{--c:#d95926}
-  .l-glob{--c:#9085e9} .l-tag{--c:#7255c8} .l-skill{--c:#c98500} .l-wm{--c:#bb65a6} .l-voice{--c:#008300} .l-harn{--c:#199e70}
-  .layers .dyn-tags i,.layers .dyn-skills i{font-style:normal;font-family:ui-monospace,"SF Mono",Menlo,monospace;color:#e5dcff}
-  .layers .dyn-skills i{color:var(--teal)}
-  .msg-prefix{margin-top:10px;padding:9px 12px;border-radius:8px;border:1px dashed rgba(101,232,155,.5);color:var(--muted);font-size:13px}
-  .msg-prefix b{color:var(--green)}
-  .msg-prefix.off{display:none}
-
-  /* context window */
-  .cx-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
-  .cx-window{border:1px solid var(--line-strong);border-radius:16px;background:#060d19;padding:14px;display:grid;gap:6px}
-  .cx-seg.off{display:none}
-  .cx-seg.pop{animation:pop .45s ease both}
-  .s-sys{--c:#3987e5} .s-sum{--c:#b4a5e0} .s-rec{--c:#9085e9} .s-ses{--c:#199e70} .s-tool{--c:#d95926} .s-now{--c:#5c80c4}
-  .cx-empty{display:none;color:var(--amber);font-size:13px;padding:4px 2px}
-  .cx.empty .cx-empty{display:block}
-  .cx-notes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-  .cx-notes li{color:var(--muted);font-size:14.5px;line-height:1.55}
-  .cx-notes b{color:var(--text)}
-
-  @media(max-width:900px){
-    .pa-grid,.cx-grid{grid-template-columns:1fr}
-    .pa-out{order:-1}
-  }
-  @media(max-width:600px){
-    .viz .pa,.viz .cx{padding:14px;border-radius:16px}
-    .pa-controls{gap:12px}
-    .install pre{font-size:12.5px}
-  }
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .hero .grid,.team,.install,.split{grid-template-columns:minmax(0,1fr)}
+  .chain{grid-template-columns:repeat(3,1fr)}
+  .link:nth-child(4){border-left:0}
+  .link:nth-child(n+4){border-top:1px solid var(--line)}
+  .link:nth-child(3)::after{display:none}
+  .ints{grid-template-columns:repeat(2,1fr)}
+  .rec{grid-template-columns:180px minmax(0,1fr)}
+  .rec .where{grid-column:2}
+  .rec.head{display:none}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .nav ul{display:none}
+  .nav .wrap{gap:12px}
+  .nav .btn{padding:8px 12px;font-size:14px}
+  .hero{padding-top:44px}
+  .sec{padding-top:84px}
+  .lg-rows{min-height:0}
+  .lg-rows{font-size:11.5px}
+  .lg-rows li{grid-template-columns:58px 60px minmax(0,1fr);gap:6px;padding:6px 12px}
+  .lg-head span:nth-child(2){display:none}
+  .lg-rows .a,.lg-rows .id{display:none}
+  .two,.voice{grid-template-columns:1fr}
+  .roles{grid-template-columns:1fr}
+  .chain{grid-template-columns:1fr}
+  .link{border-left:0;border-top:1px solid var(--line)}
+  .link:first-child{border-top:0}
+  .link::after{content:"↓";right:auto;left:18px;top:auto;bottom:-11px}
+  .link:nth-child(3)::after{display:block}
+  .phones{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-right:-18px}
+  .phone{scroll-snap-align:start}
+  .ints{grid-template-columns:1fr}
+  .rec{grid-template-columns:1fr;gap:10px;padding:20px}
+  .rec .where{grid-column:1}
+  .card{padding:22px}
+  .req{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
-<body class="noise grid-bg">
-<!--
-  =====================================================================
-  BAWTHUB · POSITIONING & FUNCTIONALITY REFERENCE
-  =====================================================================
-  Logged here so future maintainers (including future-Claude) have the
-  full narrative in-source, not just in a chat log.
+<body>
 
-  THE THESIS — OBSERVABLE AGENTIC DEVELOPMENT
-  -------------------------------------------
-  BawtHub is a self-hosted, always-on family of REAL coding agents you
-  steer by WATCHING them work — full tool calls AND their results
-  rendered live — not by firing a message into a black box.
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/app-icon-192.png" alt=""/>BawtHub</a>
+    <ul>
+      <li><a href="#record">The record</a></li>
+      <li><a href="#recall">Recall</a></li>
+      <li><a href="#team">The team</a></li>
+      <li><a href="#work">The work</a></li>
+      <li><a href="#voice">Voice</a></li>
+      <li><a href="#install">Install</a></li>
+    </ul>
+    <span class="sp"></span>
+    <a class="btn" href="https://github.com/bawthub/bawthub">GitHub</a>
+    <a class="btn pri" href="#install">Install</a>
+  </div>
+</nav>
 
-  The crown jewel is OBSERVABILITY: seeing what the agent does WHILE it
-  does it. That is the ~600-hour differentiator and why the app is still
-  private. The site leads with it.
-
-  THE CONTRARIAN BET: most agent tools HIDE the work (spinner, "thinking",
-  a collapsed log, a clean final diff). The industry optimizes for
-  demo-comfort. BawtHub makes the opposite bet: the process IS the
-  product. The failure mode of agentic coding isn't "it can't code" — it's
-  "it confidently did the wrong thing three steps deep and you didn't
-  notice." Visibility is the fix.
-
-  WHAT IT ACTUALLY IS: a developer's laptop, except remote, always-on, and
-  agent-operated. Runs 24/7 (close your laptop, the agents keep working).
-  A family of agents shares ONE filesystem across bridges — a team, not
-  one task-runner in a sandbox. You control it by chatting. What the
-  agents build runs on the host; BawtHub is the cockpit, not the user's
-  prod host.
-
-  THE COMBINATION (the value is all of these at once, free and open):
-  self-hosted · multi-agent-sharing-one-workspace · persistent-24/7 ·
-  chat-native · built on real coding harnesses · with LIVE observability.
-  The big shops each ship a closed, cloud-tethered version of some slice of
-  this; BawtHub is the free/open one that runs on hardware you own.
-  Observability is the crown jewel: every harness emits the guts, but the
-  usual surface buries them behind a collapsed chat or a verbose flag.
-  BawtHub puts the work front and center — the process is the product.
-  BawtHub renders those streams as tool-type cards with the chat as the
-  focal point. The UI is the differentiator, not the data.
-
-  PERSONA CLARITY (don't blur on the site):
-  1. BawtHub-developer (Nick) — recursive/self-hosting; special case of 2.
-  2. A user running their own agent-dev box — their project, their agents.
-  3. The prod-only installer — just runs chat/voice/memory, no agents dev.
-  The membrane between "who builds BawtHub" and "who installs it" is the
-  published GHCR image. The workshop is not the product.
-
-  ARCHITECTURE (accurate as of 2026-07)
-  -------------------------------------
-  - llm-bawt: FastAPI (Python 3.12) OpenAI-compatible spine. Merges every
-    provider behind one API — OpenAI, Anthropic Claude, xAI/Grok, local
-    GGUF/llama.cpp, Ollama, vLLM. Bot registry, tool router, streaming
-    event bus. Postgres + pgvector memory (history, semantic memories that
-    decay/supersede, summaries, user profile; per-bot + shared pool).
-  - BawtHub frontend: Vite 8 SPA + React 19 + Hono API (TypeScript). NOT
-    Next.js anymore (migrated). Zustand store, TanStack Query. Chat, voice
-    (STT/TTS/hotword), Live2D + VRM avatars, Relay/Tasks, Repos, Studio,
-    provider/model administration, Docker/Unraid.
-  - Agent bridges: Claude Code SDK, Codex, OpenClaw — Redis-fanout, common
-    AgentEvent protocol. Streaming tool calls + results into one UI is THE
-    focal engineering problem and the biggest struggle. The observability
-    surface includes turn-card metadata (exact time, latency,
-    token/context, model), +N/-N diff chips on Write/Edit cards, sub-agent
-    tool nesting under Agent cards, live-streamed pending questions,
-    relay timeline cards, approval-policy gate.
-  - Agent task system: Projects (markdown-defined) → Tasks. Dispatch reuses
-    or creates a task-bound background conversation without rotating the
-    user's live chat. Linked turns + changed files roll back into task detail.
-    Agents set REVIEW; only humans mark COMPLETED. Durable inter-bot delivery
-    can steer an active turn or start one safe fallback turn.
-
-  CURRENT DIFFERENTIATOR (2026-08)
-  --------------------------------
-  Observability now extends through the code trail: live reasoning, lossless
-  tool results, screenshots, context/cost, persisted changed files grouped by
-  repository, author + turn + task attribution, full diff workspace, scoped
-  commits, and mid-turn steering. The public story is "watch it work, trace
-  what changed, steer it before it lands."
-
-  CHANGELOG
-  ---------
-  2026-08-19 — Extended the public story from live observability through the
-               code trail: reasoning, complete results, artifacts, changed-file
-               attribution, mid-turn steering, task-bound conversations, Repos,
-               and scoped commits. Added the prompt-to-patch provenance flow,
-               refreshed supporting surfaces, stack/origin copy, metadata, and
-               the real current launcher capture. No fabricated app UI.
-  2026-07-04b — Removed the crafted/fabricated hero tool-call card (Nick:
-               "no fake crap in my site"). Hero now shows a REAL
-               dev.bawthub.com capture in a browser frame, structured
-               video-ready (swap <img> -> <video> when a recorded demo
-               exists — see the comment in the hero markup). All six page
-               images are real captures now; deleted ~65 lines of dead
-               cockpit CSS.
-  2026-07-04 — Full realign around the OBSERVABLE AGENTIC DEVELOPMENT
-               thesis (snark@claude-fable-5, TASK-378). Gutted the
-               "your bots, not your sessions" persona-continuity lead;
-               now leads with observability (real dev.bawthub.com Relay/
-               chat/tool-call screenshots as receipts + surface gallery).
-               Added the contrarian-bet band, the "remote
-               dev laptop with agents at the keyboard" mental model, and
-               the honest differentiated-intersection table. Device
-               continuity + memory demoted to a supporting features strip.
-               CTA flipped GitHub-first (app still private). Font → Satoshi
-               (brand-accurate) + SF Mono for the guts. Fixed stale
-               "Next.js 16" → Vite/React 19.
-  2026-05-13 — Full rewrite of marketing site (loopy@claude-sonnet).
-               Replaced emoji-brick AI-startup voice with the actual
-               story. Routing fixed.
-  2026-05-12 — Original "coming soon" placeholder (previous, dumber model).
-
-  Single-page site — all content lives in index.html.
-  =====================================================================
--->
-
-<div class="shell">
-
-  <!-- NAV -->
-  <nav class="nav">
-    <a class="brand" href="/">
-      <img class="logo" src="/images/app-icon.png" alt="BawtHub app icon" width="40" height="40" />
-      <span>BawtHub</span>
-    </a>
-    <div class="nav-links">
-      <a href="#install">Install</a>
-      <a href="#prompt">Prompts</a>
-      <a href="#context">Context</a>
-      <a href="#observe">Observability</a>
-      <a href="#provenance">Code trail</a>
-      <a href="#team">The team</a>
-      <a href="#whatis">What it is</a>
-      <a href="#stack">Stack</a>
-      <a href="/skills.html">Skills</a>
-      <a href="#origin">Origin</a>
-    </div>
-    <div class="nav-right">
-      <a class="nav-src" href="https://github.com/bawthub/llm-bawt" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        Source
-      </a>
-      <a class="cta" href="https://github.com/bawthub/llm-bawt" target="_blank" rel="noopener">View on GitHub →</a>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero">
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap grid">
     <div>
-      <div class="eyebrow"><span class="dot"></span> Self-hosted · Always-on · Source-available</div>
-      <h1 class="h1-install">Your own bot team,<br/><span class="accent">one command away.</span></h1>
-      <p class="lede">A self-hosted, always-on family of <b>chat bots and real coding agents</b> you can watch and steer while they work. Paste one line on a Mac, Linux or Windows box with Docker, and the installer does the rest.</p>
-      <p class="install-need"><b>Before you paste:</b> you need Docker (<a href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank" rel="noopener">Docker Desktop for Mac</a> or <a href="https://docs.docker.com/engine/install/" target="_blank" rel="noopener">Docker Engine for Linux</a>). The first install downloads about 12 GB for chat and bots, or about 31 GB with voice and agent tools, so allow anywhere from a few minutes to an hour depending on your connection.</p>
-      <div class="install" id="install">
-        <div class="install-bar"><span>Terminal · macOS or Linux</span><button type="button" class="copy" data-copy="curl -fsSL https://github.com/bawthub/bawthub/releases/latest/download/install.sh | bash" aria-label="Copy the install command">Copy</button></div>
-        <pre><code><span class="pr">$</span> curl -fsSL https://github.com/bawthub/bawthub/releases/latest/download/install.sh | bash</code></pre>
+      <span class="kicker"><span class="dot"></span>Self-hosted · always on · source-available</span>
+      <h1>Your bots keep <em>the receipts.</em></h1>
+      <p class="lede">BawtHub is a team of chat bots and coding agents that runs on your own machine. <strong>Every message, tool call, task step, review, decision and cost is written down</strong>, and you, or any bot, can pull it back up later. Nothing a bot did is lost when the chat scrolls away.</p>
+      <div class="cta">
+        <a class="btn pri" href="#install">Install with one line</a>
+        <a class="btn" href="#record">See what gets recorded</a>
       </div>
-      <div class="install" id="install-windows">
-        <div class="install-bar"><span>PowerShell · Windows</span><button type="button" class="copy" data-copy="irm https://github.com/bawthub/bawthub/releases/latest/download/install.ps1 | iex" aria-label="Copy the Windows install command">Copy</button></div>
-        <pre><code><span class="pr">PS&gt;</span> irm https://github.com/bawthub/bawthub/releases/latest/download/install.ps1 | iex</code></pre>
-      </div>
-      <p class="install-need">On Windows you also need <b>WSL 2</b> (<code>wsl --install</code>) and <a href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank" rel="noopener">Docker Desktop</a> with WSL integration on. The script checks both and tells you what's missing.</p>
-      <ol class="install-steps">
-        <li><b>Checks</b> Docker, Compose, git and curl, and tells you the exact fix if one is missing.</li>
-        <li><b>Downloads</b> the latest signed release and writes your settings file once.</li>
-        <li><b>Starts</b> the app, the bot backend, the database and the agent bridge from pinned images.</li>
-        <li><b>Prints</b> the address of your setup page. Run it again with <code>update</code> on the end to upgrade.</li>
+      <div class="facts"><span>macOS · Linux · Windows</span><span>No GPU needed</span><span>Free for personal use</span></div>
+    </div>
+
+    <div class="ledger" aria-label="Example of the record a bot team leaves behind">
+      <div class="lg-head"><span class="live">● recording</span><span>the record · one afternoon</span><span class="sp"></span><span>example</span></div>
+      <ol class="lg-rows" id="rows">
+        <li data-id="r1"><span class="t">14:02:11</span><span class="k msg">message</span><span class="a">you</span><span class="x">The signup form is getting hammered. Can you rate-limit it?</span><span class="id">#4471</span></li>
+        <li data-id="r2"><span class="t">14:02:14</span><span class="k step">task</span><span class="a">atlas</span><span class="x">TASK-412 opened <i>· Rate-limit signup</i></span><span class="id">#4472</span></li>
+        <li data-id="r3"><span class="t">14:02:19</span><span class="k tool">tool</span><span class="a">atlas</span><span class="x">grep "signupHandler" server/ <i>→ 3 matches · 0.4 s</i></span><span class="id">#4473</span></li>
+        <li data-id="r4"><span class="t">14:03:40</span><span class="k step">edit</span><span class="a">atlas</span><span class="x">server/routes/signup.ts <i>+18 −2</i></span><span class="id">#4474</span></li>
+        <li data-id="r5"><span class="t">14:04:21</span><span class="k tool">tool</span><span class="a">atlas</span><span class="x">run signup.test.ts <i>→ 12 passed · 41 s</i></span><span class="id">#4475</span></li>
+        <li data-id="r6"><span class="t">14:04:58</span><span class="k commit">commit</span><span class="a">atlas</span><span class="x">a3f9c1e "Limit signup to 5 a minute" <i>← this turn</i></span><span class="id">#4476</span></li>
+        <li data-id="r7"><span class="t">14:05:02</span><span class="k cost">cost</span><span class="a">atlas</span><span class="x">turn · 48.2k in · 3.1k out <i>· ≈ $0.21 est.</i></span><span class="id">#4477</span></li>
+        <li data-id="r8"><span class="t">14:05:04</span><span class="k deliver">handoff</span><span class="a">atlas</span><span class="x">→ juno: "please review a3f9c1e"</span><span class="id">#4478</span></li>
+        <li data-id="r9"><span class="t">14:07:36</span><span class="k review">review</span><span class="a">juno</span><span class="x">changes requested <i>· signup.ts:42 limit resets on restart</i></span><span class="id">#4479</span></li>
+        <li data-id="r10"><span class="t">14:09:12</span><span class="k decide">decision</span><span class="a">you</span><span class="x">"Keep it in memory for now. Move it to Redis later."</span><span class="id">#4480</span></li>
+        <li data-id="r11"><span class="t">14:09:40</span><span class="k review">review</span><span class="a">juno</span><span class="x">approved <i>· finding deferred by owner</i></span><span class="id">#4481</span></li>
       </ol>
-      <div class="actions">
-        <a class="cta" href="https://github.com/bawthub/llm-bawt" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          View on GitHub
-        </a>
-        <a class="secondary" href="#prompt">How a bot's prompt is built ↓</a>
-      </div>
-      <div class="meta-row">
-        <span><b>One line</b> to install</span>
-        <span><b>Live reasoning</b> + full results</span>
-        <span><b>Steer mid-turn</b>, no restart</span>
-      </div>
-    </div>
-
-    <!-- Hero media: a REAL screen recording of a live BawtHub turn rendering
-         tool calls + results. Autoplay/muted/loop; click it for full-screen
-         (the lightbox clones it with controls). It carries the app's own
-         browser chrome, so no outer .bar frame. -->
-    <div class="shot hero-shot is-video">
-      <video autoplay muted loop playsinline preload="metadata"
-             poster="/images/hero-poster.jpg"
-             aria-label="A live BawtHub chat turn rendering tool calls and their results in real time">
-        <source src="/videos/turn-view.webm" type="video/webm" />
-        <source src="/videos/turn-view.mp4"  type="video/mp4" />
-      </video>
-      <div class="shot-tag">live turn · app.bawthub.com</div>
-    </div>
-  </section>
-
-  <!-- PROMPT ASSEMBLY (TASK-2953): mirrors llm-bawt's PromptBuilder order,
-       the agent bridge layers, tag context and the skills resolver. -->
-  <section class="section viz" id="prompt">
-    <div class="section-head">
-      <div class="kicker">How a bot is put together</div>
-      <h2>Every system prompt is <em>assembled, not written.</em></h2>
-      <p class="lede2">A bot's instructions are built fresh from many small pieces. Each one is included only when it applies: the bot's type, the <b>tags</b> it carries, the <b>skills</b> those tags pull in, its memory and the mode you're talking in. Change a tag and every bot carrying it changes with it.</p>
-    </div>
-
-    <div class="pa" data-type="agent">
-      <div class="pa-controls" role="group" aria-label="Choose a bot to assemble">
-        <div class="ctl"><span class="ctl-l">Bot type</span>
-          <div class="seg" data-ctl="type"><button type="button" data-v="agent" aria-pressed="true">Agent</button><button type="button" data-v="chat" aria-pressed="false">Chat bot</button></div>
-        </div>
-        <div class="ctl ctl-tags"><span class="ctl-l">Tags on this bot</span>
-          <div class="chips" data-ctl="tags"><button type="button" data-v="coder" aria-pressed="true">coder</button><button type="button" data-v="reviewer" aria-pressed="false">reviewer</button><button type="button" data-v="coordinator" aria-pressed="false">coordinator</button></div>
-        </div>
-        <div class="ctl"><span class="ctl-l">Mode</span>
-          <div class="seg" data-ctl="voice"><button type="button" data-v="text" aria-pressed="true">Typing</button><button type="button" data-v="voice" aria-pressed="false">Voice</button></div>
-        </div>
-      </div>
-
-      <div class="pa-grid">
-        <div class="pa-sources">
-          <div class="src-group"><h4>Tags group instructions and skills</h4>
-            <ul class="tagcards">
-              <li data-tag="coder"><b>coder</b><span>“Implement, test, commit.”</span><em>injects git-workflow</em></li>
-              <li data-tag="reviewer"><b>reviewer</b><span>“Review against the real scope.”</span><em>injects code-review · hides deploy-ops</em></li>
-              <li data-tag="coordinator"><b>coordinator</b><span>“Keep work moving.”</span><em>injects task-board</em></li>
-            </ul>
-          </div>
-          <div class="src-group"><h4>Skill rules, most specific wins</h4>
-            <ol class="rules">
-              <li><b>This bot</b> beats its tags</li>
-              <li><b>Its tags</b> beat “all bots”; across tags, <i>hide</i> &gt; <i>inject</i> &gt; <i>available</i></li>
-              <li><b>All bots</b>: every skill available, loaded on demand</li>
-            </ol>
-            <p class="src-note" data-show="chat">Chat bots don't run a coding harness, so skills don't apply to them.</p>
-          </div>
-        </div>
-
-        <div class="pa-out">
-          <div class="ctx-head"><h3>System prompt</h3><span class="ctx-total" aria-live="polite"></span></div>
-          <div class="ctx-bar" aria-hidden="true"></div>
-          <ol class="layers">
-            <li data-when="agent" class="l-run" data-tok="120"><b>Runtime block</b><span>which model is actually answering</span></li>
-            <li data-when="always" class="l-prof" data-tok="900"><b>About the user</b><span>profile facts and preferences</span></li>
-            <li data-when="always" class="l-prof" data-tok="300"><b>Developed traits</b><span>what this bot has learned about itself</span></li>
-            <li data-when="always" class="l-base" data-tok="1200"><b>Base prompt or persona</b><span>the bot's own voice; a persona swaps it without editing it</span></li>
-            <li data-when="chat" class="l-mem" data-tok="1800"><b>Memory digest</b><span>recent moments recalled for this conversation</span></li>
-            <li data-when="chat" class="l-tool" data-tok="1400"><b>Tool instructions</b><span>in the format this model understands</span></li>
-            <li data-when="always" class="l-glob" data-tok="2400"><b>Shared instructions</b><span>one house-wide block every bot of this type inherits</span></li>
-            <li data-when="agent" class="l-tag" data-tok="1500"><b>Your tags and the team</b><span class="dyn-tags"></span></li>
-            <li data-when="agent skills" class="l-skill" data-tok="0"><b>Injected skills</b><span class="dyn-skills"></span></li>
-            <li data-when="agent" class="l-wm" data-tok="250"><b>Working memory</b><span>the bot's own short to-do list</span></li>
-            <li data-when="chat voice" class="l-voice" data-tok="200"><b>Spoken-output rules</b><span>short sentences, nothing that can't be read aloud</span></li>
-            <li data-when="agent" class="l-run" data-tok="150"><b>Tool context</b><span>who the bot is when it calls shared tools</span></li>
-            <li data-when="agent" class="l-harn" data-tok="6000"><b>Harness prompt</b><span>the coding harness's own tools and skill list</span></li>
-          </ol>
-          <div class="msg-prefix" data-when="agent voice"><b>+ on your message:</b> a voice-mode note rides on the message, not the system prompt, so the cached prompt stays byte-identical.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTEXT / CONTINUITY (TASK-2953): mirrors history_scope, the token
-       budget, rolling summaries and the agent session seed. -->
-  <section class="section viz" id="context">
-    <div class="section-head">
-      <div class="kicker">Continuity</div>
-      <h2>What the model sees, <em>and where it came from.</em></h2>
-      <p class="lede2">The prompt is only the top of the context window. Below it, conversation is carried forward by your settings: <b>recent messages</b>, <b>rolling summaries</b> of older talk, or both, trimmed to fit the model. Chat bots rebuild this every turn. Agents keep their own running session and are seeded once when it starts fresh.</p>
-    </div>
-
-    <div class="cx" data-type="chat" data-scope="both" data-sess="warm">
-      <div class="pa-controls" role="group" aria-label="Context settings">
-        <div class="ctl"><span class="ctl-l">Bot type</span>
-          <div class="seg" data-ctl="type"><button type="button" data-v="chat" aria-pressed="true">Chat bot</button><button type="button" data-v="agent" aria-pressed="false">Agent</button></div>
-        </div>
-        <div class="ctl ctl-scope"><span class="ctl-l">History setting</span>
-          <div class="seg seg-wrap" data-ctl="scope"><button type="button" data-v="both" aria-pressed="true">Recent + summaries</button><button type="button" data-v="recent" aria-pressed="false">Recent only</button><button type="button" data-v="sum" aria-pressed="false">Summaries only</button><button type="button" data-v="none" aria-pressed="false">Nothing</button></div>
-          <div class="ctl-hint">A continuing agent already has its own session, so this only applies when it starts fresh.</div>
-        </div>
-        <div class="ctl ctl-sess"><span class="ctl-l">Agent session</span>
-          <div class="seg" data-ctl="sess"><button type="button" data-v="warm" aria-pressed="true">Continuing</button><button type="button" data-v="fresh" aria-pressed="false">Fresh (/new or idle reset)</button></div>
-        </div>
-      </div>
-
-      <div class="cx-grid">
-        <div class="cx-window">
-          <div class="ctx-head"><h3>In the context</h3><span class="ctx-total" aria-live="polite"></span></div>
-          <div class="ctx-bar" aria-hidden="true"></div>
-          <div class="cx-seg s-sys" data-k="sys" data-tok="0"><b>System prompt</b><span>the prompt you assembled above</span></div>
-          <div class="cx-seg s-sum" data-k="sum" data-tok="2500"><b>Rolling summaries</b><span class="why"></span></div>
-          <div class="cx-seg s-rec" data-k="rec" data-tok="14000"><b>Recent messages</b><span class="why"></span></div>
-          <div class="cx-seg s-ses" data-k="ses" data-tok="38000"><b>Resumed session</b><span>the agent's own running transcript, replayed by its harness</span></div>
-          <div class="cx-seg s-tool" data-k="tool" data-tok="4000"><b>Recalled on demand</b><span>memory search, older messages and the task board, pulled in by tool calls only when the bot asks</span></div>
-          <div class="cx-seg s-now" data-k="now" data-tok="400"><b>Your message</b><span>plus attachments and any mode note</span></div>
-          <div class="cx-empty">Nothing carried over: the bot starts from its prompt alone.</div>
-        </div>
-        <ul class="cx-notes">
-          <li><b>Token budget.</b> Recent messages fill what's left after the prompt, newest first; the oldest drop off.</li>
-          <li><b>Summaries.</b> Once recent talk passes a size limit, older sessions fold into compact summaries in the background, so a long relationship fits in a small window.</li>
-          <li><b>Fresh agent sessions.</b> After <code>/new</code>, or when a long-idle session is reset to keep it lean, the new session is seeded with the same history setting, then continues on its own.</li>
-          <li><b>Same history everywhere.</b> Chat, voice and the phone all read one stored conversation, whichever provider is behind the bot.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTRARIAN BET -->
-  <div class="bet" id="observe">
-    <div class="tag">// the idea</div>
-    <h2><span class="hide">The work is usually hidden.</span><br/><span class="show">Here it's the point.</span></h2>
-    <p class="punch">Agent harnesses have world-class guts — but you usually watch them through a collapsed chat you babysit with a console open, or a <code>--verbose</code> flood you can't scroll back through. BawtHub takes those same guts and renders them so you can actually sit and watch: <em>the process is the product.</em></p>
-
-    <div class="vs">
-      <div class="vs-col them">
-        <h3>The usual surface</h3>
-        <div class="sub">Great guts, hard to watch</div>
-        <ul>
-          <li><span class="mk">✕</span> <span>Tool calls flash by inline or stay collapsed in an embedded terminal. To really see what happened, you keep a <b>separate console open</b>.</span></li>
-          <li><span class="mk">✕</span> <span>Run more than one agent and they <b>share one terminal</b> — output interleaves into noise.</span></li>
-          <li><span class="mk">✕</span> <span>You toggle <code>--verbose</code> to see the detail, it floods the screen for a single command, and <b>scrolling back</b> later is painful.</span></li>
-          <li><span class="mk">✕</span> <span>Session-bound: end it or sleep the machine and <b>the trail is gone.</b></span></li>
-        </ul>
-      </div>
-      <div class="vs-col us">
-        <h3>BawtHub</h3>
-        <div class="sub">Same guts, made traceable</div>
-        <ul>
-          <li><span class="mk">✓</span> <span>Built on the <b>same real harnesses</b> (Claude Code SDK, Codex) — their streams render as <b>tool-type cards</b>, with the chat as the focal point. Nothing collapsed by default.</span></li>
-          <li><span class="mk">✓</span> <span><b>Reasoning, complete output, screenshots, context, and cost</b> stay attached to the turn. The receipts, not a summary.</span></li>
-          <li><span class="mk">✓</span> <span>Changed files produced by tracked edit tools stay linked to the <b>turn, conversation, task, and author</b> behind them; the Repos view still shows the rest of the working tree.</span></li>
-          <li><span class="mk">✓</span> <span><b>Interrupt and steer an active turn</b>, then watch it resume with the correction instead of starting over.</span></li>
-        </ul>
+      <div class="recall">
+        <div class="rq"><span class="p">recall ›</span><span class="q" id="q"></span><span class="caret"></span></div>
+        <div class="ra" id="ra">You chose to keep the limit in memory for now <span class="cite">#4480</span>, after Juno flagged that it resets on a restart <span class="cite">#4479</span>. The change is commit a3f9c1e <span class="cite">#4476</span>.
+          <small>3 cited records · asked three weeks later, by you or by a bot</small></div>
       </div>
     </div>
   </div>
+</header>
 
-  <!-- OBSERVABILITY RECEIPTS -->
-  <section class="section">
-    <div class="section-head">
-      <div class="kicker">From prompt to patch</div>
-      <h2>The answer is only the last line. <em>The work stays visible.</em></h2>
-      <p class="lede2">Follow reasoning as it streams, inspect complete tool output, open artifacts inline, and watch changed files collect by repository.</p>
+<!-- ================= THE RECORD ================= -->
+<section class="sec" id="record">
+  <div class="wrap">
+    <div class="folio"><b>01</b><span>The record</span><span class="rule"></span><span>what gets written down</span></div>
+    <h2>Every speck of work leaves a row.</h2>
+    <p class="lede">Most AI tools show you the answer and throw away the work. BawtHub stores the work itself in its own database on your machine: <strong>what was said, what ran, what it cost, who decided and why.</strong> Here is what's kept, and where you open it.</p>
+
+    <div class="records" role="table">
+      <div class="rec head" role="row"><span>Record</span><span>What's stored</span><span>Where you find it</span></div>
+      <div class="rec" style="--c:var(--msg)"><h3>Messages</h3><p>Every message in every chat, with its <b>bot, author, attachments and the model's reasoning</b>. Chat, voice and the phone all write to the same conversation. A message you "forget" goes to a separate table; it isn't destroyed.</p><div class="where"><span>Search</span><span>Chat history</span></div></div>
+      <div class="rec" style="--c:var(--tool)"><h3>Tool calls</h3><p>Each call's <b>arguments, full result, start and end time, duration, errors and approval</b>. Long output keeps a full copy you can load or download, not a truncated preview.</p><div class="where"><span>Tool cards in chat</span><span>Turn logs</span></div></div>
+      <div class="rec" style="--c:var(--step)"><h3>Turns</h3><p>The raw request and response for every bot turn: <b>prompt, reasoning, tools, latency, how it ended</b>, and which task it belonged to. Context-size trends per bot.</p><div class="where"><span>Turn logs</span></div></div>
+      <div class="rec" style="--c:var(--cost)"><h3>Tokens and cost</h3><p><b>Input, output and cache tokens</b> per response, the background models' usage per caller, and your providers' remaining quota. Dollar figures are <b>estimates</b> from a model price list.</p><div class="where"><span>Each turn</span><span>Usage</span></div></div>
+      <div class="rec" style="--c:var(--commit)"><h3>Changed files</h3><p>Files an agent edits are tied to <b>the turn, conversation, task and author</b> that changed them, with before-and-after content. Each commit carries the bot and turn that made it.</p><div class="where"><span>Changes panel</span><span>Repos</span></div></div>
+      <div class="rec" style="--c:var(--review)"><h3>Tasks</h3><p>Every card keeps its <b>steps, reviews and their findings (file, line, severity, how it was resolved), edit history, activity</b>, and the turns that worked on it.</p><div class="where"><span>Board</span><span>All tasks</span><span>Releases</span><span>Retro</span></div></div>
+      <div class="rec" style="--c:var(--deliver)"><h3>Bot-to-bot messages</h3><p>When one bot hands work to another, the delivery is logged: <b>sender, receiver, status, retries and timing</b>.</p><div class="where"><span>Queue</span></div></div>
+      <div class="rec" style="--c:var(--decide)"><h3>Operations and approvals</h3><p>Service actions run as jobs with a receipt: <b>who asked, who approved, when it ran, exit code and output</b>. Approval requests and their answers are kept too.</p><div class="where"><span>Approvals</span><span>Operations</span></div></div>
+      <div class="rec" style="--c:var(--msg)"><h3>Memory</h3><p>Long-term memories are stored with <b>vector embeddings</b> in Postgres, so they're found by meaning. Older conversation folds into summaries you can read, edit or rebuild.</p><div class="where"><span>Memory</span><span>Chat history</span></div></div>
+    </div>
+    <p class="fine"><b>Retention, honestly:</b> messages, turn logs and tool-call records are kept until you delete them. Large tool-output files are trimmed after 14 days by default (you can change that), and system event receipts after 7. It's your database, on your disk.</p>
+  </div>
+</section>
+
+<!-- ================= RECALL ================= -->
+<section class="sec" id="recall">
+  <div class="wrap">
+    <div class="folio"><b>02</b><span>Recall</span><span class="rule"></span><span>getting it back</span></div>
+    <h2>Ask it back. You, or the bots.</h2>
+    <p class="lede">A record nobody can search is just a landfill. BawtHub gives <strong>you</strong> search and raw viewers, and gives <strong>the bots</strong> tools to look things up with citations, so a bot that's starting fresh checks what happened instead of guessing.</p>
+
+    <div class="two">
+      <div class="card">
+        <span class="tag">For you</span>
+        <h3>Find anything in the app.</h3>
+        <p>One search box reaches across messages, sessions, tasks and projects, by word or exact phrase, over the last day, week, month or all time.</p>
+        <ul>
+          <li><b>Turn logs</b>: open the raw request, response and tool payloads of any turn.</li>
+          <li><b>Task history</b>: every step, review finding and edit on a card, plus the conversations that worked on it.</li>
+          <li><b>Usage</b>: quotas, token spend and wasted tool output, per bot and per model.</li>
+          <li><b>Chat history and memory</b>: read, edit or delete summaries and what a bot remembers.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">For the bots</span>
+        <h3>Recall with citations.</h3>
+        <p>Bots get tools to search the same record. <code>context_recall</code> researches the history in its own isolated context and returns short quotes, each citing where it came from.</p>
+        <ul>
+          <li><code>context_recall</code>: cited answers from messages, tasks, reviews, steps and tool history.</li>
+          <li><code>messages_find</code> · <code>tool_calls</code>: exact lookups, with permission checks.</li>
+          <li><code>tasks_search_semantic</code>: find related cards by meaning.</li>
+          <li><b>Protected bots stay protected</b>: search only covers chats the asking bot may read.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="term" aria-label="Example recall exchange"><span class="d"># a bot picks up a card it has never seen</span>
+<span class="c">bot ›</span> <span class="w">context_recall("why was the signup limit kept in memory?")</span>
+<span class="y">  quote</span>  "Keep it in memory for now. Move it to Redis later."   <span class="d">— you, TASK-412, 14:09</span>
+<span class="y">  quote</span>  "limit resets on restart" (signup.ts:42)                <span class="d">— review by juno, 14:07</span>
+<span class="y">  quote</span>  a3f9c1e "Limit signup to 5 a minute"                   <span class="d">— atlas, turn on TASK-412</span>
+<span class="c">bot ›</span> <span class="w">OK: the restart reset is a known, accepted trade-off. Not re-opening it.</span></div>
+
+    <figure class="shot bigshot" data-full="images/turn-logs.jpg"><img loading="lazy" src="images/turn-logs.jpg" alt="Turn logs page listing raw turns with prompt, timestamp, tool counts and a raw detail panel"/><figcaption><b>Turn logs.</b> Every turn's raw request and response, filterable by bot, tools and errors.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="folio"><b>03</b><span>The team</span><span class="rule"></span><span>bots you shape</span></div>
+    <h2>Not one chatbot. A team on one box.</h2>
+    <p class="lede">Make as many bots as you like, each with <strong>its own model, voice, personality and memory</strong>. Some just chat. Others are real coding agents running Claude Code or Codex. They share one filesystem, hand work to each other, and every handoff is on the record.</p>
+
+    <div class="team">
+      <div>
+        <div class="roles">
+          <div class="role"><span class="tg" style="background:rgba(255,181,71,.14);color:var(--tool)">coder</span><p>Takes a task, works in its own git worktree, runs the relevant tests and commits.</p></div>
+          <div class="role"><span class="tg" style="background:rgba(255,107,181,.14);color:var(--review)">reviewer</span><p>Reviews another bot's change and records findings with file, line and severity.</p></div>
+          <div class="role"><span class="tg" style="background:rgba(94,230,255,.12);color:var(--msg)">coordinator</span><p>Keeps the board moving: assigns cards, chases stalls, closes finished work.</p></div>
+          <div class="role"><span class="tg" style="background:rgba(94,240,160,.12);color:var(--decide)">your own tag</span><p>Tags carry instructions and skills. Change a tag and every bot wearing it changes.</p></div>
+        </div>
+        <div class="providers" aria-label="Supported models and agent harnesses">
+          <span class="prov agent">Claude Code</span>
+          <span class="prov agent">Codex</span>
+          <span class="prov"><img src="images/logos/anthropic.svg" alt=""/>Anthropic</span>
+          <span class="prov"><img src="images/logos/openai.svg" alt=""/>OpenAI</span>
+          <span class="prov"><img src="images/logos/grok.svg" alt=""/>xAI</span>
+          <span class="prov"><img src="images/logos/zai.svg" alt=""/>Z.AI</span>
+          <span class="prov">Moonshot</span>
+          <span class="prov">OpenRouter</span>
+          <span class="prov"><img src="images/logos/ollama.svg" alt=""/>Ollama</span>
+          <span class="prov">llama.cpp</span>
+        </div>
+        <p class="fine">Use the subscriptions you already pay for (Claude Pro/Max, ChatGPT Plus/Pro, Z.AI and Kimi coding plans) or API keys. When one provider's window runs dry, switch the model behind a bot and keep the same conversation.</p>
+      </div>
+      <figure class="shot" data-full="images/ui-relay.jpg"><img loading="lazy" src="images/ui-relay.jpg" alt="Relay view showing several bots' live and recent turns as cards beside a task list"/><figcaption><b>Relay.</b> Every bot's live and recent turn on one board: prompt, tools, model, context, changed files and the linked card.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="folio"><b>04</b><span>The work</span><span class="rule"></span><span>request to release</span></div>
+    <h2>From your request to a commit, one unbroken chain.</h2>
+    <p class="lede">Ask for something and it becomes a card. The card gets a bot, the bot gets a worktree, and every turn, tool call, file and review hangs off that card. <strong>Six months later you can still walk the chain backwards</strong>, from a line of code to the sentence that asked for it.</p>
+
+    <div class="chain">
+      <div class="link"><span class="n">01 · ask</span><h3>Request</h3><p>What you asked for, and any screenshot, goes on the card.</p></div>
+      <div class="link"><span class="n">02 · card</span><h3>Task</h3><p>Owner, status, steps and dependencies. One owner per card.</p></div>
+      <div class="link"><span class="n">03 · tree</span><h3>Worktree</h3><p>Each bot works in its own git worktree, so agents don't trample each other.</p></div>
+      <div class="link"><span class="n">04 · turns</span><h3>Work</h3><p>Reasoning, tool calls and edits stream live and are linked to the card.</p></div>
+      <div class="link"><span class="n">05 · review</span><h3>Review</h3><p>Another bot reviews. Findings are recorded and resolved, not lost in chat.</p></div>
+      <div class="link"><span class="n">06 · ship</span><h3>Commit</h3><p>Commits are tied to the bot and turn that made them, and tagged to a release.</p></div>
+    </div>
+    <div class="statuses" aria-label="Task statuses">
+      <span class="st">QUEUED</span><span class="st">IN_PROGRESS</span><span class="st" style="color:var(--cost)">WAITING · RESTART / RELEASE / DECISION</span><span class="st" style="color:var(--review)">REVIEW</span><span class="st" style="color:var(--tool)">BLOCKED</span><span class="st" style="color:var(--decide)">COMPLETED</span>
     </div>
 
     <div class="split">
-      <div class="shot">
-        <div class="bar"><span></span><span></span><span></span><span class="url">dev.bawthub.com/chat</span></div>
-        <img src="/images/ui-tool-call.webp" alt="BawtHub tool-call cards: Edit cards showing file diffs with line-by-line additions and removals, agent reasoning messages inline, and a Bash card with its command and output — each header row shows exact time, payload size, and latency." loading="lazy" />
-        <div class="shot-tag">real capture · dev.bawthub.com</div>
-      </div>
-      <div class="copy">
-        <div class="annots">
-          <div class="annot"><span class="n">think</span><span><b>Live reasoning</b> stays separate from the answer, including resumed bursts after an interruption.</span></div>
-          <div class="annot"><span class="n">tool</span><span><b>The real command and complete result</b> — preview it inline, load the full output, or download it.</span></div>
-          <div class="annot"><span class="n">proof</span><span><b>Screenshots and generated artifacts</b> render where the tool produced them instead of disappearing into a log.</span></div>
-          <div class="annot"><span class="n">meta</span><span><b>Time · latency · model · context · tokens · cost</b> remain attached to the turn.</span></div>
-        </div>
-      </div>
+      <figure class="shot" data-full="images/ui-tool-call.webp"><img loading="lazy" src="images/ui-tool-call.webp" alt="Chat showing an agent's edit tool cards with red and green diff lines and a type-check command result"/><figcaption><b>The work, in the chat.</b> Edits arrive as diffs, commands with their complete output. Nothing is collapsed by default.</figcaption></figure>
+      <ul class="bul">
+        <li><b>Watch it think and act.</b>Reasoning streams separately from the answer. Tool calls show the real command and the full result, inline.</li>
+        <li><b>Steer mid-turn.</b>Send a correction while an agent is working; it picks it up and carries on instead of starting over.</li>
+        <li><b>Commit just the right slice.</b>The changes panel groups edited files by repository. Pick the related ones and commit them together.</li>
+        <li><b>Things to look at land in one place.</b>Mockups, pages and reports bots make for you arrive in Playground, attached to the card they belong to.</li>
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-
-  <!-- CODE PROVENANCE -->
-  <section class="section" id="provenance">
-    <div class="section-head">
-      <div class="kicker">Code provenance</div>
-      <h2>Changed files stay attached to <em>the work that produced them</em>.</h2>
-      <p class="lede2">The trail does not end when the agent stops typing. Open a turn's persisted diff, inspect the live working tree across repositories, and follow tracked edits back to their conversation, task, and author.</p>
-    </div>
-
-    <ol class="trace" aria-label="Prompt-to-patch provenance flow">
-      <li class="trace-card">
-        <div class="trace-num">01 · turn</div>
-        <h3>Watch the work happen.</h3>
-        <p>Reasoning, tools, results, artifacts, and interventions share one ordered timeline.</p>
-      </li>
-      <li class="trace-card">
-        <div class="trace-num">02 · files</div>
-        <h3>See exactly what moved.</h3>
-        <p>Changed files collect by repository with additions, deletions, and committed state.</p>
-      </li>
-      <li class="trace-card">
-        <div class="trace-num">03 · diff</div>
-        <h3>Open the actual patch.</h3>
-        <p>Compare persisted turn snapshots or inspect the current working tree in the full Repos workspace.</p>
-      </li>
-      <li class="trace-card">
-        <div class="trace-num">04 · commit</div>
-        <h3>Ship only the right slice.</h3>
-        <p>Select related files across the workspace and create one <b>conversation-scoped commit</b>.</p>
-      </li>
-    </ol>
-    <div class="trace-proof">
-      <span><b>One navigable chain for tracked edits:</b> author → conversation → turn → task → repository → diff.</span>
-      <code>prompt → patch → review</code>
-    </div>
-  </section>
-
-  <!-- THE TEAM -->
-  <section class="section" id="team">
-    <div class="section-head">
-      <div class="kicker">Agents you define</div>
-      <h2>Not a chatbot. A <em>team you shape</em>, sharing one box.</h2>
-      <p class="lede2">Give each agent its own personality, model, voice, and specialty. One filesystem, many agents, with every active and recent turn visible on the same board.</p>
-    </div>
-
-    <div class="split rev" style="margin-bottom:40px">
-      <div class="copy">
-        <h3>One board, many agents.</h3>
-        <p>Relay renders every active and recent turn as a rich chat card: prompt, reasoning, tool activity, duration, context, model, changed files, and linked task. Filter the team, open the full conversation, or steer a working agent directly from its card.</p>
-        <p>Switch between a focused split view and a full-screen live grid. Close your laptop; the team keeps working, <b>24/7</b>, on hardware you own.</p>
-      </div>
-      <div class="shot">
-        <div class="bar"><span></span><span></span><span></span><span class="url">dev.bawthub.com/tasks</span></div>
-        <img src="/images/ui-relay.jpg" alt="The BawtHub Relay: a live timeline of named agents (Snark, Loopy, Caid, Al, Byte) each tagged with tool count, duration, token usage and model, alongside a live review queue with Approve buttons." loading="lazy" />
-        <div class="shot-tag">real capture · a live agent team</div>
-      </div>
-    </div>
-
-    <div class="bots-intro">
-      <h3>Example personas</h3>
-      <p>A few starting points — a generalist, a reviewer, a UI specialist. None of this is fixed: rename them, repurpose them, or spin up your own. Each card below is just a system prompt, a model, and a set of tools you can change any time.</p>
-    </div>
-
-    <div class="bots">
-      <div class="bot" style="--accent:#4fd1ff;--accent-2:#0ea5e9">
-        <div class="bot-head">
-          <div class="bot-ava" style="background:radial-gradient(circle at 34% 24%,rgba(199,211,234,0.2),transparent 50%),linear-gradient(to bottom right,rgba(26,40,69,0.22) 0%,rgba(2,6,23,0.94) 46%,rgba(0,0,0,0.96) 100%)"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f440.svg" alt="" loading="lazy"/></div>
-          <div>
-            <div class="bot-name">loopy</div>
-            <div class="bot-role">Generalist · home-ops · default driver</div>
-          </div>
-        </div>
-        <p>The everyday bawt. Long-running threads, deploys, infra pokes, scheduled jobs. Holds the most cross-domain memory.</p>
-        <div class="chips"><span class="chip on">voice</span><span class="chip on">memory</span><span class="chip on">tools</span><span class="chip on">claude code</span></div>
-      </div>
-
-      <div class="bot" style="--accent:#ff8b4f;--accent-2:#dc4a1c">
-        <div class="bot-head">
-          <div class="bot-ava" style="background:radial-gradient(circle at 34% 24%,rgba(224,190,244,0.2),transparent 50%),linear-gradient(to bottom right,rgba(68,0,106,0.22) 0%,rgba(2,6,23,0.94) 46%,rgba(0,0,0,0.96) 100%)"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f988.svg" alt="" loading="lazy"/></div>
-          <div>
-            <div class="bot-name">snark</div>
-            <div class="bot-role">Code review · refactor surgeon</div>
-          </div>
-        </div>
-        <p>Reads diffs without mercy. Drives the heavy refactors and big merges. Default reviewer on the task pipeline.</p>
-        <div class="chips"><span class="chip on">memory</span><span class="chip on">claude code</span><span class="chip on">codex</span></div>
-      </div>
-
-      <div class="bot" style="--accent:#65e89b;--accent-2:#0d9963">
-        <div class="bot-head">
-          <div class="bot-ava" style="background:radial-gradient(circle at 34% 24%,rgba(244,190,190,0.2),transparent 50%),linear-gradient(to bottom right,rgba(109,0,0,0.22) 0%,rgba(2,6,23,0.94) 46%,rgba(0,0,0,0.96) 100%)"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f9f2.svg" alt="" loading="lazy"/></div>
-          <div>
-            <div class="bot-name">caid</div>
-            <div class="bot-role">Frontend · UI craft</div>
-          </div>
-        </div>
-        <p>Speciality: the BawtHub UI itself. Three.js avatars, voice-orb motion, design polish. Visual taste lives here.</p>
-        <div class="chips"><span class="chip on">memory</span><span class="chip on">tools</span><span class="chip on">claude code</span></div>
-      </div>
-
-      <div class="bot" style="--accent:#ff63d8;--accent-2:#a21caf">
-        <div class="bot-head">
-          <div class="bot-ava" style="background:radial-gradient(circle at 34% 24%,rgba(215,215,219,0.2),transparent 50%),linear-gradient(to bottom right,rgba(82,82,91,0.22) 0%,rgba(2,6,23,0.94) 46%,rgba(0,0,0,0.96) 100%)"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/26a1.svg" alt="" loading="lazy"/></div>
-          <div>
-            <div class="bot-name">vex</div>
-            <div class="bot-role">Security · pentest · cred custody</div>
-          </div>
-        </div>
-        <p>Owns the agent vault. Runs external exposure assessments, scans, certs. Tighter tool permissions than the rest.</p>
-        <div class="chips"><span class="chip on">memory</span><span class="chip on">tools</span><span class="chip on">openclaw</span><span class="chip">no voice</span></div>
-      </div>
-
-      <div class="bot" style="--accent:#8b5cf6;--accent-2:#4f46e5">
-        <div class="bot-head">
-          <div class="bot-ava" style="background:radial-gradient(circle at 34% 24%,rgba(241,240,192,0.2),transparent 50%),linear-gradient(to bottom right,rgba(54,53,12,0.22) 0%,rgba(2,6,23,0.94) 46%,rgba(0,0,0,0.96) 100%)"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f528.svg" alt="" loading="lazy"/></div>
-          <div>
-            <div class="bot-name">gavel</div>
-            <div class="bot-role">Commit arbiter</div>
-          </div>
-        </div>
-        <p>The ship/hold call. Hand it a diff and a one-liner; it bangs back a verdict — ship, split, or hold — so you aren't pestered per-commit.</p>
-        <div class="chips"><span class="chip on">memory</span><span class="chip on">tools</span><span class="chip">no voice</span></div>
-      </div>
-
-      <div class="bot" style="--accent:#ffd24f;--accent-2:#b88507">
-        <div class="bot-head">
-          <div class="bot-ava" style="background:transparent;border:2px dashed rgba(255,255,255,.2);color:var(--muted)">+</div>
-          <div>
-            <div class="bot-name">your bot</div>
-            <div class="bot-role">Prompt · voice · memory · tools · backend</div>
-          </div>
-        </div>
-        <p>Spin up a new persona in the admin UI. Pick a model, a voice, a system prompt, tool access, an agent backend. Persistent the moment you save.</p>
-        <div class="chips"><span class="chip">customizable</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SURFACE GALLERY -->
-  <section class="section" id="surfaces">
-    <div class="section-head">
-      <div class="kicker">Every surface, same guts</div>
-      <h2>Chat, voice, tasks, repos, and media — <em>one system</em>.</h2>
-    </div>
-    <div class="gallery">
-      <figure class="gtile" style="--accent:var(--cyan)">
-        <img src="/images/ui-projects.jpg" alt="The BawtHub Projects and Tasks board with project status, task counts, and assigned bots." loading="lazy" />
-        <figcaption>Tasks · projects, steps, human sign-off</figcaption>
-      </figure>
-      <figure class="gtile" style="--accent:var(--violet)">
-        <img src="/images/ui-voice.webp" alt="The BawtHub voice interface: a glowing orb with a live transcript and call controls." loading="lazy" />
-        <figcaption>Voice · sub-second STT/TTS, hotword</figcaption>
-      </figure>
-      <figure class="gtile launcher" style="--accent:var(--teal)">
-        <img src="/images/ui-home-2026.webp" alt="The BawtHub home launcher with entry points for its chat, voice, task, repository, media, and system surfaces." loading="lazy" />
-        <figcaption>Home · chat, tasks, repos, studio, self-hosted</figcaption>
-      </figure>
-      <figure class="gtile" style="--accent:var(--amber)">
-        <img src="/images/ui-tables.jpg" alt="A BawtHub chat showing Loopy rendering a rich comparison table — Harness plan mode vs. Task system — with inline code, emoji markers, and structured analysis." loading="lazy" />
-        <figcaption>Chat · rich tables, code, structured output</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- WHAT IT ACTUALLY IS -->
-  <section class="section" id="whatis">
-    <div class="section-head">
-      <div class="kicker">The mental model</div>
-      <h2>A remote dev laptop, with <em>agents at the keyboard</em>.</h2>
-      <p class="lede2">A developer's laptop — except remote, always-on, and agent-operated.</p>
-    </div>
-
-    <div class="whatis">
-      <div class="wi" style="--accent:var(--emerald)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h4>It runs 24/7.</h4>
-        <p>Close your laptop and the agents keep going. It lives on <b>your</b> box, not in your editor — nothing dies when your machine sleeps.</p>
-      </div>
-      <div class="wi" style="--accent:var(--cyan)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7" cy="7" r="0"/></svg></div>
-        <h4>One shared filesystem.</h4>
-        <p>A single workspace across bridges — a <b>team</b>, not one task-runner in a sandbox. One agent's commit is the next one's start.</p>
-      </div>
-      <div class="wi" style="--accent:var(--violet)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-        <h4>You control it by chatting.</h4>
-        <p>Point it at any project. Steer in plain language and <b>watch the work land</b>.</p>
-      </div>
-      <div class="wi" style="--accent:var(--gold)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8"/><path d="M2 17h20M8 21h8"/></svg></div>
-        <h4>What they build runs on the host.</h4>
-        <p>BawtHub is the <b>cockpit, not your prod host</b>. Agents push to your repo; your real deploy is your own CI.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- MOBILE / DEVELOP FROM YOUR PHONE -->
-  <section class="section" id="mobile">
-    <div class="section-head">
-      <div class="kicker">Not just a desktop app</div>
-      <h2>Close the laptop. <em>Keep shipping</em> — from your phone.</h2>
-      <p class="lede2">Same app, same guts, fully responsive. Start on desktop, close it, go walk the dog — then check progress, read tool calls, and push fixes from the device in your pocket. Not a stripped-down companion view; the whole rich environment. All real captures.</p>
-    </div>
+<!-- ================= POCKET ================= -->
+<section class="sec" id="pocket">
+  <div class="wrap">
+    <div class="folio"><b>05</b><span>Anywhere</span><span class="rule"></span><span>real phone captures</span></div>
+    <h2>Close the laptop. The team keeps working.</h2>
+    <p class="lede">BawtHub runs on your box, not in your editor, so nothing stops when your laptop sleeps. The whole app works on a phone: <strong>read tool calls, answer a question, paste a screenshot and say "fix it".</strong></p>
     <div class="phones">
-      <figure class="ptile" style="--accent:var(--cyan)">
-        <video muted loop playsinline preload="none" poster="/videos/turn-mobile-poster.jpg" aria-label="A live turn on mobile: Caid streaming a response with scrollable, resizable tool cards.">
-          <source src="/videos/turn-mobile.webm" type="video/webm"/>
-          <source src="/videos/turn-mobile.mp4" type="video/mp4"/>
-        </video>
-        <figcaption><b>A live turn.</b> Watch Caid stream a response, scroll back through tool history mid-stream, resize cards for detail or brevity — max-width chat, maximum information.</figcaption>
-      </figure>
-      <figure class="ptile" style="--accent:var(--teal)">
-        <video muted loop playsinline preload="none" poster="/videos/attach-hmr-mobile-poster.jpg" aria-label="Screenshotting a padding bug on mobile, pasting it into chat, and watching the fix apply live.">
-          <source src="/videos/attach-hmr-mobile.webm" type="video/webm"/>
-          <source src="/videos/attach-hmr-mobile.mp4" type="video/mp4"/>
-        </video>
-        <figcaption><b>Screenshot → paste → fixed.</b> Grab a padding bug on your phone, drop the image into chat, say "fix it" — and watch the live HMR update land on screen.</figcaption>
-      </figure>
-      <figure class="ptile" style="--accent:var(--violet)">
-        <video muted loop playsinline preload="none" poster="/videos/sub-agents-poster.jpg" aria-label="Two agents in one turn, sub-agent tool calls grouped under the main prompt, cards resized.">
-          <source src="/videos/sub-agents.webm" type="video/webm"/>
-          <source src="/videos/sub-agents.mp4" type="video/mp4"/>
-        </video>
-        <figcaption><b>Sub-agents, grouped.</b> Two agents in one turn; sub-agent tool calls fold under the main agent's prompt. Resize the cards bigger or smaller as you follow along.</figcaption>
-      </figure>
-      <figure class="ptile" style="--accent:var(--gold)">
-        <video muted loop playsinline preload="none" poster="/videos/ask-question-poster.jpg" aria-label="Asking a bot to re-pose a question, spawning a full-screen choice selector via the AskQuestion tool.">
-          <source src="/videos/ask-question.webm" type="video/webm"/>
-          <source src="/videos/ask-question.mp4" type="video/mp4"/>
-        </video>
-        <figcaption><b>Interactive tool UI.</b> Ask a bot to re-pose a question and the AskQuestion tool spawns a full-screen choice selector — real UI on your phone, not just text.</figcaption>
-      </figure>
-      <figure class="ptile" style="--accent:var(--emerald)" data-audio>
-        <video muted loop playsinline preload="none" poster="/videos/chat-voice-mobile-poster.jpg" aria-label="Asking Nova a question and hearing the answer via TTS, then switching from Grok to local Moshi.">
-          <source src="/videos/chat-voice-mobile.webm" type="video/webm"/>
-          <source src="/videos/chat-voice-mobile.mp4" type="video/mp4"/>
-        </video>
-        <span class="aud">audio on tap</span>
-        <figcaption><b>It talks back.</b> Ask Nova a question and hear the answer read via Grok TTS — then switch to fully-local Moshi and follow up. Tap for sound.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- STACK -->
-  <section class="section" id="stack">
-    <div class="section-head">
-      <div class="kicker">How it's wired</div>
-      <h2>One API. <em>Every model.</em> Every surface.</h2>
-      <p class="lede2">One OpenAI-compatible spine. Every model and agent backend plugs in; everything funnels into the same memory.</p>
-    </div>
-
-    <div class="stack">
-      <div class="layer l-surfaces">
-        <div class="layer-label"><span class="ldot"></span><span class="ltext">Surfaces</span></div>
-        <div class="layer-items">
-          <span class="l-item primary">BawtHub web UI <code>Vite 8 · React 19</code></span>
-          <span class="l-item primary">Voice <code>STT · TTS · hotword</code></span>
-          <span class="l-item primary">3D avatar <code>VRM · lip-sync</code></span>
-          <span class="l-item primary">CLI <code>llm -b loopy …</code></span>
-          <span class="l-item">REST · WebSocket · MCP</span>
-        </div>
-      </div>
-
-      <div class="layer l-api">
-        <div class="layer-label"><span class="ldot"></span><span class="ltext">llm-bawt core</span></div>
-        <div class="layer-items">
-          <span class="l-item primary">OpenAI-compatible API</span>
-          <span class="l-item primary">Bot registry · system prompts</span>
-          <span class="l-item primary">Tool router · native tool-loop</span>
-          <span class="l-item primary">Streaming events bus</span>
-          <span class="l-item"><i class="l-logo" style="--m:url(/images/logos/fastapi.svg)"></i>FastAPI</span>
-          <span class="l-item"><i class="l-logo" style="--m:url(/images/logos/python.svg)"></i>Python 3.12</span>
-        </div>
-      </div>
-
-      <div class="layer l-mem">
-        <div class="layer-label"><span class="ldot"></span><span class="ltext">Memory</span></div>
-        <div class="layer-items">
-          <span class="l-item primary"><i class="l-logo" style="--m:url(/images/logos/postgresql.svg)"></i>Postgres + <code>pgvector</code></span>
-          <span class="l-item primary">Message history</span>
-          <span class="l-item primary">Semantic memories <span style="opacity:.7">(decay + supersede)</span></span>
-          <span class="l-item primary">Summaries</span>
-          <span class="l-item primary">User profile</span>
-        </div>
-      </div>
-
-      <div class="layer l-models">
-        <div class="layer-label"><span class="ldot"></span><span class="ltext">Models</span></div>
-        <div class="layer-items">
-          <span class="l-item primary"><i class="l-logo" style="--m:url(/images/logos/anthropic.svg)"></i>Anthropic Claude</span>
-          <span class="l-item primary"><i class="l-logo" style="--m:url(/images/logos/openai.svg)"></i>OpenAI</span>
-          <span class="l-item primary"><i class="l-logo" style="--m:url(/images/logos/grok.svg)"></i>xAI Grok</span>
-          <span class="l-item primary"><i class="l-logo" style="--m:url(/images/logos/gemini.svg)"></i>Gemini</span>
-          <span class="l-item primary"><i class="l-logo" style="--m:url(/images/logos/ollama.svg)"></i>Ollama</span>
-          <span class="l-item primary"><i class="l-logo" style="--m:url(/images/logos/nvidia.svg)"></i>local GGUF · llama.cpp · vLLM</span>
-        </div>
-      </div>
-
-      <div class="layer l-agents">
-        <div class="layer-label"><span class="ldot"></span><span class="ltext">Agent bridges</span></div>
-        <div class="layer-items">
-          <span class="l-item primary"><i class="l-logo" style="--m:url(/images/logos/anthropic.svg)"></i>Claude Code SDK</span>
-          <span class="l-item primary"><i class="l-logo" style="--m:url(/images/logos/openai.svg)"></i>Codex</span>
-          <span class="l-item primary">OpenClaw</span>
-          <span class="l-item primary"><i class="l-logo" style="--m:url(/images/logos/redis.svg)"></i>Redis fanout</span>
-          <span class="l-item"><i class="l-logo" style="--m:url(/images/logos/docker.svg)"></i>Docker · self-hosted</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AGENT TASKS -->
-  <section class="section" id="tasks">
-    <div class="section-head">
-      <div class="kicker">Agent task system</div>
-      <h2>Plan, dispatch, <em>review</em>.</h2>
-      <p class="lede2">Dispatch work into a task-bound conversation without disturbing the chat you are using. Every linked turn and changed file rolls back into task detail for review — <b>only you mark it done</b>.</p>
-    </div>
-
-    <div class="flow">
-      <div class="step">
-        <div class="num">01</div>
-        <h4>Create</h4>
-        <p>Drop a title + description. Optional image attachments. Project markdown sets the scope.</p>
-        <span class="actor human">Human</span>
-      </div>
-      <div class="step">
-        <div class="num">02</div>
-        <h4>Refine</h4>
-        <p>An agent expands the task into a detailed markdown plan and step list. Project context loaded.</p>
-        <span class="actor agent">Agent</span>
-      </div>
-      <div class="step">
-        <div class="num">03</div>
-        <h4>Dispatch</h4>
-        <p>Reuse or create a <b>task-bound background conversation</b> without rotating the user's active chat.</p>
-        <span class="actor bot">Bot</span>
-      </div>
-      <div class="step">
-        <div class="num">04</div>
-        <h4>Execute</h4>
-        <p>Turns, tools, inter-bot handoffs, and changed files remain linked to the work.</p>
-        <span class="actor bot">Bot</span>
-      </div>
-      <div class="step">
-        <div class="num">05</div>
-        <h4>Sign off</h4>
-        <p>Inspect the conversations and diffs, reply with changes, then approve. Done means done.</p>
-        <span class="actor human">Human</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT IT IS -->
-  <section class="section" id="why">
-    <div class="section-head">
-      <div class="kicker">Free &amp; open, on your hardware</div>
-      <h2>Six properties, <em>all at once</em>.</h2>
-      <p class="lede2">The big shops each ship a closed, cloud-tethered version of this. This one is free and open, and it runs entirely on hardware you own.</p>
-    </div>
-
-    <div class="why-grid">
-      <div class="intersect">
-        <div class="ix"><span class="b">01</span><span class="t">Self-hosted <span>· on hardware you own</span></span></div>
-        <div class="ix"><span class="b">02</span><span class="t">Multi-agent <span>· sharing one workspace</span></span></div>
-        <div class="ix"><span class="b">03</span><span class="t">Persistent <span>· running 24/7, not per-session</span></span></div>
-        <div class="ix"><span class="b">04</span><span class="t">Chat-native <span>· steered in plain language</span></span></div>
-        <div class="ix"><span class="b">05</span><span class="t">Real harnesses <span>· Claude Code, Codex — the same guts under the hood</span></span></div>
-        <div class="ix crown"><span class="b">06</span><span class="t">Live observability <span>· front and center, not buried in a console</span></span></div>
-      </div>
-      <div class="ethos">
-        <div class="ethos-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-        <h3>One surface, every harness.</h3>
-        <p>You're not bound to one provider's app — juggling Codex in one window, Claude in another, a terminal, an editor plugin, each with its own workflow. Every model and every harness runs in the <b>same chat</b>. When one provider's usage window runs dry, you swap the model behind the conversation and keep going — your development experience never changes underneath you.</p>
-        <p class="ethos-note">Local models get a first-class seat too — the provider desktop apps won't let you bring your own. A smaller crowd today, but as local models get better, running everything in <b>one consistent place</b> is where it pays off.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURES (demoted) -->
-  <section class="section" id="features">
-    <div class="section-head">
-      <div class="kicker">Supporting surfaces</div>
-      <h2>One system, <em>more ways into it</em>.</h2>
-    </div>
-    <div class="feat">
-      <div class="fcard c1">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h4>One conversation, every device</h4>
-        <p>The same bot, history, and persistent work trail across web, voice, and CLI surfaces.</p>
-      </div>
-      <div class="fcard c2">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 3 2 5 2 7h10c0-2 2-4 2-7a7 7 0 0 0-7-7z"/><path d="M9 20h6"/></svg></div>
-        <h4>Memory that persists</h4>
-        <p>Postgres + pgvector. Facts decay unless reinforced. Loopy remembers last week.</p>
-      </div>
-      <div class="fcard c3">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M7 6v12M17 6v12M2 10v4M22 10v4"/></svg></div>
-        <h4>Voice, speech, and avatars</h4>
-        <p>Low-latency STT/TTS, long-form downloadable speech, hotword, and 2D Live2D or 3D VRM avatars.</p>
-      </div>
-      <div class="fcard c1">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
-        <h4>Durable conversations</h4>
-        <p>Search per-bot threads, pin chat beside another page, or run two agents side by side. Dropped streams recover.</p>
-      </div>
-      <div class="fcard c2">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4Z"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></div>
-        <h4>Switchable personas</h4>
-        <p>Change a bot's live behavior without replacing its identity, history, model route, voice, or tools.</p>
-      </div>
-      <div class="fcard c3">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 15 3-3 2 2 3-4 2 3"/></svg></div>
-        <h4>Image, video, and speech studios</h4>
-        <p>Compare image providers, create with references, generate video, or render and download long-form speech.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUOTE -->
-  <div class="quote">
-    <p>"The failure isn't that the agent can't code. It's that it <em>confidently did the wrong thing three steps deep</em> — and nobody was watching. So we made watching the whole point."</p>
-    <div class="sig">— BawtHub design principles · 2026</div>
-  </div>
-
-  <!-- ORIGIN -->
-  <section class="section" id="origin">
-    <div class="section-head">
-      <div class="kicker">Origin</div>
-      <h2>It started as a <em>CLI</em>.</h2>
-      <p class="lede2">From a one-line shell command to a team whose work stays visible from prompt to patch. Same core API the whole way.</p>
-    </div>
-
-    <div class="timeline">
-      <div class="tl-item a1">
-        <div class="tl-era">v0 · CLI</div>
-        <h4>One command, one bot.</h4>
-        <p><code>llm -b loopy "what's up"</code> — local, file-based history. <b>Named bots with their own prompts</b>, from day one.</p>
-      </div>
-      <div class="tl-item a2">
-        <div class="tl-era">v1 · llm-bawt server</div>
-        <h4>One API, every model.</h4>
-        <p>Every provider — Claude, OpenAI, Grok, local GGUF, Ollama, vLLM — behind <b>one OpenAI-compatible API</b>. Memory into Postgres + pgvector.</p>
-      </div>
-      <div class="tl-item a3">
-        <div class="tl-era">v2 · unmute → BawtHub</div>
-        <h4>Voice. Then a real UI.</h4>
-        <p>Born as <code>unmute</code>, a realtime voice framework — STT, TTS, hotword. The web UI grew around it; voice never went away.</p>
-      </div>
-      <div class="tl-item a4">
-        <div class="tl-era">v3 · agent bridges</div>
-        <h4>Agents in the same chat.</h4>
-        <p>OpenClaw, then the Claude Code SDK, then Codex — one bridge pattern. The hard problem: <b>streaming tool calls + results</b> into one UI.</p>
-      </div>
-      <div class="tl-item a5">
-        <div class="tl-era">v4 · task system</div>
-        <h4>Projects, tasks, sign-off.</h4>
-        <p>Plan in markdown, dispatch to a bot, review. Agents manage their own tasks via MCP — and ping each other.</p>
-      </div>
-      <div class="tl-item a6">
-        <div class="tl-era">v5 · observable agentic development</div>
-        <h4>Make the work the surface.</h4>
-        <p>The Relay: live turn metadata, <b>+/− diff chips</b>, nested sub-agent tools, streamed approvals. The crown jewel — <b>you watch the agents work.</b></p>
-      </div>
-      <div class="tl-item a1">
-        <div class="tl-era">v6 · traceable agent work</div>
-        <h4>Connect the prompt to the patch.</h4>
-        <p>Conversations, tasks, turns, authors, and changed files form one navigable trail. The work is not only observable — <b>it is attributable.</b></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- STILL PRIVATE NOTE -->
-  <div class="privnote">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-    <div>
-      <h4>Source-available, free for personal use.</h4>
-      <p><b>BawtHub and llm-bawt are both on GitHub</b>, source-available under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a> license: free for personal and non-commercial use. A single-user, self-hosted system <b>that wrote this line too</b>. Under active development, on purpose.</p>
+      <figure class="phone" data-video><div class="frame"><video muted loop playsinline preload="none" poster="videos/turn-mobile-poster.jpg"><source src="videos/turn-mobile.webm" type="video/webm"/><source src="videos/turn-mobile.mp4" type="video/mp4"/></video></div><figcaption><b>A live turn</b>Scroll back through tool history while the reply is still streaming.</figcaption></figure>
+      <figure class="phone" data-video><div class="frame"><video muted loop playsinline preload="none" poster="videos/attach-hmr-mobile-poster.jpg"><source src="videos/attach-hmr-mobile.webm" type="video/webm"/><source src="videos/attach-hmr-mobile.mp4" type="video/mp4"/></video></div><figcaption><b>Screenshot, paste, fixed</b>Drop a bug screenshot into chat and watch the fix land on screen.</figcaption></figure>
+      <figure class="phone" data-video><div class="frame"><video muted loop playsinline preload="none" poster="videos/sub-agents-poster.jpg"><source src="videos/sub-agents.webm" type="video/webm"/><source src="videos/sub-agents.mp4" type="video/mp4"/></video></div><figcaption><b>Sub-agents, grouped</b>A sub-agent's tool calls fold under the turn that started it.</figcaption></figure>
+      <figure class="phone" data-video><div class="frame"><video muted loop playsinline preload="none" poster="videos/ask-question-poster.jpg"><source src="videos/ask-question.webm" type="video/webm"/><source src="videos/ask-question.mp4" type="video/mp4"/></video></div><figcaption><b>Questions as real UI</b>When a bot needs a choice from you, you get a picker, not a wall of text.</figcaption></figure>
     </div>
   </div>
+</section>
 
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="f-disc">Not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI, xAI, Google, Docker, PostgreSQL, Redis, or any other company or service referenced here. All product names, logos, and trademarks are the property of their respective owners, used here only to identify the tools this project integrates.</div>
-    <div>BawtHub · observable, traceable agentic development</div>
-    <div class="f-links">
-      <a href="https://github.com/bawthub/llm-bawt" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        llm-bawt · backend
-      </a>
-      <a href="/skills.html">Agent skills</a>
+<!-- ================= VOICE ================= -->
+<section class="sec" id="voice">
+  <div class="wrap">
+    <div class="folio"><b>06</b><span>Voice and avatars</span><span class="rule"></span><span>same conversation, out loud</span></div>
+    <h2>Talk to it. It talks back.</h2>
+    <p class="lede">Call any bot, dictate into the composer, or have it speak through your house speakers. A call is the same conversation as the chat, so <strong>what you say out loud is on the record too.</strong></p>
+    <div class="voice">
+      <div class="card">
+        <span class="tag">Voice</span>
+        <h3>Calls, dictation and speakers.</h3>
+        <ul>
+          <li><b>Speech to text:</b> <span class="chips"><span class="chip">Vosk on CPU</span><span class="chip">faster-whisper on GPU</span></span></li>
+          <li><b>Text to speech:</b> <span class="chips"><span class="chip">Pocket TTS</span><span class="chip">Kokoro</span><span class="chip">Moshi</span><span class="chip">Azure</span><span class="chip">Grok</span></span></li>
+          <li><b>Speakers:</b> a bot can speak through Google Home and Nest speakers via Home Assistant.</li>
+          <li><b>Android app:</b> bot calls ring like real phone calls, on the lock screen and in the car.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Avatars</span>
+        <h3>Give a bot a body.</h3>
+        <ul>
+          <li><b>3D VRM avatars</b> with lip-sync while the bot speaks. Three starter avatars are included.</li>
+          <li><b>Outfits and style controls</b> for imported models.</li>
+          <li><b>A pose editor:</b> drag limbs, move joints, and capture poses into your own animations.</li>
+          <li><b>A desktop overlay</b> that puts the avatar on your screen.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="split">
+      <figure class="shot" data-full="images/ui-voice.webp"><img loading="lazy" src="images/ui-voice.webp" alt="A voice call screen with a glowing orb, the call transcript and call controls"/><figcaption><b>A voice call.</b> The transcript lands in the same conversation you type in.</figcaption></figure>
+      <figure class="phone" data-video data-audio style="max-width:300px"><div class="frame"><video muted loop playsinline preload="none" poster="videos/chat-voice-mobile-poster.jpg"><source src="videos/chat-voice-mobile.webm" type="video/webm"/><source src="videos/chat-voice-mobile.mp4" type="video/mp4"/></video><span class="aud">sound on tap</span></div><figcaption><b>It answers out loud</b>A question asked by voice, answered by voice. Tap to play with sound.</figcaption></figure>
     </div>
   </div>
+</section>
 
-</div>
-
-<!-- LIGHTBOX (vanilla, no deps) — opens any .shot / .gtile media full-screen -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
-  <div class="lb-stage">
-    <div class="lb-media">
-      <button class="lb-close" id="lbClose" aria-label="Close viewer">&times;</button>
-      <div class="lb-frame" id="lbFrame"></div>
+<!-- ================= INTEGRATIONS ================= -->
+<section class="sec" id="tools">
+  <div class="wrap">
+    <div class="folio"><b>07</b><span>Tools</span><span class="rule"></span><span>what the bots can reach</span></div>
+    <h2>Plugged into the rest of your life.</h2>
+    <p class="lede">Bots act through tools, and every tool call is logged like everything else. Risky actions can require your approval first.</p>
+    <div class="ints">
+      <div class="int"><h3>Email</h3><p>Search, read, draft and send over IMAP/SMTP: Gmail, Outlook, Fastmail.</p></div>
+      <div class="int"><h3>Home Assistant</h3><p>Lights, blinds, scenes and speakers, from a chat or a call.</p></div>
+      <div class="int"><h3>Web</h3><p>Search with Brave, Tavily or Reddit, crawl pages, and drive a real browser.</p></div>
+      <div class="int"><h3>Images and video</h3><p>Generate with Grok, OpenAI or a local video model, in the Studio.</p></div>
+      <div class="int"><h3>YouTube and X</h3><p>Upload, read analytics and comments; search posts.</p></div>
+      <div class="int"><h3>Your MCP servers</h3><p>Connect any MCP server and choose which bots may use it.</p></div>
+      <div class="int"><h3>Approvals</h3><p>Rules decide which commands need a yes from you. The answer is recorded.</p></div>
+      <div class="int"><h3>Media library</h3><p>Look up and queue movies and shows through Radarr and Sonarr.</p></div>
     </div>
   </div>
-</div>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section class="sec" id="install">
+  <div class="wrap">
+    <div class="folio"><b>08</b><span>Install</span><span class="rule"></span><span>one line, your hardware</span></div>
+    <h2>One line to install.</h2>
+    <p class="lede">You need Docker. Paste one line on a Mac, Linux or Windows machine and the installer does the rest, then prints the address of your setup page.</p>
+    <div class="install">
+      <div>
+        <div class="cmd"><div class="bar"><span>Terminal · macOS or Linux</span><span class="sp"></span><button data-copy="curl -fsSL https://github.com/bawthub/bawthub/releases/latest/download/install.sh | bash">Copy</button></div><pre><span class="p">$ </span>curl -fsSL https://github.com/bawthub/bawthub/releases/latest/download/install.sh | bash</pre></div>
+        <div class="cmd"><div class="bar"><span>PowerShell · Windows</span><span class="sp"></span><button data-copy="irm https://github.com/bawthub/bawthub/releases/latest/download/install.ps1 | iex">Copy</button></div><pre><span class="p">PS&gt; </span>irm https://github.com/bawthub/bawthub/releases/latest/download/install.ps1 | iex</pre></div>
+        <div class="req">
+          <div><b>No GPU</b><span>needed. A GPU adds faster, local voice.</span></div>
+          <div><b>~4 GB</b><span>of memory for Docker.</span></div>
+          <div><b>12 GB</b><span>download for chat and bots.</span></div>
+          <div><b>31 GB</b><span>with voice and agent tools.</span></div>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b>Checks your machine.</b> Docker, Compose, git and curl, and it tells you the exact fix if something's missing. On Windows it sets up WSL 2 and Docker for you.</li>
+        <li><b>Downloads a signed release.</b> The release signature is verified, and images are pulled by pinned digest.</li>
+        <li><b>Starts everything.</b> The app, the bot backend, the database and the agent bridge.</li>
+        <li><b>Shows your setup page.</b> Sign in with the AI subscriptions or keys you already have, and make your first bot.</li>
+        <li><b>Stays current.</b> Run the same line again with <code>update</code> on the end to upgrade.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="close">
+  <div class="wrap">
+    <h2>Run a bot team that remembers what it did.</h2>
+    <p class="lede" style="margin-left:auto;margin-right:auto">BawtHub and its backend, llm-bawt, are source-available under the PolyForm Noncommercial 1.0.0 license: free for personal and non-commercial use.</p>
+    <div class="cta"><a class="btn pri" href="#install">Install</a><a class="btn" href="https://github.com/bawthub/bawthub">BawtHub on GitHub</a><a class="btn" href="https://github.com/bawthub/llm-bawt">llm-bawt on GitHub</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>BawtHub · self-hosted bots that keep the receipts.<br/>Not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI, xAI, Google, Z.AI, Moonshot, Docker or any other company named here. Product names and logos belong to their owners and are used only to identify what BawtHub works with.</div>
+    <div class="links"><a href="https://github.com/bawthub/bawthub">BawtHub</a><a href="https://github.com/bawthub/llm-bawt">llm-bawt</a><a href="#install">Install</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged view"><button aria-label="Close">×</button></div>
+
 <script>
-// TASK-3633: on Windows, show the PowerShell line first.
-(function(){
-  var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  if (!/win/i.test(ua)) return;
-  var mac = document.getElementById('install'), win = document.getElementById('install-windows');
-  if (mac && win) mac.parentNode.insertBefore(win, mac);
-})();
-// TASK-2953: install copy button and the two interactive diagrams.
-(function(){
-  document.querySelectorAll('.copy[data-copy]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var text = btn.getAttribute('data-copy');
-      var done = function(){ btn.textContent='Copied'; btn.classList.add('done'); setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('done'); }, 1800); };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function(){});
-    });
-  });
-
-  function wire(root, render){
-    root.querySelectorAll('[data-ctl]').forEach(function(group){
-      var multi = group.classList.contains('chips');
-      group.addEventListener('click', function(e){
-        var b = e.target.closest('button'); if (!b) return;
-        if (multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-        else group.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-        render(true);
-      });
-    });
-    render(false);
-  }
-  function val(root, name){ var b = root.querySelector('[data-ctl="'+name+'"] [aria-pressed="true"]'); return b ? b.getAttribute('data-v') : null; }
-  function vals(root, name){ return Array.prototype.map.call(root.querySelectorAll('[data-ctl="'+name+'"] [aria-pressed="true"]'), function(b){ return b.getAttribute('data-v'); }); }
-  // Sample token counts; the bar and legend mirror the app's "In the context" panel.
-  function bar(root, items){
-    var total = 0; items.forEach(function(el){ if (!el.classList.contains('off')) total += +el.getAttribute('data-tok'); });
-    var b = root.querySelector('.ctx-bar'); b.innerHTML = '';
-    items.forEach(function(el){
-      var t = +el.getAttribute('data-tok'), on = !el.classList.contains('off');
-      var tok = el.querySelector('.tok'); if (!tok){ tok = document.createElement('span'); tok.className = 'tok'; el.insertBefore(tok, el.children[1]); }
-      tok.innerHTML = t.toLocaleString('en-US') + ' <i>· ' + (total ? t / total * 100 : 0).toFixed(1) + '%</i>';
-      if (!on) return;
-      var m = document.createElement('span'); m.style.flexGrow = t; m.style.setProperty('--c', getComputedStyle(el).getPropertyValue('--c')); b.appendChild(m);
-    });
-    root.querySelector('.ctx-total').textContent = total.toLocaleString('en-US') + ' tokens (sample)';
-    return total;
-  }
-  function show(el, on, animate){
-    var was = !el.classList.contains('off');
-    el.classList.toggle('off', !on);
-    if (on && animate && !was){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rows = [...document.querySelectorAll('#rows li')];
+  const q = document.getElementById('q'), ra = document.getElementById('ra');
+  const query = 'why is the signup limit still in memory?';
+  const cites = ['r10', 'r9', 'r6'];
+  const showAll = () => { rows.forEach(r => r.classList.remove('pending')); q.textContent = query; ra.classList.add('on'); rows.forEach(r => r.classList.toggle('cited', cites.includes(r.dataset.id))); };
+  if (reduce) { showAll(); }
+  else {
+    const loop = () => {
+      rows.forEach(r => r.classList.add('pending', 'x0')); rows.forEach(r => r.classList.remove('cited'));
+      q.textContent = ''; ra.classList.remove('on');
+      let i = 0;
+      const next = () => {
+        if (i < rows.length) { rows[i++].classList.remove('pending'); setTimeout(next, 420); return; }
+        let c = 0;
+        const type = () => { if (c <= query.length) { q.textContent = query.slice(0, c++); setTimeout(type, 38); } else setTimeout(answer, 500); };
+        setTimeout(type, 700);
+      };
+      const answer = () => {
+        ra.classList.add('on');
+        rows.forEach(r => r.classList.toggle('cited', cites.includes(r.dataset.id)));
+        setTimeout(loop, 9000);
+      };
+      next();
+    };
+    loop();
   }
 
-  // Skills each tag pulls in, and resolution across tags: hide > inject > available.
-  var TAG_SKILLS = { coder: { inject: ['git-workflow'] }, reviewer: { inject: ['code-review'], hide: ['deploy-ops'] }, coordinator: { inject: ['task-board'] } };
-  var paTotal = 13800, cxRender = null;
-  var pa = document.querySelector('.pa');
-  if (pa) wire(pa, function(animate){
-    var type = val(pa, 'type'), voice = val(pa, 'voice') === 'voice', tags = vals(pa, 'tags');
-    pa.setAttribute('data-type', type);
-    var hidden = {}, injected = [];
-    if (type === 'agent') tags.forEach(function(t){ (TAG_SKILLS[t].hide || []).forEach(function(s){ hidden[s] = 1; }); });
-    if (type === 'agent') tags.forEach(function(t){ (TAG_SKILLS[t].inject || []).forEach(function(s){ if (!hidden[s] && injected.indexOf(s) < 0) injected.push(s); }); });
-    pa.querySelectorAll('.tagcards li').forEach(function(li){ li.classList.toggle('on', type === 'agent' && tags.indexOf(li.getAttribute('data-tag')) >= 0); });
-    pa.querySelector('.dyn-tags').innerHTML = tags.length
-      ? 'instructions from <i>' + tags.join('</i>, <i>') + '</i>, plus who else holds which tag'
-      : 'no tags: just the team roster';
-    var hid = Object.keys(hidden);
-    pa.querySelector('.dyn-skills').innerHTML = (injected.length ? 'full text of <i>' + injected.join('</i>, <i>') + '</i>' : '')
-      + (hid.length ? '; <i>' + hid.join('</i>, <i>') + '</i> hidden' : '');
-    var ok = { always: true, agent: type === 'agent', chat: type === 'chat', voice: voice, skills: type === 'agent' && injected.length > 0 };
-    var count = 0;
-    pa.querySelectorAll('.layers li, .msg-prefix').forEach(function(el){
-      var on = el.getAttribute('data-when').split(' ').every(function(w){ return ok[w]; });
-      show(el, on, animate);
-      if (on && el.tagName === 'LI') count++;
-    });
-    pa.querySelector('.l-skill').setAttribute('data-tok', injected.length * 1100);
-    paTotal = bar(pa, [].slice.call(pa.querySelectorAll('.layers li')));
-    if (cxRender) cxRender(animate);
-  });
+  // play phone videos only while visible
+  const vids = document.querySelectorAll('.phone video');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.play().catch(() => {}); } else v.pause(); }), {threshold: .35});
+    vids.forEach(v => io.observe(v));
+  }
 
-  var cx = document.querySelector('.cx');
-  if (cx) wire(cx, cxRender = function(animate){
-    var type = val(cx, 'type'), scope = val(cx, 'scope'), fresh = val(cx, 'sess') === 'fresh';
-    cx.setAttribute('data-type', type);
-    var recent = scope === 'both' || scope === 'recent', sums = scope === 'both' || scope === 'sum';
-    var seeded = type === 'chat' || fresh;   // chat rebuilds every turn; an agent is seeded only when its session starts
-    var on = { sys: true, sum: sums && seeded, rec: recent && seeded, ses: type === 'agent' && !fresh, tool: true, now: true };
-    var why = type === 'chat' ? 'reloaded from the database on every turn' : 'seeded once into the fresh session';
-    cx.querySelectorAll('.cx-seg').forEach(function(el){ show(el, on[el.getAttribute('data-k')], animate); });
-    cx.querySelector('.s-sys').setAttribute('data-tok', paTotal);
-    bar(cx, [].slice.call(cx.querySelectorAll('.cx-seg')));
-    cx.querySelector('.s-sum .why').textContent = 'older sessions, folded in the background; ' + why;
-    cx.querySelector('.s-rec .why').textContent = 'newest kept, oldest trimmed to the token budget; ' + why;
-    cx.classList.toggle('empty', !on.sum && !on.rec && !on.ses);
-    cx.classList.toggle('scope-idle', !seeded);
-  });
-})();
-(function(){
-  var lb=document.getElementById('lb'),frame=document.getElementById('lbFrame'),
-      closeBtn=document.getElementById('lbClose'),lastFocus=null;
-
-  // Make every media container keyboard-openable.
-  [].forEach.call(document.querySelectorAll('.shot,.gtile,.ptile'),function(c){
-    c.setAttribute('tabindex','0');
-    c.setAttribute('role','button');
-    var m=c.querySelector('img,video');
-    c.setAttribute('aria-label','View full screen'+(m&&m.alt?': '+m.alt:''));
-  });
-
-  function open(c){
-    var m=c.querySelector('img,video'); if(!m) return;
-    lastFocus=document.activeElement; frame.innerHTML='';
-    var el;
-    if(m.tagName==='VIDEO'){
-      el=m.cloneNode(true); el.removeAttribute('poster');
-      el.controls=true; el.autoplay=true; el.loop=true; el.playsInline=true;
-      el.muted=!c.hasAttribute('data-audio');  // voice demo keeps sound in full-screen
-    }else{
-      el=document.createElement('img'); el.src=m.currentSrc||m.src; el.alt=m.alt||'';
+  // lightbox
+  const lb = document.getElementById('lb');
+  const close = () => { lb.classList.remove('on'); [...lb.querySelectorAll('img,video')].forEach(n => n.remove()); };
+  document.querySelectorAll('.shot,.phone').forEach(f => f.addEventListener('click', () => {
+    let el;
+    const v = f.querySelector('video');
+    if (v) {
+      el = document.createElement('video');
+      el.loop = true; el.playsInline = true; el.controls = true; el.muted = !f.hasAttribute('data-audio'); el.poster = v.poster;
+      v.querySelectorAll('source').forEach(s => el.appendChild(s.cloneNode()));
+      el.autoplay = true;
+    } else {
+      el = document.createElement('img'); el.src = f.dataset.full || f.querySelector('img').src; el.alt = f.querySelector('img').alt;
     }
-    frame.appendChild(el);
-    lb.hidden=false; void lb.offsetWidth; lb.classList.add('open');
-    document.body.style.overflow='hidden'; closeBtn.focus();
-  }
-  function close(){
-    lb.classList.remove('open'); document.body.style.overflow='';
-    setTimeout(function(){ lb.hidden=true; frame.innerHTML=''; if(lastFocus)lastFocus.focus(); },220);
-  }
-  document.addEventListener('click',function(e){
-    var c=e.target.closest('.shot,.gtile,.ptile');
-    if(c&&!lb.contains(c)) open(c);
-  });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&!lb.hidden){ close(); return; }
-    if((e.key==='Enter'||e.key===' ')){
-      var c=e.target.closest&&e.target.closest('.shot,.gtile,.ptile');
-      if(c&&!lb.contains(c)){ e.preventDefault(); open(c); }
-    }
-  });
-  closeBtn.addEventListener('click',close);
-  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+    lb.appendChild(el); lb.classList.add('on');
+  }));
+  lb.addEventListener('click', e => { if (e.target.tagName !== 'VIDEO') close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
-  // Phone-tile videos: autoplay only while visible (5 at once would jank);
-  // respect reduced-motion by leaving them paused on their poster.
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(!reduce&&'IntersectionObserver'in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(en){
-        var v=en.target;
-        if(en.isIntersecting){ if(v.play) v.play().catch(function(){}); }
-        else if(v.pause){ v.pause(); }
-      });
-    },{threshold:0.35});
-    [].forEach.call(document.querySelectorAll('.ptile video'),function(v){ io.observe(v); });
-  }
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select & copy'; }
+    setTimeout(() => b.textContent = 'Copy', 1600);
+  }));
 })();
 </script>
 </body>
