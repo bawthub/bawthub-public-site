@@ -105,7 +105,7 @@ p+p{margin-top:12px}
 .split{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
 .split.rev{grid-template-columns:1.15fr 1fr}
 .split.rev>.txt{order:2}
-.txt p{color:var(--dim)}
+.txt p{color:var(--dim);max-width:64ch}
 .txt ul{list-style:none;margin-top:18px;display:grid;gap:10px}
 .txt li{color:var(--dim);padding-left:22px;position:relative;font-size:16px}
 .txt li:before{content:"\2192";position:absolute;left:0;color:var(--amber);font-family:var(--mono)}
@@ -326,7 +326,7 @@ footer.site a{color:var(--dim)}
         <li><b>Heavy calls get flagged</b>, so you can find exactly where the waste was.</li>
       </ul>
     </div>
-    <figure class="shot" data-r2="tool-cards"><div class="ph">images/r2 &middot; tool cards</div><figcaption>Tool cards in a chat with a throwaway bot.</figcaption></figure>
+    <figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/chat-tools-390.webp"/><img src="images/r2/chat-tools-1440.webp" alt="Chat with a test bot: ToolSearch, WebFetch and an expanded Bash tool box showing command and output, then the reply with duration, context, provider and model" loading="lazy" width="1440" height="900"/></picture><figcaption>A test bot runs WebFetch and Bash; the Bash box is open to its command and output.</figcaption></figure>
   </div>
 </div></section>
 
@@ -369,33 +369,33 @@ footer.site a{color:var(--dim)}
     <div class="sec-no">09<b>Team</b></div>
     <div>
       <h2>A team of bots, <em>each with its own memory</em>.</h2>
-      <p>Each bot has its own model, personality and memory. They hand work to each other, and the task board shows who is on what, what's waiting on you, and what's done.</p>
+      <p>Each bot has its own model, personality and memory. They hand work to each other, and the task board shows who is on what, what's waiting on you, and what's done. Each card keeps its steps, reviews and results; finished pages land in the Playground.</p>
     </div>
   </div>
   <div class="grid2">
-    <figure class="shot" data-r2="tasks"><div class="ph">images/r2 &middot; task board</div><figcaption>The task board.</figcaption></figure>
-    <figure class="shot" data-r2="campus"><div class="ph">images/r2 &middot; campus</div><figcaption>Campus: a live map of bots, their houses and work moving between them.</figcaption></figure>
+    <figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/card-390.webp"/><img src="images/r2/card-1440.webp" alt="Task card detail with status, priority, owner, Where to look links and result attachments" loading="lazy" width="1440" height="900"/></picture><figcaption>A task card: status, owner, where to look, and the results attached to it.</figcaption></figure>
+    <figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/playground-390.webp"/><img src="images/r2/playground-1440.webp" alt="Playground inbox listing web pages bots delivered, each with a one-line note" loading="lazy" width="1440" height="900"/></picture><figcaption>Playground: bots deliver pages and artifacts here, each with a note.</figcaption></figure>
   </div>
 </div></section>
 
 <!-- 10 REPOS -->
-<section id="repos"><div class="wrap split">
+<section id="repos"><div class="wrap">
   <div class="txt">
     <div class="kicker">10 &middot; Repos</div>
     <h2 style="margin:14px 0 20px">Agents in worktrees. <em>You commit</em> from the browser.</h2>
     <p>Clone a repo, let agents work in separate worktrees, then review the changes and commit from the browser. Every edit that led there is still on its tool card.</p>
   </div>
-  <figure class="shot" data-r2="repos"><div class="ph">images/r2 &middot; repos</div><figcaption>Reviewing changes in a repo.</figcaption></figure>
+  
 </div></section>
 
 <!-- 11 VOICE & PHONE -->
-<section id="voice"><div class="wrap split rev">
+<section id="voice"><div class="wrap">
   <div class="txt">
     <div class="kicker">11 &middot; Voice and phone</div>
     <h2 style="margin:14px 0 20px">Talk to it. <em>Speech stays local</em> too.</h2>
     <p>Talk to your bots or dictate into the message box. Speech recognition and speech output both run on your own hardware. Use it from any browser, including your phone.</p>
   </div>
-  <figure class="shot tall" data-r2="phone"><div class="ph">images/r2 &middot; phone</div><figcaption>BawtHub at phone width.</figcaption></figure>
+  
 </div></section>
 
 <!-- 12 PROVIDERS -->
@@ -413,6 +413,7 @@ footer.site a{color:var(--dim)}
     <div class="card"><span class="n">LOCAL</span><h3>Your own GPU</h3><p>Ollama or llama.cpp. Nothing leaves the machine.</p></div>
   </div>
   <div class="chips"><span class="chip k">MCP servers, per bot</span><span class="chip k">web search built in</span><span class="chip k">browser built in</span></div>
+  <div style="margin-top:40px"><figure class="shot"><picture><source media="(max-width:640px)" srcset="images/r2/settings-390.webp"/><img src="images/r2/settings-1440.webp" alt="Settings index: You, Guidance, Appearance, Navigation, Integrations, MCP servers, Host access, Models, Context, Updates, Users, Voices" loading="lazy" width="1440" height="900"/></picture><figcaption>Settings: models, MCP servers, context budgets, voices and more, all on your install.</figcaption></figure></div>
 </div></section>
 
 <!-- 13 INSTALL -->
