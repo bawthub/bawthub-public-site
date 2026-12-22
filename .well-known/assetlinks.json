@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bawthub.app",
+      "sha256_cert_fingerprints": [
+        "44:2D:AC:0F:04:CC:65:FF:AB:2B:86:7D:7A:BC:E1:4F:E6:DE:9B:20:E0:9A:79:0A:36:3C:9A:4C:AB:22:4C:33"
+      ]
+    }
+  }
+]
