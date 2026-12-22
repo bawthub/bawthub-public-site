@@ -8,7 +8,7 @@ These 43 screenshots were captured on 2026-12-21 for the site. `full/` holds ful
 - `iphone-changes`: fourteen changed files grouped by folder, with additions and deletions.
 - `iphone-diff`: the saved diff for an added file.
 
-`3d-avatar-chat`, `3d-vrm-models-add-your-own`, `chat-timeline` and `scheduled-wake` were taken with an example bot. A few account details and status labels are hidden in them.
+`chat-timeline` and `scheduled-wake` were taken with an example bot. A few account details and status labels are hidden in them.
 
 One line is covered in each of `regex-approvals`, `bot-profiles` and `turn-logs`. Private names are covered in `models-admin`, `moshi-voice-mixer`, `renders-at-many-widths` and `tags-define-roles`. The other files in `full/` are unedited.
 
@@ -228,13 +228,13 @@ One line is covered in each of `regex-approvals`, `bot-profiles` and `turn-logs`
 
 - **Where:** Chat, with Avatar
 - **Why and what:** Talk to a 3D character whose mouth follows the speech, with the real chat beside it.
-- **On screen:** The avatar beside the chat comes with BawtHub. Switch between a full-body view, an upper-body view and a close-up of the face. You can also mute the sound, pose the avatar or open it in a separate window during a voice call.
+- **On screen:** This avatar is one we added ourselves, and you can use your own too. Switch between a full-body view, an upper-body view and a close-up of the face. You can also mute the sound, pose the avatar or open it in a separate window during a voice call.
 
 ### Use a character you picked (`3d-vrm-models-add-your-own`)
 
 - **Where:** Avatar
 - **Why and what:** Three models come with BawtHub. You can add your own VRM or GLB files.
-- **On screen:** Search for “BawtHub” to see the included characters. To add your own, copy a VRM or GLB file into BawtHub’s avatar folder. There’s no upload button yet. Studio controls vary by model.
+- **On screen:** The first three characters come with BawtHub. The other three were added here. To add your own, copy a VRM or GLB file into BawtHub’s avatar folder. There’s no upload button yet. Studio controls vary by model.
 
 ## Get more than text back
 
