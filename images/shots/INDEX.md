@@ -80,7 +80,7 @@ One line is covered in each of `regex-approvals`, `bot-profiles` and `turn-logs`
 - **Why and what:** Switch the model, the voice or how much detail you see without leaving the chat.
 - **On screen:** Some settings belong to this bot: voice, model, effort, prompt cache time, and what carries into a new session. The display settings apply to all your chats: bubble size, whether reasoning shows, and how tool cards open and wrap. Effort and cache time appear for bots running on Claude Code.
 
-## Use the models and plans you already have
+## Run local models in Claude Code
 
 ### Move a bot when a plan runs out (`models-admin`)
 
@@ -228,13 +228,13 @@ One line is covered in each of `regex-approvals`, `bot-profiles` and `turn-logs`
 
 - **Where:** Chat, with Avatar
 - **Why and what:** Talk to a 3D character whose mouth follows the speech, with the real chat beside it.
-- **On screen:** This avatar is one we added ourselves, and you can use your own too. Switch between a full-body view, an upper-body view and a close-up of the face. You can also mute the sound, pose the avatar or open it in a separate window during a voice call.
+- **On screen:** This avatar comes with BawtHub, and you can use your own too. Switch between a full-body view, an upper-body view and a close-up of the face. You can also mute the sound, pose the avatar or open it in a separate window during a voice call.
 
-### Use a character you picked (`3d-vrm-models-add-your-own`)
+### Use your own character (`3d-vrm-models-add-your-own`)
 
 - **Where:** Avatar
 - **Why and what:** Three models come with BawtHub. You can add your own VRM or GLB files.
-- **On screen:** The first three characters come with BawtHub. The other three were added here. To add your own, copy a VRM or GLB file into BawtHub’s avatar folder. There’s no upload button yet. Studio controls vary by model.
+- **On screen:** The model picker is open with Crimson Rose selected, a character we added. The first three come with BawtHub and the other three were added here. To add your own, copy a VRM or GLB file into BawtHub’s avatar folder. There’s no upload button yet.
 
 ## Get more than text back
 
