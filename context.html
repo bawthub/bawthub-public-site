@@ -7,12 +7,12 @@
 <meta property="og:url" content="https://bawthub.com/context">
 <meta property="og:image" content="https://bawthub.com/images/shots/view/homepage-1600.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#081322">
+<meta name="theme-color" content="#080f1c">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/app-icon-192.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=clash-display@500,600&display=swap">
 <style>
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#081322;color:#f3f7ff;font:18px/1.55 Satoshi,'Avenir Next','Segoe UI',system-ui,sans-serif;--mut:#b2c4d9;--line:#293d54;--hot:#ff9d5c;--cool:#3f8fe8;--aq:#73e6ef;--card:#0e1e32}
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#080f1c;color:#f3f7ff;font:18px/1.55 Satoshi,'Avenir Next','Segoe UI',system-ui,sans-serif;--mut:#b2c4d9;--line:#293d54;--hot:#ff9d5c;--cool:#3f8fe8;--aq:#73e6ef;--card:#0e1e32}
 main{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 70px}
 h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
 h1{font-size:clamp(38px,6.4vw,74px);max-width:12em}h2{font-size:clamp(29px,4vw,46px);max-width:19em}h3{font-size:21px;letter-spacing:-.015em}
@@ -46,7 +46,29 @@ input[type=range]{width:100%;height:44px;accent-color:var(--aq);margin:0}.rng{di
 @media(max-width:760px){body{font-size:17px}.opt,.three,.carry,.facts{grid-template-columns:1fr}.lib{grid-template-columns:1fr 1fr;gap:18px}.facts{gap:20px}.sess{grid-template-columns:repeat(25,1fr)}.three .fact{min-height:0}.log .hide{display:none}.log{font-size:15px}.stack,.carry>div{padding:18px}.stack li{flex-direction:column;gap:0}.stack li span{text-align:left}.opt h3{margin-bottom:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .site{max-width:1080px;margin:0 auto;padding:14px clamp(18px,4vw,48px);display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;font-size:16px}.site a{display:flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none}.site a:hover{color:#fff}.site .brand{gap:10px;color:#fff;font-size:20px;font-weight:700;margin-right:auto}.site.end{border-top:1px solid var(--line);padding-bottom:36px}
-</style></head><body><nav class="site" aria-label="Main"><a class="brand" href="./"><img src="images/app-icon-192.png" alt="" width="36" height="36">BawtHub</a><a href="./#overview">Features</a><a href="./#install">Install</a></nav><main>
+/* Top bar: keep identical to index.html */
+:root{--top:74px;scroll-padding-top:calc(var(--top) + 18px)}
+.top{position:sticky;top:0;z-index:5;padding:0;border-bottom:1px solid #243349;background:#080f1c;line-height:1.52}
+.top .wrap{width:min(90%,1320px);margin:auto}
+.top a{display:flex;align-items:center;gap:10px;color:#c4d0e3;text-decoration:none}.top a:not(.btn):hover{color:#62e5f6}
+.topbar{height:var(--top);display:flex;align-items:center;gap:clamp(18px,2.4vw,38px);font-size:16px;font-weight:700}
+.top .brand{margin-right:auto;color:#f5f8ff;font:600 25px/1 'Clash Display',Satoshi,sans-serif;letter-spacing:-.035em}.top .brand img{display:block;width:37px;height:auto;border-radius:10px}
+.top .btn{min-height:44px;justify-content:center;padding:0 18px;border-radius:10px;border:1px solid transparent;background:#62e5f6;color:#061323}.top .btn:hover{background:#9cf4ff}
+.primary{display:flex;align-items:center;height:100%;gap:clamp(18px,2.5vw,38px)}
+.primary a,.guide{height:100%;position:relative;white-space:nowrap}
+.top .primary a[aria-current]{color:#62e5f6}.primary a[aria-current]:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:#62e5f6}
+.top :focus-visible{outline:3px solid #62e5f6}
+@media(max-width:920px){.top .guide{display:none}.topbar,.primary{gap:18px}}
+@media(max-width:779px){.topbar{font-size:15px;gap:16px}.top .brand{font-size:21px}.top .brand img{width:31px}.top .btn{padding-inline:14px}}
+@media(max-width:680px){:root{--top:98px}.topbar{display:grid;grid-template-columns:1fr auto;grid-template-rows:54px 44px;gap:0}.top .btn{grid-column:2;grid-row:1;min-height:40px}.primary{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:10px}}
+@media(max-width:370px){.primary{font-size:14px}}
+</style></head><body><header class="top"><div class="wrap topbar">
+<a class="brand" aria-label="BawtHub home" href="./"><img src="images/app-icon-192.png" alt="" width="37" height="37">BawtHub</a>
+<nav class="primary" aria-label="Main">
+<a href="./">Home</a><a href="context" aria-current="page">Context</a><a href="./#overview">Features</a></nav>
+<a class="guide" href="https://github.com/bawthub/bawthub/blob/main/docs/USER_GUIDE.md">User guide ↗</a>
+<a class="btn" href="./#install">Install</a>
+</div></header><main>
 <header><h1>Every message resends the whole conversation.</h1>
 <p>That’s how AI models work. They remember nothing between messages, so the full history goes back each time. Long chats get slow and expensive, and then they get cut. BawtHub keeps the history itself and sends only what the bot needs to carry on.</p></header>
 
