@@ -1,9 +1,10 @@
 # Screenshot guide
 
-These 43 screenshots were captured on 2026-12-21 for the site. `full/` holds full-size images; `view/` holds desktop copies up to 1600 px and 800 px wide. The four iPhone screenshots use the supplied 721 × 1568 WebP files directly, including the status bar.
+These 44 screenshots were captured on 2026-12-21 for the site. `full/` holds full-size images; `view/` holds desktop copies up to 1600 px and 800 px wide. The five iPhone screenshots use the supplied 721 × 1568 WebP files directly, including the status bar.
 
 - `iphone-tools`: Edit cards showing changes to this site.
 
+- `iphone-call`: a voice call, with the words being spoken shown in the chat, Send now, mute and hang up.
 - `iphone-chat`: a browser tool running in chat with changes underneath.
 - `iphone-changes`: fourteen changed files grouped by folder, with additions and deletions.
 - `iphone-diff`: the saved diff for an added file.

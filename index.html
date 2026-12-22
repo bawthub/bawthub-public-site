@@ -145,8 +145,8 @@ dialog[open]{display:grid;grid-template-rows:auto 1fr auto}
 
 @media(max-width:859px){#overview ul{grid-template-columns:1fr}#overview a{grid-template-columns:min(32%,166px) 1fr;gap:14px;padding:18px 0}#overview h3{font-size:18px}#overview p{font-size:15px}#overview img{aspect-ratio:1.22;object-position:center top}}
 
-#iphone-tools{grid-column:1/-1}#iphone-tools .zoom{width:min(100%,280px);margin:auto}#iphone-tools img{aspect-ratio:auto}
-@media(min-width:780px){#iphone-tools{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}#work .grid figure:last-child:nth-child(odd):not(:only-child){grid-column:auto;display:block}}
+#iphone-tools,#iphone-call{grid-column:1/-1}:is(#iphone-tools,#iphone-call) .zoom{width:min(100%,280px);margin:auto}:is(#iphone-tools,#iphone-call) img{aspect-ratio:auto}#iphone-call .zoom span{top:10px;bottom:auto}
+@media(min-width:780px){#iphone-tools,#iphone-call{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}#work .grid figure:last-child:nth-child(odd):not(:only-child){grid-column:auto;display:block}}
 
 /* Permanent navigation and feature location */
 .primary,.trail nav,.pair figcaption a{display:flex;align-items:center}
@@ -190,13 +190,27 @@ html:has(.trail:not([hidden])){scroll-padding-top:calc(var(--top) + 67px)}
 .route b,.route span{display:block}.route b{color:var(--ink)}.route span{font-size:16px;line-height:1.4;margin-top:4px}
 .route li+li:before{content:'↔';position:absolute;left:-35px;width:34px;text-align:center;top:50%;transform:translateY(-50%);color:var(--ice);font-size:20px}
 @media(max-width:779px){.route{grid-template-columns:1fr;gap:32px}.route li+li:before{content:'↕';left:0;width:100%;top:-17px}}
+/* Context, on the home page */
+.ctx{border-bottom:1px solid var(--edge);background:#0b1a2e;padding-block:clamp(48px,6vw,88px)}
+.ctx h2{font-size:clamp(34px,4.4vw,64px);max-width:17em}
+.ctx .say{font-size:clamp(18px,1.5vw,21px);max-width:60ch;margin-top:18px;color:#c3d1e7}
+.ctx dl{margin:clamp(30px,3.5vw,48px) 0 0;display:grid;gap:18px}
+.ctx dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 20px}
+.ctx dt{color:var(--sub);font-size:17px}.ctx dd{margin:0;font:600 clamp(34px,4vw,58px)/1 'Clash Display',Satoshi,sans-serif;letter-spacing:-.03em}
+.ctx i{grid-column:1/-1;height:clamp(24px,2.6vw,36px);border-radius:7px;background:#ff9d5c;width:var(--w)}
+.ctx div+div dd{color:var(--ice)}.ctx div+div i{background:var(--ice)}
+.ctx .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;margin-top:clamp(30px,3.5vw,46px)}
+.ctx .go a:not(.btn){display:flex;align-items:center;min-height:44px;color:var(--ice);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#62e5f666}
+.ctx .btn{min-height:52px;padding-inline:24px;font-size:18px}
+.ctx .src{font-size:15px;margin-top:18px;max-width:75ch}
+@media(max-width:570px){.ctx dl div{grid-template-columns:1fr}.ctx .go{display:grid;gap:4px}.ctx .btn{margin-bottom:10px}}
 </style>
 </head>
 <body id="top">
 <header><div class="wrap bar">
 <a class="brand" aria-label="BawtHub home" href="#top"><img src="images/app-icon-192.png" alt="" width="37" height="37">BawtHub</a>
 <nav class="primary" aria-label="Main">
-<a href="#top">Home</a><a href="#overview">Features</a></nav>
+<a href="#top">Home</a><a href="context">Context</a><a href="#overview">Features</a></nav>
 <a class="guide" href="https://github.com/bawthub/bawthub/blob/main/docs/USER_GUIDE.md">User guide ↗</a>
 <a class="btn main" href="#install">Install</a>
 </div>
@@ -205,10 +219,18 @@ html:has(.trail:not([hidden])){scroll-padding-top:calc(var(--top) + 67px)}
 <main>
 <div class="hero"><div class="wrap intro">
 <h1>A local web UI for <span>AI agents and chat</span></h1>
-<figure class="pair"><div class="devices"><a class="zoom" href="images/shots/full/3d-avatar-chat.png" aria-label="Enlarge: 3D avatar beside live tool calls in chat"><img src="images/shots/view/3d-avatar-chat-1600.webp" srcset="images/shots/view/3d-avatar-chat-800.webp 800w, images/shots/view/3d-avatar-chat-1600.webp 1568w" sizes="(min-width:1100px) 800px, 100vw" width="1568" height="999" alt="3D avatar beside live tool calls in chat" fetchpriority="high" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a><a class="zoom" href="images/shots/full/iphone-chat.webp" aria-label="Enlarge: Chat and a live tool call on iPhone"><img src="images/shots/full/iphone-chat.webp" width="721" height="1568" alt="Chat and a live tool call on iPhone" fetchpriority="high" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a></div><figcaption><a href="#voice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg> Explore 3D avatars &amp; voice →</a></figcaption></figure>
+<figure class="pair"><div class="devices"><a class="zoom" href="images/shots/full/3d-avatar-chat.webp" aria-label="Enlarge: 3D avatar beside a bot’s tool calls and reply in chat"><img src="images/shots/view/3d-avatar-chat-1600.webp" srcset="images/shots/view/3d-avatar-chat-800.webp 800w, images/shots/view/3d-avatar-chat-1600.webp 1568w" sizes="(min-width:1100px) 800px, 100vw" width="1568" height="979" alt="3D avatar beside a bot’s tool calls and reply in chat" fetchpriority="high" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a><a class="zoom" href="images/shots/full/iphone-chat.webp" aria-label="Enlarge: Chat and a live tool call on iPhone"><img src="images/shots/full/iphone-chat.webp" width="721" height="1568" alt="Chat and a live tool call on iPhone" fetchpriority="high" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a></div><figcaption><a href="#voice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg> Explore 3D avatars &amp; voice →</a></figcaption></figure>
 <p>Run agents in Claude Code or Codex, and chat bots on BawtHub’s own harness, built for fast, continuous chat. Use local models, a Claude or ChatGPT plan, or API keys.</p>
 <div class="actions"><a class="btn main" href="#overview">All features <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/bawthub/bawthub">GitHub ↗</a></div>
 </div></div>
+<section class="ctx" aria-labelledby="ctx-title"><div class="wrap">
+<h2 id="ctx-title">Start a fresh session without losing the thread</h2>
+<p class="say">AI models reread the whole conversation with every message, so long sessions get slow and expensive. BawtHub keeps the history itself, starts a clean session before the old one fills up, and brings along what the bot needs.</p>
+<dl><div><dt>One real agent session, nearly full</dt><dd>204k tokens</dd><i style="--w:100%"></i></div>
+<div><dt>The same conversation, after a fresh start</dt><dd>13.5k tokens</dd><i style="--w:6.6%"></i></div></dl>
+<p class="src">Context as BawtHub showed it, before and after one <code>/new</code>. The agent’s own tools and standing instructions come on top: its first request was 50.5k in all.</p>
+<div class="go"><a class="btn main" href="context">See how it works</a><a href="context#away">What a break costs</a><a href="context#recall">Switch bots without starting over</a><a href="context#day">One agent’s whole day</a></div>
+</div></section>
 <section class="wrap" id="overview" tabindex="-1" aria-labelledby="overview-title"><h2 id="overview-title">All features</h2>
 <ul>
 <li><a href="#models"><img src="images/shots/view/models-admin-800.webp" alt="" width="160" height="112" loading="lazy" decoding="async"><div><h3>Local models &amp; plans <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>Choose Claude Code, Codex or BawtHub’s own chat harness, then a model. Claude Code can run your local ones too.</p></div></a></li>
@@ -252,7 +274,9 @@ html:has(.trail:not([hidden])){scroll-padding-top:calc(var(--top) + 67px)}
 <h2 id="voice-title">Talk to a bot face to face</h2><p>Choose a 3D avatar and a voice for each bot. The avatar’s mouth moves as it speaks. Dictate a message, have replies read out, or start a hands-free call and interrupt by talking.</p>
 <div class="callout"><h3>Moshi is our speech engine of choice</h3><p>We use Kyutai’s Moshi for high-quality, low-latency speech to text. Your words appear while you’re still talking, about half a second behind you. It also gives your bots their voices, and it all runs on your own NVIDIA GPU.</p><ul><li><b>Set up for you:</b> the installer offers Moshi when it finds an NVIDIA GPU with 12 GB of memory free.</li><li><b>Managed in the app:</b> browse, preview and add voices, mix new ones, tune the engine and restart it from Settings.</li><li><b>No NVIDIA GPU?</b> Smaller speech models run on your processor instead. Your words appear later, and accuracy is lower.</li></ul></div>
 <div class="callout"><h3>Clone a voice with Pocket TTS</h3><p>Upload a short WAV recording, hear the cloned voice read a line, then add it and give it to any bot. Pocket TTS runs on your processor, so cloning needs no graphics card and the recording stays on your computer.</p><p>To turn it on, an admin accepts the model’s terms on Hugging Face and adds a free access token. BawtHub asks you to confirm you have permission to use each voice.</p></div>
-<div class="grid"><figure id="3d-avatar-chat"><a class="zoom" href="images/shots/full/3d-avatar-chat.png" aria-label="Enlarge: Put a face to the voice"><img src="images/shots/view/3d-avatar-chat-1600.webp" srcset="images/shots/view/3d-avatar-chat-800.webp 800w, images/shots/view/3d-avatar-chat-1600.webp 1568w" sizes="(min-width:1100px) 510px, (min-width:780px) 47vw, 100vw" width="1568" height="999" alt="Put a face to the voice" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
+<div class="grid"><figure id="iphone-call"><a class="zoom" href="images/shots/full/iphone-call.webp" aria-label="Enlarge: A voice call on iPhone"><img src="images/shots/full/iphone-call.webp" width="721" height="1568" alt="A voice call on iPhone, with the words appearing in the chat as they’re spoken" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
+<figcaption><h3>Call a bot from your phone</h3><p>Your words show up in the chat as you say them. Pause and they’re sent, or tap Send now.</p><details><summary>On this screen</summary><p><strong>Chat, during a call</strong> A call in the iPhone’s browser. The green bars mark the message still being spoken, under the bot’s last reply. The message bar has the mute and hang-up buttons. You can set a short countdown before each message goes out, with Cancel and Edit buttons.</p></details></figcaption></figure>
+<figure id="3d-avatar-chat"><a class="zoom" href="images/shots/full/3d-avatar-chat.webp" aria-label="Enlarge: Put a face to the voice"><img src="images/shots/view/3d-avatar-chat-1600.webp" srcset="images/shots/view/3d-avatar-chat-800.webp 800w, images/shots/view/3d-avatar-chat-1600.webp 1568w" sizes="(min-width:1100px) 510px, (min-width:780px) 47vw, 100vw" width="1568" height="979" alt="Put a face to the voice" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
 <figcaption><h3>Put a face to the voice</h3><p>Talk to a 3D character whose mouth follows the speech, with the real chat beside it.</p><details><summary>On this screen</summary><p><strong>Chat, with Avatar</strong> This avatar comes with BawtHub, and you can use your own too. Switch between a full-body view, an upper-body view and a close-up of the face. You can also mute the sound, pose the avatar or open it in a separate window during a voice call.</p></details></figcaption></figure>
 <figure id="3d-vrm-models-add-your-own"><a class="zoom" href="images/shots/full/3d-vrm-models-add-your-own.png" aria-label="Enlarge: Use a character you picked"><img src="images/shots/view/3d-vrm-models-add-your-own-1600.webp" srcset="images/shots/view/3d-vrm-models-add-your-own-800.webp 800w, images/shots/view/3d-vrm-models-add-your-own-1600.webp 1568w" sizes="(min-width:1100px) 510px, (min-width:780px) 47vw, 100vw" width="1568" height="1291" alt="Use a character you picked" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
 <figcaption><h3>Use your own character</h3><p>Three models come with BawtHub. You can add your own VRM or GLB files.</p><details><summary>On this screen</summary><p><strong>Avatar</strong> The model picker is open with Crimson Rose selected, a character we added. The first three come with BawtHub and the other three were added here. To add your own, copy a VRM or GLB file into BawtHub’s avatar folder. There’s no upload button yet.</p></details></figcaption></figure>
@@ -409,7 +433,7 @@ function navigate(hash = location.hash) {
   const active = target.closest('.chapter');
   const install = target.closest('#install');
   const home = !active && !install;
-  one('.hero').hidden = one('#overview').hidden = !home;
+  one('.hero').hidden = one('.ctx').hidden = one('#overview').hidden = !home;
   one('.tour').hidden = !active;
   one('#install').hidden = Boolean(active);
   for (const section of chapters) section.hidden = section !== active;
