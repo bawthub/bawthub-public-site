@@ -204,6 +204,19 @@ html:has(.trail:not([hidden])){scroll-padding-top:calc(var(--top) + 67px)}
 .ctx .btn{min-height:52px;padding-inline:24px;font-size:18px}
 .ctx .src{font-size:15px;margin-top:18px;max-width:75ch}
 @media(max-width:570px){.ctx dl div{grid-template-columns:1fr}.ctx .go{display:grid;gap:4px}.ctx .btn{margin-bottom:10px}}
+
+/* Why I built it, desktop and phone, voice */
+.intro h1.nick{font-size:clamp(36px,3.7vw,56px);max-width:none;line-height:1.08}
+.talk[hidden]{display:none}
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,6vw,88px)}
+.talk blockquote{margin:24px 0 0}.talk blockquote p{font-size:clamp(18px,1.5vw,21px);color:#d5e0f0;margin:0 0 16px;max-width:52ch}
+.talk .both{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:clamp(28px,3.5vw,56px);align-items:center}
+.talk .twoup{display:grid;grid-template-columns:1.975fr 1fr;gap:20px;align-items:start}.talk .zoom img{display:block;width:100%;height:auto}.talk .cap{grid-column:1/-1;font-size:16px;color:var(--sub);margin:0}
+.talk figure{margin:0}.talk figcaption{font-size:16px;color:var(--sub);margin-top:14px}
+.talk ul{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px}
+.talk li{border-top:1px solid var(--edge);padding-top:18px}.talk h3{margin:0;color:var(--ink)}.talk li p{margin:8px 0 0}
+.ctx{border-top:1px solid var(--edge)}
+@media(max-width:920px){.talk .both{grid-template-columns:minmax(0,1fr)}.talk .twoup{grid-template-columns:minmax(0,1fr)}.talk .twoup .zoom:nth-child(2){width:72%;margin:0 auto}.talk{grid-template-columns:minmax(0,1fr);gap:28px}.talk ul{grid-template-columns:1fr;gap:20px}.talk .zoom .work{height:340px;object-fit:cover;object-position:0 100%}.intro h1.nick{font-size:clamp(32px,6.4vw,50px)}}
 </style>
 </head>
 <body id="top">
@@ -218,11 +231,32 @@ html:has(.trail:not([hidden])){scroll-padding-top:calc(var(--top) + 67px)}
 </header>
 <main>
 <div class="hero"><div class="wrap intro">
-<h1>A local web UI for <span>AI agents and chat</span></h1>
+<h1 class="nick">Watch the work. <span>Hear the answer.</span></h1>
 <figure class="pair"><div class="devices"><a class="zoom" href="images/shots/full/3d-avatar-chat.webp" aria-label="Enlarge: 3D avatar beside a bot’s tool calls and reply in chat"><img src="images/shots/view/3d-avatar-chat-1600.webp" srcset="images/shots/view/3d-avatar-chat-800.webp 800w, images/shots/view/3d-avatar-chat-1600.webp 1568w" sizes="(min-width:1100px) 800px, 100vw" width="1568" height="979" alt="3D avatar beside a bot’s tool calls and reply in chat" fetchpriority="high" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a><a class="zoom" href="images/shots/full/iphone-chat.webp" aria-label="Enlarge: Chat and a live tool call on iPhone"><img src="images/shots/full/iphone-chat.webp" width="721" height="1568" alt="Chat and a live tool call on iPhone" fetchpriority="high" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a></div><figcaption><a href="#voice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg> Explore 3D avatars &amp; voice →</a></figcaption></figure>
-<p>Run agents in Claude Code or Codex, and chat bots on BawtHub’s own harness, built for fast, continuous chat. Use local models, a Claude or ChatGPT plan, or API keys.</p>
+<p>BawtHub is a local web UI for AI agents and chat. See every command your bots run while they run it, on your desktop or your phone, then hear the reply out loud. Use a Claude or ChatGPT plan, API keys, or local models.</p>
 <div class="actions"><a class="btn main" href="#overview">All features <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/bawthub/bawthub">GitHub ↗</a></div>
 </div></div>
+<section class="wrap talk" aria-labelledby="talk-title">
+<div><h2 id="talk-title">Why I built it</h2>
+<blockquote><p>Half the time I didn’t know what my AI tools were doing. That’s frustrating when you’re an experienced developer.</p>
+<p>I want to see what’s happening, not have my hand held by hiding the details.</p></blockquote></div>
+<figure><a class="zoom" href="images/shots/full/watch-work.webp" aria-label="Enlarge: a bot’s tool calls"><img class="work" src="images/shots/full/watch-work.webp" srcset="images/shots/view/watch-work-800.webp 800w, images/shots/full/watch-work.webp 1467w" sizes="(min-width:921px) 50vw, 740px" width="1467" height="1041" alt="A bot’s tool calls listed in order, with the commands it ran, their output, times and token counts" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
+<figcaption>A bot working on this page: each command, what came back, how long it took and the tokens it used.</figcaption></figure>
+<div class="both"><div class="bothtext"><h2>Shut the laptop. Keep going.</h2>
+<blockquote><p>The hardest part to build was the streaming. Everything a bot does goes live to every screen you have open, and the phone gets the same detail as the desktop.</p>
+<p>A desktop gives you room to dig in, review and flip between things. Once the work is moving, you don’t have to stay there. Pick up your phone, start a voice call, give feedback and hear the answers without a keyboard. You can still see exactly what the bot is doing.</p></blockquote></div>
+<div class="twoup"><a class="zoom" href="images/shots/full/same-chat-desktop.webp" aria-label="Enlarge: a chat on a desktop"><img src="images/shots/full/same-chat-desktop.webp" srcset="images/shots/view/same-chat-desktop-800.webp 800w, images/shots/full/same-chat-desktop.webp 1424w" sizes="(min-width:921px) 42vw, 100vw" width="1424" height="1568" alt="A chat on a desktop: every tool call the bot made, then its reply with a play bar" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
+<a class="zoom" href="images/shots/full/same-chat-phone.webp" aria-label="Enlarge: the same chat on a phone"><img src="images/shots/full/same-chat-phone.webp" width="721" height="1568" alt="The same chat on a phone, with the same tool calls, and the reply being read aloud" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a><p class="cap">The same chat on a desktop and a phone. The phone is reading the reply out loud. BawtHub has to be running on a computer that stays on.</p></div></div>
+<div><h2>Type when you’re ready</h2>
+<blockquote><p>Speaking puts you on the spot to string every thought together without a pause. When I type, I can stop and think, and piece together a better prompt.</p>
+<p>Then I listen to the reply. My brain is always moving faster than it can read, and hearing it keeps me at the pace of the words. That’s how I chat with my bots most of the day.</p>
+</blockquote></div>
+<figure><a class="zoom" href="images/shots/full/chat-speak-response.png" aria-label="Enlarge: a reply being read aloud while it’s written"><img src="images/shots/view/chat-speak-response-1600.webp" width="1600" height="717" alt="A bot’s reply being read aloud while it’s still being written, above the message box" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
+<figcaption>The bot starts talking while it’s still writing.</figcaption></figure>
+<ul><li><h3>No microphone needed</h3><p>Good for an office or a noisy room. Type, put your headphones on and listen.</p></li>
+<li><h3>Or just talk</h3><p>Dictate a message or start a hands-free call, face to face with a 3D avatar.</p></li>
+<li><h3>The voice doesn’t use your tokens</h3><p>Speech runs on your own computer unless you pick a cloud voice. The bot’s answer still uses the model you chose.</p></li></ul>
+</section>
 <section class="ctx" aria-labelledby="ctx-title"><div class="wrap">
 <h2 id="ctx-title">Start a fresh session without losing the thread</h2>
 <p class="say">AI models reread the whole conversation with every message, so long sessions get slow and expensive. BawtHub keeps the history itself, starts a clean session before the old one fills up, and brings along what the bot needs.</p>
@@ -433,7 +467,7 @@ function navigate(hash = location.hash) {
   const active = target.closest('.chapter');
   const install = target.closest('#install');
   const home = !active && !install;
-  one('.hero').hidden = one('.ctx').hidden = one('#overview').hidden = !home;
+  one('.hero').hidden = one('.talk').hidden = one('.ctx').hidden = one('#overview').hidden = !home;
   one('.tour').hidden = !active;
   one('#install').hidden = Boolean(active);
   for (const section of chapters) section.hidden = section !== active;

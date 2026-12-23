@@ -270,3 +270,8 @@ One line is covered in each of `regex-approvals`, `bot-profiles` and `turn-logs`
 - **Where:** Settings › Appearance
 - **Why and what:** Give each kind of tool a color, and choose which ones open and which stay folded.
 - **On screen:** Colors for tool cards by type: memory, ops, agents and others, with a live sample that changes as you pick. Colors apply to everyone on the install. How far a card opens is your own setting, and you can set it for a single tool.
+
+## Top of the home page
+
+- `watch-work`: a bot's tool calls while it worked on this site. An internal address is blurred.
+- `same-chat-desktop` and `same-chat-phone`: one chat on a desktop and on a phone, with the phone reading the reply aloud.
