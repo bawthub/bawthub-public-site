@@ -1,0 +1,31 @@
+name: Sitemap
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sitemap
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # dates come from each page's last commit
+          filter: blob:none
+      - run: python3 scripts/update-sitemap.py
+      # A push made with the workflow's own token doesn't start another run.
+      - name: Commit if the sitemap changed
+        run: |
+          git diff --quiet -- sitemap.xml && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update sitemap" -- sitemap.xml
+          git pull --rebase
+          git push

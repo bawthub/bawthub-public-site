@@ -6,7 +6,9 @@ Static HTML / CSS — no runtime, no build step.
 
 ## Layout
 
-The repo root is the site root. Single-page site — all content in `index.html`.
+The repo root is the site root. Each page is one `.html` file, served without the extension (`context.html` is `/context`).
+
+Never edit `sitemap.xml`: each push to `main` rebuilds it from the pages here, dated by each page's last commit (`scripts/update-sitemap.py`).
 
 ## Deploy
 
