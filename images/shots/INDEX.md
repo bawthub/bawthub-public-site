@@ -167,11 +167,11 @@ One line is covered in each of `regex-approvals`, `bot-profiles` and `turn-logs`
 - **Why and what:** Know which bot used the tokens on one piece of work.
 - **On screen:** Forty-seven turns and 434 model requests by several bots, split by bot and by role. The $17.97 is what the measured turns would cost at API prices. It is a comparison, not a bill, and four turns could not be priced. The page marks what it couldn’t measure instead of showing zero.
 
-### Look back at a week (`cost-retro-reporting`)
+### Every task has a price tag (`cost-month`)
 
-- **Where:** Tasks › Weekly Retro
-- **Why and what:** See which bots and which tasks used up your week.
-- **On screen:** Seven days of task work: 10,216 turns, 86,190 model requests and 95.7% of measured input read from cache. It counts turns tied to a task, not every chat. The dollar figure is what the same tokens cost at API prices; it is not a bill. Below, it breaks down by bot and by role.
+- **Where:** Tasks › Retro
+- **Why and what:** Every task shows what it would cost at API prices.
+- **On screen:** Cost and usage for November 24 to December 23, 2026: 1,357 tasks, $10,065.47 at API prices. That is what the usage is worth, not a bill. Phones get a crop of the cost by role (`cost-month-phone`).
 
 ## Decide what needs your OK
 
