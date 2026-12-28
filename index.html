@@ -13,6 +13,9 @@
 <meta property="og:image" content="https://bawthub.com/images/shots/view/homepage-1600.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#060b14">
+
+
+
 <link rel="icon" type="image/png" sizes="192x192" href="/images/app-icon-192.png">
 <link rel="apple-touch-icon" href="/images/app-icon.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -220,6 +223,86 @@ html:has(.trail:not([hidden])){scroll-padding-top:calc(var(--top) + 67px)}
 @media(max-width:920px){.talk .both{grid-template-columns:minmax(0,1fr)}.talk .twoup{grid-template-columns:minmax(0,1fr)}.talk .twoup .zoom:nth-child(2){width:72%;margin:0 auto}.talk{grid-template-columns:minmax(0,1fr);gap:28px}.talk ul{grid-template-columns:1fr;gap:20px}.talk .zoom .work{height:340px;object-fit:cover;object-position:0 100%}.intro h1.nick{font-size:clamp(32px,6.4vw,50px)}}
 .spend{margin:52px 0}.spend h3{font-size:clamp(26px,2.3vw,34px)}.spend>p{font-size:19px;color:var(--sub);margin-top:10px}.spend figure{margin-top:22px}.spend img{display:block;width:100%;height:auto;border:1px solid var(--edge);border-radius:12px}.spend figcaption{color:var(--sub);margin-top:14px}.spend ol{display:none}.spend ul{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;color:var(--sub);font-size:16px}.spend li b{display:block;color:var(--ice);font-weight:700;font-size:clamp(24px,2vw,30px);line-height:1.2;margin-bottom:4px}
 @media(max-width:779px){.spend{margin:40px 0}.spend ul{grid-template-columns:1fr 1fr}.spend ol{display:block;list-style:none;padding:0;margin:14px 0 0}.spend ol li{display:grid;grid-template-columns:64px 1fr;padding:10px 0;border-bottom:1px solid var(--edge)}.spend ol b{font-size:18px;margin:0}}
+
+/* Storybook home page */
+.open{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;min-height:min(720px,calc(100vh - 74px));padding-block:20px}
+.open .say{position:relative;z-index:1}.open h1{font-size:clamp(40px,4.7vw,72px);line-height:1.02;margin:0}.open h1 span{display:block}
+.open p{font-size:clamp(18px,1.5vw,22px);color:#c3d1e7;margin:22px 0 28px;max-width:32ch}.open .actions{display:flex;flex-wrap:wrap;gap:22px}
+.art img{display:block;width:100%;height:auto;mix-blend-mode:lighten;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 74%,transparent);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 74%,transparent)}
+.team{margin:0 -11% 0 -9%}
+.job{padding-top:clamp(40px,5vw,72px);scroll-margin-top:20px}.jobtop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 48px;align-items:end;margin-bottom:26px}
+.job h2,.scene h2{font-size:clamp(34px,4.2vw,60px);line-height:1.05}.job p{color:#c3d1e7;font-size:18px;margin:0}
+
+.scene{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:0 clamp(20px,3vw,48px);padding-top:clamp(56px,7vw,110px)}
+.scene .art{margin-left:-12%}.scene .say{position:relative;z-index:1}.scene p{font-size:clamp(18px,1.5vw,21px);color:#c3d1e7;margin:18px 0 0;max-width:40ch}.scene .small{font-size:16px;color:var(--sub)}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--ice);font-weight:700}
+.scene .phone{position:absolute;left:calc(53% - 90px);bottom:-10px;width:168px;border:4px solid #0b101a;border-radius:24px;box-shadow:0 18px 50px #000b,0 0 0 1px #8496ad;rotate:4deg;transition:rotate .3s,scale .3s}.phone img{display:block;width:100%;height:auto}.scene .phone:hover{rotate:0deg;scale:1.06}
+.scene:has(.phone){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.scene:has(.phone) .say{padding-left:44px}
+.flip .art{order:2;margin:0 -12% 0 0}.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.dreamer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,48px);margin-top:clamp(56px,7vw,110px);border-radius:26px;overflow:hidden;background:linear-gradient(100deg,#02071a 40%,#1c1440);box-shadow:0 0 0 1px #38406e;transition:box-shadow .25s}.dreamer[hidden]{display:none}
+.dreamer:hover{box-shadow:0 0 0 2px #ff86d3}.dreamer img{display:block;width:100%;height:100%;object-fit:cover}.dreamer>div{padding:32px 32px 32px 0}.dreamer small{color:#ffc56b;font-size:16px;font-weight:700}.dreamer h2{font-size:clamp(32px,3.8vw,54px);margin:6px 0 10px}.dreamer p{color:#d5dcf3;font-size:19px;margin:0 0 16px;max-width:34ch}.dreamer b{color:#ffa6df}
+.fair{padding-block:clamp(48px,6vw,88px)}.fair h2{font-size:clamp(34px,4.2vw,60px)}.fair a{color:var(--ice);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.fair dl{margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(32px,5vw,80px)}.fair dt{font:600 25px/1.2 'Clash Display',Satoshi,sans-serif}.fair dd{margin:10px 0 0;color:#c3d1e7;font-size:18px;max-width:56ch}
+@media(prefers-reduced-motion:no-preference){.team img{animation:bob 7s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}}
+@media(max-width:920px){.open,.scene,.scene:has(.phone),.flip,.dreamer,.jobtop{grid-template-columns:minmax(0,1fr)}.open{padding-block:26px 10px;min-height:0}.team{margin:0 -14%}.scene .art,.flip .art{order:-1;margin:0 -12%}.scene:has(.phone) .say{padding-left:0}.scene .phone{position:static;order:3;margin:26px auto 0;width:min(70%,260px);rotate:0deg}.dreamer>div{padding:0 24px 28px}}
+@media(max-width:570px){.open .actions{gap:16px}.open p{margin:14px 0 20px}.team{margin:0 -20%}}
+.hero:has(.open){background:radial-gradient(ellipse 60% 90% at 70% 50%,#0b1c38,transparent 90%)}.hero:has(.open):before{display:none}.team img{mix-blend-mode:normal}
+main{overflow-x:clip}
+#replay{padding-top:clamp(24px,4vh,50px);scroll-margin-top:0}
+#replay .jobtop{grid-template-columns:1fr 1fr;align-items:center;gap:16px 4%;margin-bottom:20px}
+#job-title{font-size:clamp(32px,4.05vw,56px);margin:0}
+.ask{max-width:48ch}.ask small{display:block;color:#ffcf7e;font-weight:700;font-size:16px;margin-bottom:5px}.ask p{line-height:1.35;text-wrap:pretty}
+.journey{position:relative;isolation:isolate;--size:clamp(130px,min(14vw,20vh),202px);--row:calc(var(--size) + 100px);--gap:60px;--leg:calc(100% - var(--size));--gold:#ffca68;--red:#ff8488;--mint:#85f7ca}
+.journey ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(var(--row),auto) auto auto;text-align:center}
+.journey li{margin:0;padding:0;position:relative;line-height:1.3}
+.journey .judge{grid-area:3/3}.journey .tester{grid-area:3/2}.journey .release{grid-area:3/1}
+.journey .artwork{position:relative;height:var(--size);margin-bottom:6px}
+.journey img{display:block;width:var(--size);height:var(--size);margin:auto;mix-blend-mode:lighten;mask-image:radial-gradient(ellipse 61% 61% at center,#000 78%,transparent 98%)}
+.journey b{font:600 clamp(20px,1.75vw,25px)/1.15 'Clash Display',Satoshi,sans-serif;letter-spacing:-.015em}
+.journey time{margin-left:6px;color:#adbfd6;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.journey p{font-size:clamp(16px,1.25vw,18px);line-height:1.35;max-width:min(29ch,91%);margin:5px auto 0;text-wrap:balance}
+.critic strong{color:var(--red)}.release strong{color:var(--gold)}
+.journey .rewrite{grid-column:1/-1;min-height:var(--gap);display:flex;align-items:center;justify-content:center;gap:14px;font-size:18px;color:#e4ecff}
+.rewrite strong,.rewrite time{color:var(--mint)}
+.rewrite:before,.rewrite:after{content:'';height:1px;background:linear-gradient(90deg,transparent,#497678);width:12%}.rewrite:after{rotate:180deg}
+.artwork svg{position:absolute;overflow:visible;top:22%;height:55%;width:var(--leg);left:calc(50% + var(--size)/2);pointer-events:none;color:var(--gold);filter:drop-shadow(0 0 5px currentColor)}
+.artwork path{fill:none;stroke:currentColor;stroke-width:1.7;vector-effect:non-scaling-stroke;marker-end:url(#tip);stroke-linecap:round;stroke-dasharray:1 5}
+.artwork .back,.tester .send,.judge .send{left:auto;right:calc(50% + var(--size)/2)}
+.artwork .back{color:var(--red);top:32%}.back path{stroke-dasharray:none;stroke-width:2;marker-end:url(#ret)}
+.artwork .turn{height:calc(var(--row) + var(--gap));top:50%;width:calc(var(--leg)/1.6)}
+.letter{display:none;position:absolute;top:0;left:0;pointer-events:none;width:42px;z-index:3;line-height:0;color:#ffb836;filter:drop-shadow(0 0 10px currentColor)}
+.letter svg{width:100%}.letter.returning{color:#ff545d}.letter.revised{color:#25dca0}
+@media(min-width:701px) and (max-width:960px){.journey{--row:calc(var(--size) + 112px)}.journey p{max-width:95%}.journey .artwork .turn{left:95%;width:14%}.journey .rewrite{font-size:16px;gap:9px}.rewrite:before,.rewrite:after{width:6%}.ask p{font-size:16px}}
+@media(max-width:700px){
+ #replay .jobtop{display:block;margin-bottom:14px}.ask{margin-top:14px}.ask small{font-size:14px;margin-bottom:3px}.ask p{font-size:16px}
+ .journey{--size:clamp(76px,22vw,105px);--space:17px;--gap:58px;max-width:510px;margin:auto}
+ .journey ol{display:block;text-align:left}.journey .station{display:grid;grid-template-columns:var(--size) 1fr;align-items:center;gap:14px;min-height:var(--size);margin-left:10px}
+ .journey .station+.station{margin-top:var(--space)}.journey .artwork{height:100%;margin:0;display:flex;align-items:center}
+ .journey p{font-size:16px;line-height:1.28;margin:2px 0 0;max-width:none;text-wrap:pretty}.journey b{font-size:20px}.journey time{font-size:13px}
+ .journey .rewrite{margin:5px 0 5px calc(var(--size) + 24px);align-items:flex-start;flex-direction:column;gap:2px;font-size:16px}.journey .rewrite time{margin-left:0}.rewrite:before,.rewrite:after{display:none}
+ .journey .artwork svg{display:none}.journey .artwork .down,.journey .artwork .up{display:block;top:82%;left:32%;width:36%;height:calc(36% + var(--space))}
+ .journey .artwork .up{color:var(--red);width:32%;left:-23%;top:-61%;height:calc(100% + var(--space))}.up path{stroke-width:2;marker-end:url(#ret);stroke-dasharray:none}
+ .journey .critic .artwork .down{height:calc(36% + var(--gap) + 10px)}.letter{width:29px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .journey.play img,.journey.play .rewrite,.journey.play .artwork svg{transition:opacity .36s,transform .36s}
+ .journey.play .waiting img{opacity:.29;transform:scale(.92)}.journey.play .waiting.rewrite{opacity:.15}
+ .journey.play .artwork svg:not(.lit){opacity:.2}.journey.play .speaking img{transform:scale(1.075) translateY(-2px);filter:drop-shadow(0 0 14px #ffbd4c36)}
+ .journey.play .critic.speaking img{filter:drop-shadow(0 0 16px #ff575777)}.journey.play .critic.speaking strong{color:#ff9a94;text-shadow:0 0 20px #ff6565}
+ .journey.play .speaking b{color:#ffdb96}.journey.play .speaking.rewrite{color:white;text-shadow:0 0 12px #57fcbe77}
+}
+.down,.up{display:none}
+.journey marker path{stroke:none}#tip path{fill:#ffcc71}#ret path{fill:#ff8084}
+@media(max-width:700px){
+ #replay{padding-top:10px}#replay .jobtop{margin-bottom:9px}.ask{margin-top:9px}
+ .journey{--size:clamp(73px,19.5vw,100px);--space:12px;--gap:57px}
+ .journey .station{margin-left:17px;gap:10px}.journey .rewrite{margin-left:calc(var(--size) + 27px)}
+ .journey .artwork .up{left:-20%;top:-58%}.letter{width:26px}
+ .journey .artwork .down{top:88%;height:calc(24% + var(--space))}
+ .journey .critic .artwork .down{height:calc(24% + var(--gap) + 10px)}
+}
+@media(min-width:701px) and (max-width:960px){.journey .artwork .turn{left:84%;width:23%}}
+
 </style>
 </head>
 <body id="top">
@@ -233,42 +316,98 @@ html:has(.trail:not([hidden])){scroll-padding-top:calc(var(--top) + 67px)}
 <div class="trail" hidden><nav class="wrap" aria-label="Current feature"><a href="#overview">← All features</a><span aria-hidden="true">/</span><strong aria-current="page"></strong></nav></div>
 </header>
 <main>
-<div class="hero"><div class="wrap intro">
-<h1 class="nick">Watch the work. <span>Hear the answer.</span></h1>
-<figure class="pair"><div class="devices"><a class="zoom" href="images/shots/full/3d-avatar-chat.webp" aria-label="Enlarge: 3D avatar beside a bot’s tool calls and reply in chat"><img src="images/shots/view/3d-avatar-chat-1600.webp" srcset="images/shots/view/3d-avatar-chat-800.webp 800w, images/shots/view/3d-avatar-chat-1600.webp 1568w" sizes="(min-width:1100px) 800px, 100vw" width="1568" height="979" alt="3D avatar beside a bot’s tool calls and reply in chat" fetchpriority="high" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a><a class="zoom" href="images/shots/full/iphone-chat.webp" aria-label="Enlarge: Chat and a live tool call on iPhone"><img src="images/shots/full/iphone-chat.webp" width="721" height="1568" alt="Chat and a live tool call on iPhone" fetchpriority="high" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a></div><figcaption><a href="#voice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg> Explore Voice &amp; calls →</a></figcaption></figure>
-<p>BawtHub is a local web UI for AI agents and chat. See every command your bots run while they run it, on your desktop or your phone, then hear the reply out loud. Use a Claude or ChatGPT plan, API keys, or local models.</p>
-<div class="actions"><a class="btn main" href="#overview">All features <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/bawthub/bawthub">GitHub ↗</a></div>
+<div class="hero homepart"><div class="wrap names">
+<h1><span>Tell Snark what you want.</span> <span>Sparky builds it.</span> <span>Keel checks it.</span></h1>
+<div class="pitch"><p>You don’t copy and paste between sessions. They hand the work to each other by name, and send it back when it isn’t right.</p>
+<div class="actions"><a class="btn main" href="#install">Install</a><a href="#replay">Watch a real job</a><a href="https://github.com/bawthub/bawthub">GitHub ↗</a></div><p class="plan">Runs on your own computer, with the Claude or ChatGPT plan you already pay for.</p></div>
+<div class="crew" role="img" aria-label="Four code windows. One is gray and empty. The other three belong to Snark, a pink creature, Sparky, a blue one handing Snark a page of code, and Keel, an orange one checking code with a magnifying glass."><div class="strip"><img class="dim" src="images/home/4999ab76.webp" alt=""><img class="lit" src="images/home/4999ab76.webp" alt=""><b class="tab" style="left:26.55%;--i:0"><em>Snark</em></b><b class="tab" style="left:52.150000000000006%;--i:1"><em>Sparky</em></b><b class="tab" style="left:76.95%;--i:2"><em>Keel</em></b></div></div>
+<div class="open listen"><div class="hear"><button type="button" class="hearbtn" aria-label="Hear Snark answer, 20 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5v14l11-7z"/><path class="stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<div class="hearsay"><b>Hear Snark answer</b><p class="line" aria-hidden="true">Why did the installer choose my site’s name for me?</p><p class="full">Snark says: That’s a bug: the installer does have a question for picking the name, but the Windows version skips it and grabs a random one, and Sparky is fixing that for the next release. You can change yours now in Settings, under Updates, in the Address section, and the old address will forward to the new one. You’d just have to add your passkey again afterward.</p></div>
+<i class="fill" aria-hidden="true"></i></div>
+<p class="hearnote">A real reply from December 22, in the voice every new install starts with. BawtHub makes it on your own computer.</p></div>
 </div></div>
-<section class="wrap talk" aria-labelledby="talk-title">
+<section class="wrap job homepart" id="replay" aria-labelledby="job-title">
+  <div class="jobtop">
+    <h2 id="job-title">How six bots fixed one bug</h2>
+    <div class="ask"><small>December 22, 2026 · 3:21 PM</small><p>I asked Snark why the Windows installer chose my site’s name for me.</p></div>
+  </div>
+  <div class="journey">
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+      <marker id="tip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 L9 5 1 9 3 5Z" fill="#ffcc71"/></marker>
+      <marker id="ret" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 L9 5 1 9 3 5Z" fill="#ff8084"/></marker>
+    </defs></svg>
+    <ol role="list">
+      <li class="station leader"><div class="artwork"><img src="images/home/55c39cb9.webp" alt=""><svg aria-hidden="true" class="down" viewBox="0 0 30 60" preserveAspectRatio="none"><path d="M15 6 Q23 28 15 54"/></svg>
+        <svg aria-hidden="true" class="send" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M4 62 Q80 -10 194 50"/></svg>
+      </div><div><b>Snark</b> <time>3:22 PM</time><p>Spots the bug and asks Sparky to fix it.</p></div></li>
+      <li class="station builder"><div class="artwork"><img src="images/home/7c1e584d.webp" alt=""><svg aria-hidden="true" class="down" viewBox="0 0 30 60" preserveAspectRatio="none"><path d="M15 6 Q23 28 15 54"/></svg>
+        <svg aria-hidden="true" class="send" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M4 46 Q99 -12 194 40"/></svg>
+      </div><div><b>Sparky</b> <time>6:49 PM</time><p>Fixes it, finds a second bug and asks Keel to check the fix.</p></div></li>
+      <li class="station critic"><div class="artwork"><img src="images/home/2131fa1d.webp" alt=""><svg aria-hidden="true" class="down" viewBox="0 0 30 60" preserveAspectRatio="none"><path d="M15 6 Q23 28 15 54"/></svg><svg aria-hidden="true" class="up" viewBox="0 0 30 100" preserveAspectRatio="none"><path d="M29 97 C0 80 0 20 29 4"/></svg>
+        <svg aria-hidden="true" class="back" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M196 54 Q112 118 5 63"/></svg>
+        <svg aria-hidden="true" class="turn" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M5 6 C106 37 106 163 5 194"/></svg>
+      </div><div><b>Keel</b> <time>6:50 PM</time><p><strong>Sends it back.</strong> The fix could skip a safety check.</p></div></li>
+      <li class="rewrite"><time>6:58 PM</time> <span>Sparky rewrites the check. <strong>Keel approves.</strong></span></li>
+      <li class="station judge"><div class="artwork"><img src="images/home/feb74ebd.webp" alt=""><svg aria-hidden="true" class="down" viewBox="0 0 30 60" preserveAspectRatio="none"><path d="M15 6 Q23 28 15 54"/></svg>
+        <svg aria-hidden="true" class="send" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M196 56 Q90 118 6 44"/></svg>
+      </div><div><b>Gavel</b> <time>7:07 PM</time><p>Adds the fix to the installer.</p></div></li>
+      <li class="station tester"><div class="artwork"><img src="images/home/cbe33cfc.webp" alt=""><svg aria-hidden="true" class="down" viewBox="0 0 30 60" preserveAspectRatio="none"><path d="M15 6 Q23 28 15 54"/></svg>
+        <svg aria-hidden="true" class="send" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M196 52 Q90 -9 6 56"/></svg>
+      </div><div><b>Nova</b> <time>8:13 PM</time><p>Tries a fresh Windows install. It passes.</p></div></li>
+      <li class="station release"><div class="artwork"><img src="images/home/95a5a0e9.webp" alt=""></div><div><b>Rook</b> <time>12:24 AM</time><p>Confirms the fix is live in <strong>v0.1.221.</strong></p></div></li>
+    </ol>
+    <div class="letter" aria-hidden="true"><svg viewBox="0 0 44 36"><path fill="currentColor" stroke="#fff1bf" stroke-width="1.4" d="M8 3Q22 6 42 3L35 32Q18 35 2 32Z"/><path d="M14 12L33 12M12 18H31M11 24H24" fill="none" stroke="#fffce4" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+  </div>
+<div class="moves"><h3>What starts the next step</h3><p>A bot gets a prompt when something happens: a review comes back, a test finishes, a fix goes in. When Keel sent this fix back, Sparky had already stopped working. The review woke it five seconds later, and nobody had to carry the message over. Building, checking and testing all move that way. Only the public release waits, because ours goes out at night.</p></div>
+</section>
+<section class="wrap talk why homepart" aria-labelledby="talk-title">
 <div><h2 id="talk-title">Why I built it</h2>
-<blockquote><p>Half the time I didn’t know what my AI tools were doing. That’s frustrating when you’re an experienced developer.</p>
+<blockquote><p>I was the one carrying messages between my agents. A session ran out of context, so I copied the prompt into the next one. That shouldn’t be my job.</p>
+<p>Half the time I didn’t know what my AI tools were doing. That’s frustrating when you’re an experienced developer.</p>
 <p>I want to see what’s happening, not have my hand held by hiding the details.</p></blockquote></div>
-<figure><a class="zoom" href="images/shots/full/watch-work.webp" aria-label="Enlarge: a bot’s tool calls"><img class="work" src="images/shots/full/watch-work.webp" srcset="images/shots/view/watch-work-800.webp 800w, images/shots/full/watch-work.webp 1467w" sizes="(min-width:921px) 50vw, 740px" width="1467" height="1041" alt="A bot’s tool calls listed in order, with the commands it ran, their output, times and token counts" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
+<figure><a class="zoom" href="images/shots/full/watch-work.webp" aria-label="Enlarge: a bot’s tool calls"><img class="work" src="images/shots/full/watch-work.webp" srcset="images/shots/view/watch-work-800.webp 800w, images/shots/full/watch-work.webp 1467w" sizes="(min-width:921px) 50vw, 740px" width="1467" height="1041" alt="A bot’s tool calls listed in order, with the commands it ran, their output, times and token counts"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
 <figcaption>A bot working on this page: each command, what came back, how long it took and the tokens it used.</figcaption></figure>
-<div class="both"><div class="bothtext"><h2>Shut the laptop. Keep going.</h2>
-<blockquote><p>The hardest part to build was the streaming. Everything a bot does goes live to every screen you have open, and the phone gets the same detail as the desktop.</p>
-<p>A desktop gives you room to dig in, review and flip between things. Once the work is moving, you don’t have to stay there. Pick up your phone, start a voice call, give feedback and hear the answers without a keyboard.</p>
-<p>Most tools I’ve tried give you a cut-down phone app that shows even less, because streaming that much to a phone is hard. This one doesn’t.</p></blockquote></div>
-<div class="twoup"><a class="zoom" href="images/shots/full/same-chat-desktop.webp" aria-label="Enlarge: a chat on a desktop"><img src="images/shots/full/same-chat-desktop.webp" srcset="images/shots/view/same-chat-desktop-800.webp 800w, images/shots/full/same-chat-desktop.webp 1424w" sizes="(min-width:921px) 42vw, 100vw" width="1424" height="1568" alt="A chat on a desktop: every tool call the bot made, then its reply with a play bar" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
-<a class="zoom" href="images/shots/full/same-chat-phone.webp" aria-label="Enlarge: the same chat on a phone"><img src="images/shots/full/same-chat-phone.webp" width="721" height="1568" alt="The same chat on a phone, with the same tool calls, and the reply being read aloud" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a><p class="cap">The same chat on a desktop and a phone. The phone is reading the reply out loud. BawtHub has to be running on a computer that stays on.</p></div></div>
-<div><h2>Type when you’re ready</h2>
+</section>
+<section class="wrap said homepart" aria-labelledby="said-title"><div class="head2"><h2 id="said-title">What they said to get it fixed</h2><p>These are real lines from that job. Keel was still called Codex then. The bots pass work to each other by name inside BawtHub, and you can read all of it.</p></div><ul role="list"><li><img src="images/home/55c39cb9.webp" alt=""><div><b>Snark</b> <time>3:22 PM</time><p>Sparky is fixing that for the next release.</p></div></li><li><img src="images/home/7c1e584d.webp" alt=""><div><b>Sparky</b> <time>6:51 PM</time><p>Codex is right. I’ll make it per request instead.</p></div></li><li><img src="images/home/2131fa1d.webp" alt=""><div><b>Keel</b> <time>6:58 PM</time><p>Relied on Sparky’s nine passing exposure tests.</p></div></li></ul></section>
+<section class="wrap proof homepart" aria-labelledby="proof-title"><div><h2 id="proof-title">See the code they changed</h2><p>A coding job ends in changes you can read, line by line, on a big screen or your phone. This one is 28 files across nine commits.</p><a class="more" href="#tasks">How jobs and code work →</a></div>
+<a class="zoom" href="images/shots/full/tasks-commits.png" aria-label="Enlarge: the changed files of one job"><img src="images/home/244d5d76.webp" width="1600" height="1009" alt="The changed files of one job, with removed lines in red and added lines in green"></a></section>
+<section class="wrap scene homepart" aria-labelledby="ham-title"><div class="art"><img src="images/home/hammock.webp" width="1536" height="1024" alt="Snark in a hammock at night with headphones and a phone. Light flows up to the phone from a closed laptop on the ground" loading="lazy"></div>
+<div class="say"><h2 id="ham-title">Check on the work from your phone</h2><p>The work keeps running and your phone shows all of it, live. Type, call, or put your headphones on and have the answer read to you.</p><p class="small">BawtHub has to be on a computer that stays on.</p><a class="more" href="#voice">Voice and calls →</a></div>
+<a class="zoom phone" href="images/shots/full/same-chat-phone.webp" aria-label="Enlarge: a chat on an iPhone"><img src="images/shots/full/same-chat-phone.webp" width="721" height="1568" alt="A bot’s chat on an iPhone, with each command it ran and its reply being read out loud" loading="lazy"></a></section>
+<section class="wrap scene flip homepart" aria-labelledby="arc-title"><div class="art"><img src="images/home/archive.webp" width="1536" height="1024" alt="The blue creature on a ladder pulls one glowing card from a giant wall of drawers while Snark holds the ladder" loading="lazy"></div>
+<div class="say"><h2 id="arc-title">They can look up why.</h2><p>Every job keeps its story: what I asked for, what was tried and what went wrong. A bot that has never seen the problem can look it up before it starts.</p><p class="small">3,637 jobs on file on December 21, 2026.</p><a class="more" href="context">How they remember →</a></div></section>
+<section class="wrap talk homepart" aria-labelledby="type-title">
+<div><h2 id="type-title">Type when you’re ready</h2>
 <blockquote><p>Speaking puts you on the spot to string every thought together without a pause. When I type, I can stop and think, and piece together a better prompt.</p>
 <p>Then I listen to the reply. My brain is always moving faster than it can read, and hearing it keeps me at the pace of the words. That’s how I chat with my bots most of the day.</p>
 </blockquote></div>
 <figure><a class="zoom" href="images/shots/full/type-and-listen.webp" aria-label="Enlarge: a long typed message below a spoken reply"><img src="images/shots/full/type-and-listen.webp" srcset="images/shots/view/type-and-listen-800.webp 800w, images/shots/full/type-and-listen.webp 1480w" sizes="(min-width:921px) 50vw, 100vw" width="1480" height="684" alt="A long message typed in the message box, below a bot’s reply with a play bar for the spoken version" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
 <figcaption>Type as much as you want before you send it. The play bar is the bot’s spoken reply.</figcaption></figure>
 <ul><li><h3>No microphone needed</h3><p>Good for an office or a noisy room. Type, put your headphones on and listen.</p></li>
-<li><h3>Or just talk</h3><p>Dictate a message or start a hands-free call, face to face with a 3D avatar.</p></li>
+<li><h3>Or just talk</h3><p>Dictate a message or start a hands-free call.</p></li>
 <li><h3>The voice doesn’t use your tokens</h3><p>Speech runs on your own computer unless you pick a cloud voice. The bot’s answer still uses the model you chose.</p></li></ul>
 </section>
-<section class="ctx" aria-labelledby="ctx-title"><div class="wrap">
-<h2 id="ctx-title">Start a fresh session without losing the thread</h2>
-<p class="say">AI models reread the whole conversation with every message, so long sessions get slow and expensive. BawtHub keeps the history itself, starts a clean session before the old one fills up, and brings along what the bot needs.</p>
-<dl><div><dt>One real agent session, nearly full</dt><dd>204k tokens</dd><i style="--w:100%"></i></div>
-<div><dt>The same conversation, after a fresh start</dt><dd>13.5k tokens</dd><i style="--w:6.6%"></i></div></dl>
-<p class="src">Context as BawtHub showed it on December 21, 2026, before and after one <code>/new</code>. The agent’s own tools and standing instructions come on top: its first request was 50.5k in all.</p>
+<section class="ctx homepart" aria-labelledby="ctx-title"><div class="wrap">
+<h2 id="ctx-title"><code>/new</code> is free and instant</h2>
+<p class="say">When a session fills up, most coding agents compact it: the whole conversation goes back to the model to be summarized. You wait, and you pay for it. BawtHub already keeps your chat with each bot as one long history across all its sessions, so <code>/new</code> builds the fresh start straight from that. Your agent’s model isn’t called at all.</p>
+<dl><div><dt>Compacting a long session</dt><dd>49 seconds</dd><i style="--w:100%"></i></div>
+<div><dt>Starting fresh with <code>/new</code></dt><dd>0.7 seconds</dd><i style="--w:1.4%"></i></div></dl>
+<p class="src">Typical times for our own agents, December 13 to 27, 2026. One of them went from 374k tokens to 14.7k of recent chat and skills. Its tools and standing instructions come on top, so its next message was 55.1k in all.</p>
 <div class="go"><a class="btn main" href="context">See how it works</a><a href="context#away">What a break costs</a><a href="context#recall">Switch bots without starting over</a><a href="context#day">One agent’s whole day</a></div>
-</div></section>
+</div></section><section class="wrap costs homepart" aria-labelledby="usage-title"><div class="spend" id="usage"><h2 id="usage-title">See what each model, bot and task costs</h2><p>BawtHub adds up the tokens behind each task, so you can see what a piece of work used and which bot used it. The Usage page splits the total by model, account and bot.</p>
+<figure><picture><source media="(max-width:779px)" srcset="images/shots/view/usage-month-phone.webp" width="724" height="1062"><img src="images/shots/full/usage-month.webp" width="1600" height="1742" alt="The Usage page for November 24 to December 23, 2026: $254.05 in API charges and $13,780.16 estimated for subscriptions, split by model, by account and by bot" loading="lazy" decoding="async"></picture>
+<ol><li><b>$193</b>Get finished work to me faster, with a release every day</li><li><b>$189</b>Run that daily release</li><li><b>$136</b>Move every bot’s skills into one private store</li><li><b>$104</b>Build the Android app</li></ol>
+<figcaption>One month of building BawtHub, November 24 to December 23, 2026: 1,359 tasks. API charges came to $254. The $13,780 is what the subscription work would have cost at API prices, not what I paid.</figcaption></figure>
+<ul><li><b>46 billion</b>tokens read from November 6 to December 23, 2026, 95% of them from cache</li><li><b>176 million</b>tokens written in the same seven weeks</li><li><b>445,000</b>calls to AI models in the same seven weeks</li><li><b>954,000</b>tool calls from June 3 to December 23, 2026</li></ul></div>
+<a class="more" href="#tasks-correlate-cost">See one task’s cost →</a></section>
+<section class="wrap fair homepart" aria-labelledby="fair-title"><h2 id="fair-title">What I’d ask if I were you</h2>
+<dl><div><dt>Do they get it wrong?</dt><dd>Yes. On December 22, 54 of 172 reviews sent the work back. That’s why one bot builds, a different one checks, and another decides when it goes in.</dd></div>
+<div><dt>What have they built?</dt><dd>This. The bots work on BawtHub itself every day: the app, the phone app, the installer and this page. <a href="how-it-was-built">The whole history is here</a>, flops included.</dd></div>
+<div><dt>What does it cost?</dt><dd>BawtHub is free for noncommercial use. You bring a Claude or ChatGPT plan, API keys or a model on your own computer. Running a team this hard uses a lot: one month of mine was worth about $14,000 at API prices. Most of it ran on subscriptions, so that isn’t what I paid. <a href="#usage">See the receipts</a>.</dd></div>
+<div><dt>Can they break things?</dt><dd>They run real commands, and by default they don’t ask first. You can make them stop and ask before the ones that worry you. <a href="#control">How that works</a>.</dd></div>
+<div><dt>Do I need a whole team?</dt><dd>No. One bot and a chat works fine. Add a second when you want someone to check the first.</dd></div>
+<div><dt>What do I need to run it?</dt><dd>A Windows, Mac or Linux computer that stays on, and one command to install it. <a href="#install">Install BawtHub</a>.</dd></div></dl></section>
+
 <section class="wrap" id="overview" tabindex="-1" aria-labelledby="overview-title"><h2 id="overview-title">All features</h2>
 <p class="asof">The numbers in the feature screenshots and captions are from our own install on December 21, 2026, unless they give another date.</p>
 <ul>
@@ -327,7 +466,6 @@ html:has(.trail:not([hidden])){scroll-padding-top:calc(var(--top) + 67px)}
 <figcaption><h3>Find a voice you like, or clone one</h3><p>Hear a voice read your own line before you add it. Or upload a short recording and Pocket TTS clones it on your processor, with no graphics card.</p><details><summary>On this screen</summary><p><strong>Settings › Voices</strong> A new install starts with three voices that need no graphics card. On December 21, 2026, this one had 33, and a catalog of 1,045 more. What you can use depends on your setup: Moshi voices need an NVIDIA GPU, Azure and Grok need a key and send the text to that service, and the Pocket recordings need cloning turned on. To turn cloning on, an admin accepts the model’s terms on Hugging Face and adds a free access token. The WAV recording stays on your computer, and BawtHub asks you to confirm you have permission to use the voice.</p></details></figcaption></figure>
 <figure id="moshi-voice-mixer"><a class="zoom" href="images/shots/full/moshi-voice-mixer.png" aria-label="Enlarge: Blend voices into a new one"><img src="images/shots/view/moshi-voice-mixer-1600.webp" srcset="images/shots/view/moshi-voice-mixer-800.webp 800w, images/shots/view/moshi-voice-mixer-1600.webp 1600w" sizes="(min-width:1100px) 510px, (min-width:780px) 47vw, 100vw" width="1600" height="996" alt="Blend voices into a new one" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
 <figcaption><h3>Blend voices into a new one</h3><p>Mix two or three voices with sliders, listen, and save the result.</p><details><summary>On this screen</summary><p><strong>Settings › Voice mixer</strong> Two voices mixed 60/40, with a line of text to try it on. Saved mixes are on the left with what went into each. The BawtHub Female and Male voices were made this way. The mixer works with Moshi voices, so it needs an NVIDIA GPU here or on another machine you run.</p></details></figcaption></figure></div>
-<p class="face"><b>Want a face to go with the voice?</b> Give any bot a 3D avatar whose mouth moves as it speaks. <a href="desktop-avatar">See the desktop companion</a></p>
 <div class="pager"><a href="#models">← Previous</a><a href="#screens">Desktop &amp; mobile →</a></div></section>
 <section class="chapter" tabindex="-1" id="screens" aria-labelledby="screens-title">
 <div class="counter">Feature 03 / 10</div>
@@ -351,7 +489,7 @@ html:has(.trail:not([hidden])){scroll-padding-top:calc(var(--top) + 67px)}
 <section class="chapter" tabindex="-1" id="chat" aria-labelledby="chat-title">
 <div class="counter">Feature 05 / 10</div>
 <h2 id="chat-title">One ongoing chat per bot</h2><p>Each bot has one chat that keeps going. The agent sessions behind it change; the chat you scroll back through doesn’t. When a coding agent’s session is getting full, your next message starts a fresh one with your recent messages.</p>
-<div class="callout"><h3>How BawtHub handles context</h3><p>Why long chats get slow and expensive, and how a bot starts fresh without losing the thread. One real session went from 204k tokens to 13.5k.</p><p><a class="btn main" href="context">See how it works</a></p></div>
+<div class="callout"><h3>How BawtHub handles context</h3><p>Why long chats get slow and expensive, and how a bot starts fresh without losing the thread. One real session went from 374k tokens to 14.7k.</p><p><a class="btn main" href="context">See how it works</a></p></div>
 <div class="grid"><figure id="chat-timeline"><a class="zoom" href="images/shots/full/chat-timeline.png" aria-label="Enlarge: Jump back to an earlier conversation"><img src="images/shots/view/chat-timeline-1600.webp" srcset="images/shots/view/chat-timeline-800.webp 800w, images/shots/view/chat-timeline-1600.webp 1600w" sizes="(min-width:1100px) 510px, (min-width:780px) 47vw, 100vw" width="1600" height="1019" alt="Jump back to an earlier conversation" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
 <figcaption><h3>Jump back to an earlier conversation</h3><p>Use the timeline to find an earlier exchange without scrolling through the whole chat.</p><details><summary>On this screen</summary><p><strong>Chat › Timeline</strong> The dots on the left mark earlier activity. The highlighted entry shows the time and what the conversation was about. Choose an entry to jump to that point in the same chat, even after the agent has started a new session.</p></details></figcaption></figure>
 <figure id="bots-context-control"><a class="zoom" href="images/shots/full/bots-context-control.png" aria-label="Enlarge: Decide what a fresh session remembers"><img src="images/shots/view/bots-context-control-1600.webp" srcset="images/shots/view/bots-context-control-800.webp 800w, images/shots/view/bots-context-control-1600.webp 1600w" sizes="(min-width:1100px) 510px, (min-width:780px) 47vw, 100vw" width="1600" height="1257" alt="Decide what a fresh session remembers" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
@@ -383,11 +521,6 @@ html:has(.trail:not([hidden])){scroll-padding-top:calc(var(--top) + 67px)}
 <figure id="tasks-for-everything"><a class="zoom" href="images/shots/full/tasks-for-everything.png" aria-label="Enlarge: Look up old work"><img src="images/shots/view/tasks-for-everything-1600.webp" srcset="images/shots/view/tasks-for-everything-800.webp 800w, images/shots/view/tasks-for-everything-1600.webp 1600w" sizes="(min-width:1100px) 510px, (min-width:780px) 47vw, 100vw" width="1600" height="1022" alt="Look up old work" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
 <figcaption><h3>Look up old work</h3><p>Months later you can still find what was asked for, who did it and how it ended.</p><details><summary>On this screen</summary><p><strong>Tasks › All Tasks</strong> 3,637 tasks from March to December 21, 2026, open and closed, most of them from building BawtHub. Search by name, number, project or bot, filter and sort any column, and choose which columns to show. The page opens on unfinished tasks; this view has all of them. On a phone it becomes a list of cards.</p></details></figcaption></figure>
 </div>
-<div class="spend" id="usage"><h3>Every task has a price tag</h3><p>Most companies get one giant AI bill. I get a receipt for every task.</p>
-<figure><picture><source media="(max-width:779px)" srcset="images/shots/view/cost-month-phone.webp" width="555" height="256"><img src="images/shots/full/cost-month.webp" width="1568" height="958" alt="The Weekly Retro page for November 24 to December 23: $10,065.47 at API prices, 24 billion tokens, 1,357 tasks, with the cost of each bot and each task listed below" loading="lazy" decoding="async"></picture>
-<ol><li><b>$193</b>Get finished work to me faster, with a release every day</li><li><b>$187</b>Run that daily release</li><li><b>$136</b>Move every bot’s skills into one private store</li><li><b>$105</b>Build the male and female avatars</li><li><b>$103</b>Build the Android app</li></ol>
-<figcaption>One month of building BawtHub, November 24 to December 23, 2026: 1,357 tasks, about $10,000 at API prices. That’s what the usage is worth, not what I paid.</figcaption></figure>
-<ul><li><b>46 billion</b>tokens read from November 6 to December 23, 2026, 95% of them from cache</li><li><b>176 million</b>tokens written in the same seven weeks</li><li><b>445,000</b>calls to AI models in the same seven weeks</li><li><b>954,000</b>tool calls from June 3 to December 23, 2026</li></ul></div>
 <div class="grid"><figure id="tasks-correlate-cost"><a class="zoom" href="images/shots/full/tasks-correlate-cost.png" aria-label="Enlarge: See what a task used"><img src="images/shots/view/tasks-correlate-cost-1600.webp" srcset="images/shots/view/tasks-correlate-cost-800.webp 800w, images/shots/view/tasks-correlate-cost-1600.webp 1600w" sizes="(min-width:1100px) 510px, (min-width:780px) 47vw, 100vw" width="1600" height="1230" alt="See what a task used" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
 <figcaption><h3>See what a task used</h3><p>Know which bot used the tokens on one piece of work.</p><details><summary>On this screen</summary><p><strong>Tasks › a task › Cost &amp; process retro</strong> Forty-seven turns and 434 model requests by several bots, split by bot and by role, as of December 21, 2026. The $17.97 is what the measured turns would cost at API prices. It is a comparison, not a bill, and four turns could not be priced. The page marks what it couldn’t measure instead of showing zero.</p></details></figcaption></figure>
 <figure id="tasks-track-every-change"><a class="zoom" href="images/shots/full/tasks-track-every-change.png" aria-label="Enlarge: See what a task really changed"><img src="images/shots/view/tasks-track-every-change-1600.webp" srcset="images/shots/view/tasks-track-every-change-800.webp 800w, images/shots/view/tasks-track-every-change-1600.webp 1600w" sizes="(min-width:1100px) 510px, (min-width:780px) 47vw, 100vw" width="1600" height="1325" alt="See what a task really changed" loading="lazy" decoding="async"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span></a>
@@ -474,7 +607,8 @@ function navigate(hash = location.hash) {
   const active = target.closest('.chapter');
   const install = target.closest('#install');
   const home = !active && !install;
-  one('.hero').hidden = one('.talk').hidden = one('.ctx').hidden = one('#overview').hidden = !home;
+  one('#overview').hidden = !home;
+  for (const part of all('.homepart')) part.hidden = !home;
   one('.tour').hidden = !active;
   one('#install').hidden = Boolean(active);
   for (const section of chapters) section.hidden = section !== active;
@@ -570,5 +704,125 @@ for (const b of all('[data-copy]')) b.onclick = async () => {
 };
 
 </script>
-</body>
+<script>
+(() => {
+  const scene = document.querySelector('.journey');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!scene || still.matches || !('IntersectionObserver' in window)) return;
+  const letter = scene.querySelector('.letter');
+  const cast = [...scene.querySelectorAll('li')];
+  const routes = ['.leader .send','.builder .send','.critic .back','.critic .turn','.judge .send','.tester .send'];
+  const narrow = ['.leader .down','.builder .down','.critic .up','.critic .down','.judge .down','.tester .down'];
+  const beats = [ // start, speaker, path, delay, flight duration
+    [0,0,0,760,850],[1610,1,1,850,830],[3290,2,2,600,1420],
+    [5310,1,1,460,880],[6650,3,3,800,1000],[8450,4,4,580,860],
+    [9890,5,5,640,860],[11390,6,null,0,0]
+  ];
+  let start, previous=-1;
+  function finish(){
+    scene.classList.remove('play');
+    letter.style.display='none';
+    cast.forEach(c=>c.classList.remove('speaking','waiting'));
+  }
+  function frame(now){
+    start ??= now;
+    const ms=now-start;
+    if (ms>=12500 || still.matches || !scene.offsetWidth) return finish();
+    let i=beats.length-1;
+    while(ms<beats[i][0]) --i;
+    const [at,who,leg,delay,duration]=beats[i];
+    if (i!==previous){
+      previous=i;
+      cast.forEach((c,j)=>{
+        c.classList.toggle('speaking',j===who);
+        c.classList.toggle('waiting', j > (i===3?2:who));
+      });
+    }
+    if (leg===null || ms-at<delay) letter.style.display='none';
+    else {
+      const trail=scene.querySelector((innerWidth<=700?narrow:routes)[leg]);
+      trail.classList.add('lit');
+      const path=trail.firstElementChild;
+      const u=(ms-at-delay)/duration;
+      const q=0.5-0.5*Math.cos(Math.PI*u);
+      const pos=path.getPointAtLength(path.getTotalLength()*q).matrixTransform(path.getScreenCTM());
+      const box=scene.getBoundingClientRect();
+      letter.className='letter'+(i===2?' returning':i===3?' revised':'');
+      letter.style.display='block';
+      letter.style.transform=`translate(${pos.x-box.x}px,${pos.y-box.y}px) translate(-50%,-50%) rotate(${Math.sin(u*6)*16}deg) scale(${.72+.43*Math.sin(u*Math.PI)})`;
+    }
+    requestAnimationFrame(frame);
+  }
+  const observer=new IntersectionObserver(([entry])=>{
+    if(entry.intersectionRatio<.35) return;
+    observer.disconnect();
+    if(still.matches) return;
+    scene.classList.add('play');
+    requestAnimationFrame(frame);
+  },{threshold:.35});
+  observer.observe(scene);
+})();
+</script><style>.open .hear{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;max-width:34rem;margin-top:26px;padding:14px 18px 14px 14px;border:1px solid #35557a;border-radius:16px;background:#0d1c31;overflow:hidden}
+.hearbtn{width:60px;height:60px;border-radius:50%;border:0;background:var(--ice);color:#06202a;display:grid;place-items:center;cursor:pointer;padding:0}
+.hearbtn:hover{background:#9af0fb}.hearbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hearbtn svg{width:30px;height:30px;fill:currentColor}.hearbtn .stop,.hear.on .hearbtn .go{display:none}.hear.on .hearbtn .stop{display:block}
+.hearsay b{display:block;font:600 20px/1.2 'Clash Display',Satoshi,sans-serif}
+.open .hearsay .line{margin:4px 0 0;font-size:17px;line-height:1.4;height:2.8em;max-width:none;color:#c3d1e7;display:flex;align-items:center}
+.hear.on .line{color:var(--ink)}
+.hearsay .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.hear .fill{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ice);transform:scaleX(var(--p,0));transform-origin:left}
+.open .hearnote{font-size:15px;line-height:1.4;margin:10px 0 0;max-width:34rem;color:#9fb1c8}
+@media(max-width:700px){.open .hear{gap:12px;padding:12px;margin-top:18px}.hearbtn{width:54px;height:54px}.open .hearsay .line{font-size:16px;height:4.2em;align-items:flex-start}}
+@media(min-width:701px) and (max-width:1150px){.open .hearsay .line{height:4.2em;font-size:16px;align-items:flex-start}}
+.hearbtn svg path{fill:#06202a;stroke:none}
+</style>
+<script>(() => {
+  const box = document.querySelector('.hear');
+  const btn = box.querySelector('button'), line = box.querySelector('.line'), idle = line.textContent;
+  const said = [ // seconds into the clip, words on screen
+    [0,'“That’s a bug: the installer does have a question for picking the name,'],
+    [3.7,'but the Windows version skips it and grabs a random one,'],
+    [7.35,'and Sparky is fixing that for the next release.'],
+    [10.3,'You can change yours now in Settings, under Updates, in the Address section,'],
+    [14.65,'and the old address will forward to the new one.'],
+    [17.65,'You’d just have to add your passkey again afterward.”']
+  ];
+  const audio = new Audio(); audio.preload = 'none'; audio.src = 'images/home/2b00089b.mp3';
+  function show(){
+    if (audio.paused) return;
+    if (audio.duration) box.style.setProperty('--p', audio.currentTime / audio.duration);
+    const now = said.filter(s => s[0] <= audio.currentTime).pop();
+    if (now && line.textContent !== now[1]) line.textContent = now[1];
+    requestAnimationFrame(show);
+  }
+  function set(on){ box.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Pause Snark' : 'Hear Snark answer, 20 seconds'); }
+  btn.addEventListener('click', () => audio.paused ? audio.play().catch(() => { line.textContent = 'The sound didn’t load. Try again.'; }) : audio.pause());
+  audio.addEventListener('play', () => { set(true); show(); });
+  audio.addEventListener('pause', () => set(false));
+  audio.addEventListener('ended', () => { set(false); audio.currentTime = 0; line.textContent = idle; box.style.setProperty('--p', 0); });
+})();
+</script><style>
+.costs{padding-top:clamp(56px,7vw,110px)}.costs h2{font-size:clamp(34px,4.2vw,60px);line-height:1.05;margin:0 0 14px}.costs .spend{margin-top:0}.costs .more{display:inline-block;margin-top:24px}
+.ctx h2 code{font:inherit;color:#62e8fa;background:none;padding:0;border:0}
+.names h1 span{display:block;color:inherit}.names h1{align-self:center}@media(max-width:600px){.names h1{font-size:7.3vw}}
+.moves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px 4%;margin-top:40px;padding-top:26px;border-top:1px solid var(--edge)}.moves h3{margin:0;font-size:clamp(22px,1.9vw,28px);line-height:1.15}.moves p{margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:#c3d1e7;max-width:62ch}
+@media(max-width:860px){.moves{grid-template-columns:minmax(0,1fr);margin-top:26px}}
+.names{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 clamp(28px,4vw,72px);align-items:center;padding-block:34px 40px}
+.names h1{font-size:clamp(34px,3.65vw,56px);line-height:1.02}.pitch p{font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:#c3d1e7;margin:0 0 12px;max-width:46ch}.pitch .actions{display:flex;flex-wrap:wrap;margin-top:18px}
+.pitch .plan{margin:14px 0 0;font-size:16px;color:var(--sub);max-width:none}
+.crew{grid-column:1/-1;margin-top:20px;overflow:hidden;container-type:inline-size}.strip{position:relative;aspect-ratio:1536/570}
+.strip img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:lighten}.dim{filter:grayscale(1) brightness(.42)}
+.tab{position:absolute;top:5.6%;height:5.2%;display:grid;align-items:center;font:600 1.45cqw/1 Satoshi,sans-serif;color:#fff}.tab>*{grid-area:1/1;font-style:normal}.tab i{font-family:var(--mono);font-weight:400;color:#8f9bad}
+.tab:has(em) i{opacity:0}
+@media(prefers-reduced-motion:no-preference){.lit{animation:lit 2.6s .9s both cubic-bezier(.6,0,.3,1)}@keyframes lit{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.tab:has(em) i{animation:off .3s calc(.9s + var(--i)*.62s) both}.tab em{animation:on .4s calc(1s + var(--i)*.62s) both}@keyframes off{from{opacity:1}to{opacity:0}}@keyframes on{from{opacity:0}to{opacity:1}}}
+.open.listen{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,34rem) minmax(0,1fr);gap:0 28px;align-items:center;min-height:0;padding:22px 0 0}.open.listen .hear{margin:0;width:100%}.open.listen .hearnote{margin:0}
+.said,.proof{padding-top:clamp(56px,7vw,110px)}.said h2,.proof h2{font-size:clamp(34px,4.2vw,60px);line-height:1.05}
+.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(28px,4vw,72px);align-items:end}.head2 p,.proof p{font-size:clamp(18px,1.5vw,21px);color:#c3d1e7;max-width:44ch}
+.said ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3vw,48px)}.said li img{width:120px;height:auto;display:block;mix-blend-mode:lighten;margin:0 0 6px -10px}
+.said b{font:600 22px/1.2 'Clash Display',Satoshi,sans-serif}.said time{color:var(--sub);font-size:15px;margin-left:6px}.said li p{font-size:20px;line-height:1.4;margin-top:6px}.said li .num{font:15px/1.5 var(--mono);color:#8c99ac;margin-top:12px}.said .num span{color:#b3bfd0}.said .num span:after{content:':'}
+.proof{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px clamp(28px,4vw,64px);align-items:center}.proof p{margin:18px 0}.proof img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--edge)}
+@media(max-width:860px){.names,.head2,.proof,.open.listen{grid-template-columns:minmax(0,1fr)}.names{padding-block:22px 28px}.names h1{margin-bottom:14px}.open.listen .hearnote{margin-top:10px}.said ul{grid-template-columns:minmax(0,1fr);gap:22px}.said li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px}.said li img{width:84px;margin:0}}
+@media(max-width:600px){.strip{width:178%;margin-left:-33.5%}.tab{font-size:2.9cqw}}
+</style></body>
 </html>
