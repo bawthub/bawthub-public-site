@@ -15,6 +15,12 @@ One line is covered in each of `regex-approvals`, `bot-profiles` and `turn-logs`
 
 ## Top of the page
 
+### Home, the main picture (`home-top`)
+
+- **Where:** Home
+- **Why and what:** The first thing on the page: the real Home screen, full width.
+- **On screen:** Captured December 28, 2026. The bots, 22 things to look at, recent tasks, plan limits and API credit are real, from the installation this site is built on. The development labels are hidden. `home-top-phone` is the same screen on a phone, cut off after the third row of the list.
+
 ### Home (`homepage`)
 
 - **Where:** Home

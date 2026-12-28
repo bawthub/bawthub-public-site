@@ -302,7 +302,16 @@ main{overflow-x:clip}
  .journey .critic .artwork .down{height:calc(24% + var(--gap) + 10px)}
 }
 @media(min-width:701px) and (max-width:960px){.journey .artwork .turn{left:84%;width:23%}}
-
+.newtop{text-align:center}
+.newtop .wrap{position:relative;z-index:1;padding-block:30px 34px}
+.newtop h1{font-size:clamp(33px,3.9vw,60px);line-height:1.04}
+.newtop .sub{max-width:74ch;margin:12px auto 0;font-size:18px;line-height:1.45;color:#c3d1e7}
+.newtop .actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px;margin:16px 0 24px}
+.newtop .zoom{border-radius:14px;box-shadow:0 0 0 1px #3a6796,0 0 90px #2a7cff40}
+.newtop .plan{margin:16px auto 0}
+.crewh{margin-bottom:12px;font-size:clamp(28px,3.2vw,48px)}
+.crewh span{display:block}
+@media(max-width:600px){.newtop{text-align:left}.newtop .wrap{padding-block:20px 24px}.newtop .actions{justify-content:flex-start;gap:16px;margin:14px 0 18px}.newtop .sub{font-size:17px}}
 </style>
 </head>
 <body id="top">
@@ -316,10 +325,14 @@ main{overflow-x:clip}
 <div class="trail" hidden><nav class="wrap" aria-label="Current feature"><a href="#overview">← All features</a><span aria-hidden="true">/</span><strong aria-current="page"></strong></nav></div>
 </header>
 <main>
-<div class="hero homepart"><div class="wrap names">
-<h1><span>Tell Snark what you want.</span> <span>Sparky builds it.</span> <span>Keel checks it.</span></h1>
-<div class="pitch"><p>You don’t copy and paste between sessions. They hand the work to each other by name, and send it back when it isn’t right.</p>
-<div class="actions"><a class="btn main" href="#install">Install</a><a href="#replay">Watch a real job</a><a href="https://github.com/bawthub/bawthub">GitHub ↗</a></div><p class="plan">Runs on your own computer, with the Claude or ChatGPT plan you already pay for.</p></div>
+<div class="hero homepart newtop"><div class="wrap">
+<h1>Your own AI team, on your own hardware.</h1>
+<p class="sub">A web app you install on your own computer and open from any device. Your chats, memory and files are saved there, not in some company’s cloud.</p>
+<div class="actions"><a class="btn main" href="#install">Install</a><a href="#replay">Watch a real job</a><a href="https://github.com/bawthub/bawthub">GitHub ↗</a></div>
+<a class="zoom" href="images/shots/full/home-top.png" aria-label="Enlarge: Home in BawtHub"><picture><source media="(max-width:600px)" srcset="images/shots/view/home-top-phone.webp" width="1170" height="1787"><img src="images/shots/view/home-top-1600.webp" srcset="images/shots/view/home-top-1600.webp 1600w, images/shots/view/home-top-2880.webp 2880w" sizes="(min-width:1467px) 1320px, 90vw" width="1600" height="1000" fetchpriority="high" alt="Home: your bots, tasks and plan limits"></picture></a>
+<p class="plan">Use the Claude or ChatGPT plan you already pay for, and those messages go to them. Or run a local model.</p></div></div>
+<div class="hero homepart"><div class="wrap names"><h2 class="crewh"><span>Tell Snark what you want.</span> <span>Sparky builds it.</span> <span>Keel checks it.</span></h2>
+<div class="pitch"><p>For coding, each bot is a lasting teammate with its own name, job and chat. They hand work to each other, send it back when it isn’t right, and you can open any of their chats and read along.</p></div>
 <div class="crew" role="img" aria-label="Four code windows. One is gray and empty. The other three belong to Snark, a pink creature, Sparky, a blue one handing Snark a page of code, and Keel, an orange one checking code with a magnifying glass."><div class="strip"><img class="dim" src="images/home/4999ab76.webp" alt=""><img class="lit" src="images/home/4999ab76.webp" alt=""><b class="tab" style="left:26.55%;--i:0"><em>Snark</em></b><b class="tab" style="left:52.150000000000006%;--i:1"><em>Sparky</em></b><b class="tab" style="left:76.95%;--i:2"><em>Keel</em></b></div></div>
 <div class="open listen"><div class="hear"><button type="button" class="hearbtn" aria-label="Hear Snark answer, 20 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5v14l11-7z"/><path class="stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
 <div class="hearsay"><b>Hear Snark answer</b><p class="line" aria-hidden="true">Why did the installer choose my site’s name for me?</p><p class="full">Snark says: That’s a bug: the installer does have a question for picking the name, but the Windows version skips it and grabs a random one, and Sparky is fixing that for the next release. You can change yours now in Settings, under Updates, in the Address section, and the old address will forward to the new one. You’d just have to add your passkey again afterward.</p></div>
