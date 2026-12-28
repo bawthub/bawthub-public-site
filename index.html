@@ -19,7 +19,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/images/app-icon-192.png">
 <link rel="apple-touch-icon" href="/images/app-icon.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=clash-display@500,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#f5f8ff;--sub:#aebdd2;--ice:#62e5f6;--edge:#243349;--paper:#080f1c;--mono:'SF Mono','Cascadia Code',Consolas,monospace;--top:74px;scroll-padding-top:calc(var(--top) + 18px)}
@@ -55,7 +56,7 @@ a[aria-current],a[aria-current] svg{color:var(--ice);background:#102b3a}
 .hero{overflow:clip;position:relative;background:radial-gradient(ellipse 55% 100% at 77% 44%,#153c70 0%,#0d203c 50%,transparent 92%),linear-gradient(125deg,#0a1425,transparent 65%);border-bottom:1px solid var(--edge)}
 .hero:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(#81d3ff40 1px,transparent 1.2px) 50% 50% / 22px 22px;mask-image:linear-gradient(110deg,transparent 24%,black 72%,transparent)}
 .intro{position:relative;display:grid;grid-template-columns:37% 1fr;align-items:center;gap:4%;padding-block:clamp(52px,5vw,80px)}
-h1,h2{font-family:'Clash Display',Satoshi,'Segoe UI',sans-serif;line-height:1.05;font-weight:600;letter-spacing:-.032em;text-wrap:balance}
+h1,h2{font-family:'Clash Display',Satoshi,'Segoe UI',sans-serif;line-height:1.05;font-weight:600;letter-spacing:-.03em;word-spacing:.1em;text-wrap:balance}
 h1{font-size:clamp(44px,4.62vw,70px)}
 h1 span{color:var(--ice)}
 .intro>p{font-size:clamp(18px,1.5vw,21px);max-width:39ch;color:#c3d1e7;margin:22px 0 30px}
@@ -850,5 +851,6 @@ for (const b of all('[data-copy]')) b.onclick = async () => {
 .proof{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px clamp(28px,4vw,64px);align-items:center}.proof p{margin:18px 0}.proof img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--edge)}
 @media(max-width:860px){.names,.head2,.proof,.open.listen{grid-template-columns:minmax(0,1fr)}.names{padding-block:22px 28px}.names h1{margin-bottom:14px}.open.listen .hearnote{margin-top:10px}.said ul{grid-template-columns:minmax(0,1fr);gap:22px}.said li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px}.said li img{width:84px;margin:0}}
 @media(max-width:600px){.strip{width:133%;margin-left:-33%}.tab{font-size:2.9cqw}.fair dl{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:570px){h2:not(.crewh){font-size:min(34px,7.9vw)}.newtop h1{font-size:min(33px,8.4vw)}}
 </style></body>
 </html>
