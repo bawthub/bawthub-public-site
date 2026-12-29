@@ -1,0 +1,7 @@
+{
+  // How Cloudflare publishes the site: every push to main runs `wrangler deploy`.
+  "name": "bawthub-public-site",
+  "compatibility_date": "2026-12-17",
+  "build": { "command": "node scripts/fetch-fonts.mjs" },
+  "assets": { "directory": "." }
+}
