@@ -19,8 +19,7 @@ const FONTS = [
   ["satoshi-700.woff2", "353a7fbfb4475f0c31470a7449226006cb64211c71055ca9db860a8acdaa9f68",
     "https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2"],
 ];
-// fonts/ only until every page has moved to webfonts/.
-const folders = ["../webfonts/", "../fonts/"].map((path) => new URL(path, import.meta.url));
+const folder = new URL("../webfonts/", import.meta.url);
 
 /** The live site first, so Fontshare being down can't stop a publish. */
 async function download(name, sha256, origin) {
@@ -32,9 +31,6 @@ async function download(name, sha256, origin) {
   throw new Error(`${name}: no source has the expected file`);
 }
 
-for (const folder of folders) await mkdir(folder, { recursive: true });
-for (const [name, sha256, origin] of FONTS) {
-  const data = await download(name, sha256, origin);
-  for (const folder of folders) await writeFile(new URL(name, folder), data);
-}
+await mkdir(folder, { recursive: true });
+for (const [name, sha256, origin] of FONTS) await writeFile(new URL(name, folder), await download(name, sha256, origin));
 console.log(`webfonts/: ${FONTS.length} files`);
