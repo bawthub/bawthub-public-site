@@ -1,13 +1,12 @@
-// Puts the site's fonts in fonts/. Cloudflare runs this on every publish (see
+// Puts the site's fonts in webfonts/. Cloudflare runs this on every publish (see
 // wrangler.jsonc); run `node scripts/fetch-fonts.mjs` once to see them locally.
 //
 // Clash Display and Satoshi use the ITF Free Font License: a site may host them
 // for itself, but they may not be handed out through a repository. This one is
-// public, so fonts/ is never committed.
+// public, so webfonts/ is never committed.
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 
-// To change a file, give it a new name: browsers keep fonts for a year (_headers).
 const FONTS = [
   ["clash-display-500.woff2", "6de911fc824613ef7325c617b359262bedba2dd6499e7e93794fc9414ca24960",
     "https://cdn.fontshare.com/wf/2GQIT54GKQY3JRFTSHS4ARTRNRQISSAA/3CIP5EBHRRHE5FVQU3VFROPUERNDSTDF/JTSL5QESUXATU47LCPUNHZQBDDIWDOSW.woff2"],
@@ -20,11 +19,12 @@ const FONTS = [
   ["satoshi-700.woff2", "353a7fbfb4475f0c31470a7449226006cb64211c71055ca9db860a8acdaa9f68",
     "https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2"],
 ];
-const folder = new URL("../fonts/", import.meta.url);
+// fonts/ only until every page has moved to webfonts/.
+const folders = ["../webfonts/", "../fonts/"].map((path) => new URL(path, import.meta.url));
 
 /** The live site first, so Fontshare being down can't stop a publish. */
 async function download(name, sha256, origin) {
-  for (const url of [`https://bawthub.com/fonts/${name}`, origin]) {
+  for (const url of [`https://bawthub.com/webfonts/${name}`, origin]) {
     const data = await fetch(url, { signal: AbortSignal.timeout(20_000) })
       .then(async (r) => (r.ok ? Buffer.from(await r.arrayBuffer()) : null), () => null);
     if (data && createHash("sha256").update(data).digest("hex") === sha256) return data;
@@ -32,6 +32,9 @@ async function download(name, sha256, origin) {
   throw new Error(`${name}: no source has the expected file`);
 }
 
-await mkdir(folder, { recursive: true });
-for (const [name, sha256, origin] of FONTS) await writeFile(new URL(name, folder), await download(name, sha256, origin));
-console.log(`fonts/: ${FONTS.length} files`);
+for (const folder of folders) await mkdir(folder, { recursive: true });
+for (const [name, sha256, origin] of FONTS) {
+  const data = await download(name, sha256, origin);
+  for (const folder of folders) await writeFile(new URL(name, folder), data);
+}
+console.log(`webfonts/: ${FONTS.length} files`);

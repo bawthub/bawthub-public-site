@@ -14,7 +14,7 @@ Never edit `sitemap.xml`: each push to `main` rebuilds it from the pages here, d
 
 Deployed via Cloudflare Pages. Push to `main` → site rebuilds automatically.
 
-Each publish first runs `scripts/fetch-fonts.mjs` (set in `wrangler.jsonc`), which puts the fonts in `fonts/`. Their license lets the site host them but not this public repository, so `fonts/` is never committed. Run the script once to see the right lettering locally.
+Each publish first runs `scripts/fetch-fonts.mjs` (set in `wrangler.jsonc`), which puts the fonts in `webfonts/`. Their license lets the site host them but not this public repository, so `webfonts/` is never committed. Run the script once to see the right lettering locally.
 
 ```bash
 git push bawthub main

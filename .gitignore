@@ -7,4 +7,5 @@ node_modules/
 
 # Font files, fetched on publish: scripts/fetch-fonts.mjs says why
 /fonts/
+/webfonts/
 .wrangler/
