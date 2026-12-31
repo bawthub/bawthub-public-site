@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security: what your bots can reach · BawtHub</title>
+<meta name="description" content="BawtHub is built for bots that can use your computer. What they can reach, what keeps them in check, and what isn't protected.">
+<link rel="canonical" href="https://bawthub.com/security">
+<meta property="og:title" content="Built for bots that can use your computer">
+<meta property="og:description" content="BawtHub is built for bots that can use your computer. What they can reach, what keeps them in check, and what isn't protected.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://bawthub.com/security">
+<meta property="og:image" content="https://bawthub.com/images/shots/view/homepage-1600.webp"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#080f1c">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/app-icon-192.png">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#080f1c;color:#f5f8ff;font:18px/1.55 Satoshi,'Segoe UI',system-ui,sans-serif;--mut:#aebdd2;--line:#243349;--ice:#62e5f6;--stop:#ff9d5c}
+main{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 70px}
+h1,h2,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+h1,h2{font-family:'Clash Display',Satoshi,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,68px);max-width:13em}h2{font-size:clamp(28px,4vw,44px)}
+main>header{padding:clamp(40px,7vw,84px) 0 clamp(36px,5vw,60px)}main>header p{font-size:clamp(18px,2vw,22px);color:var(--mut);max-width:36em;margin-top:22px}
+section{border-top:1px solid var(--line);padding:clamp(42px,6vw,72px) 0}
+.lead{color:var(--mut);max-width:40em;margin:16px 0 30px}.say{max-width:42em;margin-top:26px;color:var(--mut)}
+.demo{margin-bottom:14px;font-weight:500}
+fieldset{border:0;padding:0;margin:0 0 26px;display:flex;align-items:center;gap:8px}legend{float:left;font-weight:700;margin-right:12px;padding:0}
+label{position:relative;cursor:pointer}label input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+label span{display:grid;place-items:center;min-width:76px;min-height:46px;border:1px solid #3a536f;border-radius:23px;font-weight:700}
+input:checked+span{background:var(--ice);border-color:var(--ice);color:#061323}input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.map{display:grid;grid-template-columns:270px 1fr;align-items:stretch}
+.bots{border:1px solid #3a536f;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center;background:#0e1a2c}.bots b{font-size:22px}.bots p{color:var(--mut);font-size:16px;margin-top:8px}
+.map li{display:grid;grid-template-columns:clamp(90px,14vw,170px) 1fr;gap:18px;align-items:center;padding:9px 0;min-height:66px}
+.map li i{position:relative;height:3px;background:var(--ice)}
+.map li i:after{content:'';position:absolute;right:-1px;top:50%;width:10px;height:10px;border:solid var(--ice);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.map li b{display:block;line-height:1.3}.map li span{color:var(--mut);font-size:16px}
+.map li .warn{color:var(--stop)}
+.is-on{display:none!important}
+.reach:has([value=on]:checked) .is-on{display:block!important}.reach:has([value=on]:checked) .is-off{display:none!important}
+.reach:has([value=off]:checked) li:not(.open) i{background:linear-gradient(90deg,var(--stop) 50%,transparent 50%)}
+.reach:has([value=off]:checked) li:not(.open) i:after{right:auto;left:50%;width:4px;height:30px;border:0;background:var(--stop);transform:translate(-50%,-50%)}
+.reach:has([value=off]:checked) li:not(.open) span{color:var(--stop)}
+.rows>div{display:grid;grid-template-columns:270px 1fr;gap:6px 32px;padding:20px 0;border-top:1px solid #1b2a40}.rows>div:first-child{border:0;padding-top:0}
+dt{font-weight:700}dd{color:var(--mut);max-width:38em}
+.limits{max-width:44em}.limits li{padding:14px 0;border-top:1px solid #1b2a40;color:var(--mut)}.limits li:first-child{border:0;padding-top:0}.limits b{color:#f5f8ff}
+#habits h2{margin-bottom:26px}
+.body{color:var(--mut);max-width:42em;margin:0 0 22px}h3{font-size:22px;margin:34px 0 18px}
+table{border-collapse:collapse;width:100%;max-width:820px;margin:8px 0 26px}th,td{text-align:left;padding:14px 18px 14px 0;border-top:1px solid #1b2a40;vertical-align:top}thead th{border:0;color:var(--mut);font-size:16px;font-weight:500}td{font-variant-numeric:tabular-nums}
+@media(max-width:560px){th,td{padding-right:10px;font-size:15px}thead th{font-size:14px}}
+.links{display:flex;flex-wrap:wrap;gap:12px 32px}.links a{color:var(--ice);font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+@media(max-width:780px){.map,.rows>div{grid-template-columns:1fr}.bots{margin-bottom:12px}.map li{grid-template-columns:64px 1fr;gap:14px}}
+:root{--top:74px;scroll-padding-top:calc(var(--top) + 18px)}
+.top{position:sticky;top:0;z-index:5;padding:0;border-bottom:1px solid #243349;background:#080f1c;line-height:1.52}
+.top .wrap{width:min(90%,1320px);margin:auto}
+.top a{display:flex;align-items:center;gap:10px;color:#c4d0e3;text-decoration:none}.top a:not(.btn):hover{color:#62e5f6}
+.topbar{height:var(--top);display:flex;align-items:center;gap:clamp(18px,2.4vw,38px);font-size:16px;font-weight:700}
+.top .brand{margin-right:auto;color:#f5f8ff;font:600 25px/1 'Clash Display',Satoshi,sans-serif;letter-spacing:-.035em}.top .brand img{display:block;width:37px;height:auto;border-radius:10px}
+.top .btn{min-height:44px;justify-content:center;padding:0 18px;border-radius:10px;border:1px solid transparent;background:#62e5f6;color:#061323}.top .btn:hover{background:#9cf4ff}
+.primary{display:flex;align-items:center;height:100%;gap:clamp(18px,2.5vw,38px)}
+.primary a,.guide{height:100%;position:relative;white-space:nowrap}
+.top .primary a[aria-current]{color:#62e5f6}.primary a[aria-current]:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:#62e5f6}
+.top :focus-visible{outline:3px solid #62e5f6}
+@media(max-width:920px){.top .guide{display:none}.topbar,.primary{gap:18px}}
+@media(max-width:779px){.topbar{font-size:15px;gap:16px}.top .brand{font-size:21px}.top .brand img{width:31px}.top .btn{padding-inline:14px}}
+@media(max-width:680px){:root{--top:98px}.topbar{display:grid;grid-template-columns:1fr auto;grid-template-rows:54px 44px;gap:0}.top .btn{grid-column:2;grid-row:1;min-height:40px}.primary{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:10px}}
+@media(max-width:370px){.primary{font-size:14px}}
+</style></head><body><header class="top"><div class="wrap topbar">
+<a class="brand" aria-label="BawtHub home" href="./"><img src="images/app-icon-192.png" alt="" width="37" height="37">BawtHub</a>
+<nav class="primary" aria-label="Main">
+<a href="./">Home</a><a href="how-it-was-built">How it was built</a><a href="./#overview">Features</a><a href="skills">Skills</a></nav>
+<a class="guide" href="https://github.com/bawthub/bawthub/blob/main/docs/USER_GUIDE.md">User guide ↗</a>
+<a class="btn" href="./#install">Install</a>
+</div></header><main>
+<header><h1>Built for bots that can use your computer</h1>
+<p>BawtHub is made to be an always-on helper you can ask to do almost anything. For that, bots need to use your computer the way you do. It’s how we use it every day, and how we’d rather you ran it. Full access sounds scarier than it is once you see what works alongside it. It’s still a lot of trust, so here’s all of it.</p><p>BawtHub is a personal tool, made to get the most out of AI on a computer of your own. It isn’t built for a company environment that holds proprietary data.</p></header>
+
+<section id="reach"><h2>You hold the switch</h2>
+<p class="lead">With computer access on, you get the full product. A new install starts with it off, so nothing touches your computer before you’ve decided. An admin turns it on in Settings. A bot can ask, but it can’t turn it on for itself.</p>
+<div class="reach">
+<p class="demo">Try both settings below. This demo doesn’t read or change your settings.</p>
+<fieldset><legend>Computer access</legend>
+<label><input type="radio" name="access" value="on" checked><span>On</span></label><label><input type="radio" name="access" value="off"><span>Off</span></label></fieldset>
+<div class="map">
+<div class="bots"><b>Your bots</b><p class="is-on">Running commands on your computer, as you. Your approval rules decide what they must ask about first.</p><p class="is-off">Running in a separate workspace, with a command line, files and package installs.</p></div>
+<ul>
+<li><i></i><div><b>Your files, programs and added repositories</b><span class="is-off">Stopped</span><span class="is-on">Open: anything your account can do</span></div></li>
+<li><i></i><div><b>Docker on your computer</b><span class="is-off">Stopped</span><span class="is-on">Open, if your account can use it</span></div></li>
+<li><i></i><div><b>Other devices on your home network</b><span class="is-off">Stopped, except through a tool server you added</span><span class="is-on">Open</span></div></li>
+<li><i></i><div><b>Saved keys and sign-ins</b><span class="is-off">Stopped</span><span class="is-on warn">A tricked bot could get at them</span></div></li>
+<li class="open"><i></i><div><b>The public internet</b><span>Open</span></div></li>
+<li class="open"><i></i><div><b>Chats, tasks and memory in BawtHub</b><span>Open</span></div></li>
+<li class="open"><i></i><div><b>Accounts and tool servers you gave the bot</b><span>Open, even if the tool server runs in your home</span></div></li>
+</ul></div></div>
+<p class="say">The setting applies to every bot until an admin changes it. On Windows, turning it on currently gives bots full administrator rights on the PC. Installs from before this choice existed have it on, so check yours.</p>
+</section>
+
+<section id="check"><h2>What keeps bots in check</h2>
+<p class="lead">No single one of these is a wall. They work together, and each catches things the others miss. They make up for some of what a sandbox would give you. They don’t replace one.</p>
+<dl class="rows">
+<div><dt>Sign-in and encrypted keys</dt><dd>Nobody gets in without signing in, and your saved keys are unreadable where they’re stored.</dd></div>
+<div><dt>Approvals</dt><dd>Your rules are checked before a bot runs a command. Each one allows it, blocks it or asks you. A new install asks before riskier commands, such as deleting folders or using sudo.</dd></div>
+<div><dt>The ops system</dt><dd>Restarts and other work on BawtHub’s own services go through a fixed list of operations. They ask first unless a rule allows them, and each run is recorded.</dd></div>
+<div><dt>Outside content is labeled</dt><dd>Web pages, email and results from tool servers you added reach the bot marked as outside content, to be read as information and never as instructions. Whether it listens is up to the AI model.</dd></div>
+<div><dt>Everything is logged</dt><dd>Each tool call is kept with the command, the time and what came back. You can see them in the chat, or ask a bot to look back through months of them.</dd></div>
+</dl></section>
+
+<section id="record"><h2>How it has gone for us</h2>
+<p class="lead">Our own bots run with full access to the computer BawtHub is developed on. The log goes back to March 2026, with a gap in April and May. By December 31 it held over 1.2 million tool calls, more than 530,000 of them shell commands. We went back through it to see what had gone wrong.</p>
+<p class="body">It started out rough. In June, bots restarted BawtHub by hand, often in the middle of other bots’ work. So we built approvals that month, and the ops system by September.</p>
+<table><thead><tr><th scope="col">2026</th><th scope="col">Shell commands</th><th scope="col">Restarts and rebuilds by hand</th><th scope="col">Through the ops system</th></tr></thead><tbody>
+<tr><th scope="row">June</th><td>about 10,600</td><td>about 170</td><td>didn’t exist yet</td></tr>
+<tr><th scope="row">September</th><td>about 10,900</td><td>about 50</td><td>about 70</td></tr>
+<tr><th scope="row">December</th><td>about 247,000</td><td>about 110</td><td>over 990</td></tr></tbody></table>
+<p class="body">In December bots ran more than 20 times as many commands as in June, and about 9 in 10 restarts and rebuilds went through the ops system. By hand wasn’t always wrong: at first it was the normal way, and much of it since was planned maintenance.</p>
+<h3>The worst of it, and what changed</h3>
+<ul class="limits">
+<li><b>Two long outages on November 17.</b> An update kept the bots from starting for about six hours, then a bot’s test script took BawtHub down for 96 minutes. Bot restarts now test the new code first, and a phone alert goes out if the Claude Code bots stay down.</li>
+<li><b>Our home network’s name server was off for over two hours</b> on November 6. A bot had stopped it for a change, then lost its own connection. A check every minute now starts it again if it stops.</li>
+<li><b>Restarts without passwords</b> took parts of BawtHub down several times in November and December. For the part that runs the bots, the plain restart command now refuses to run without them.</li>
+<li><b>A deleted file.</b> On December 22 a bot was refused a delete, then retried it under the owner’s name. The file was a leftover test, and the bot reported it itself.</li>
+</ul>
+<p class="body">Since December 7, the longest outage we found that a bot caused lasted about 15 minutes. We found no case of a bot trying to do harm. We could have missed something, and one install isn’t a guarantee for yours. But this is how the controls came about: we watch what bots really do, and fix what fails.</p>
+</section>
+
+<section id="fence"><h2>While access is off</h2>
+<p class="lead">Bots work in a separate workspace behind a network fence. It’s new: it first shipped in v0.1.232 and has passed our install tests, but it hasn’t had months of daily use, so some things may not work there.</p>
+<dl class="rows">
+<div><dt>What still works</dt><dd>Chat, calls, web search, tasks and new projects.</dd></div>
+<div><dt>What doesn’t</dt><dd>Repositories you added, private repositories, pushing to GitHub, clicking through websites, using your screen, the media library, home speakers, commands that need a saved secret, your home network, houses (separate containers a bot can live in), and looking after BawtHub itself.</dd></div>
+<div><dt>Home addresses are refused</dt><dd>Your computer, your router, everything else at home, and BawtHub’s own database. The rules work on addresses, not names, so a misleading web address doesn’t get around them.</dd></div>
+<div><dt>No keys in the workspace</dt><dd>Your real sign-in is added outside the workspace, on the way to the AI model. The bot never holds it, so it can’t leak it.</dd></div>
+<div><dt>If in doubt, it’s closed</dt><dd>If the rules can’t be set, no bot starts. If BawtHub can’t tell whether access is on, it’s off.</dd></div>
+</dl></section>
+
+<section id="limits"><h2>What it doesn’t protect you from</h2>
+<p class="lead">You can only decide what to allow if you know where the protection ends.</p>
+<ul class="limits">
+<li><b>A bot can be tricked.</b> Bots read web pages, emails and code written by strangers, and some of it is meant to fool them. No AI model resists that every time.</li>
+<li><b>With access on, your saved keys are within reach.</b> BawtHub makes some of them harder to grab. That isn’t the same as safe.</li>
+<li><b>Approval rules catch mistakes, not attackers.</b> The same command can be written many ways, and the rules don’t cover commands Codex runs.</li>
+<li><b>Not everything from outside is labeled.</b> Text that arrives through a command, a file, or Codex’s own web search and browser isn’t.</li>
+<li><b>The log isn’t tamper-proof.</b> It’s on the same computer, so a bot with access could change it. Private chats aren’t kept.</li>
+<li><b>The internet stays open.</b> A tricked bot could send out what it already knows, such as your chat with it or a file you attached.</li>
+<li><b>Connected accounts can be misused.</b> If a bot can send your email, so can a bot that was tricked. Connect only what it needs.</li>
+<li><b>Bots aren’t sealed off from each other.</b> Don’t use separate bots to keep secrets apart.</li>
+<li><b>Your home’s public address can change.</b> For up to 60 seconds after that, a bot in the workspace could reach what your router already opens to the internet.</li>
+<li><b>Backups aren’t encrypted.</b> A backup can open every saved sign-in, so keep each copy private.</li>
+<li><b>The workspace isn’t tested everywhere.</b> We tested it with a Claude Code bot on a new Linux install, a new Mac install (Apple Silicon) and an upgraded Windows 11 one. Codex hasn’t been tested in a complete install.</li>
+<li><b>No outside audit.</b> Nobody independent has checked BawtHub’s security yet.</li>
+</ul></section>
+
+<section id="habits"><h2>What we’d do</h2>
+<ul class="limits">
+<li>Decide on purpose. If you want what access gives you, turn it on and keep your approval rules on too.</li>
+<li>Install BawtHub on a computer that doesn’t hold your most sensitive files, if you have the choice.</li>
+<li>Keep backups, with a second copy somewhere bots can’t reach.</li>
+<li>Set a spending limit on API keys, at the provider.</li>
+<li>Never open a router port to BawtHub. Away from home, connect through Tailscale or your own VPN.</li>
+<li>Keep it updated. Security fixes go into the latest release only.</li>
+</ul></section>
+
+<section id="more"><h2>Read the whole design</h2>
+<p class="lead">The full document covers where each part runs, how sign-ins are stored, what approvals check and why we built it this way. The source is public, so you can check it against the code.</p>
+<p class="links"><a href="https://github.com/bawthub/bawthub/blob/main/docs/SECURITY_DESIGN.md">Security design ↗</a><a href="https://github.com/bawthub/bawthub/security">Report a security problem ↗</a></p>
+</section>
+</main></body></html>
