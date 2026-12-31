@@ -43,11 +43,11 @@ One line is covered in each of `regex-approvals`, `bot-profiles` and `turn-logs`
 - **Why and what:** You don’t have to take the bot’s word for it. Each card has the reason, the exact command, what came back and how long it took.
 - **On screen:** Tool calls from one reply. The open Bash cards have the command on the left and its output on the right; the others are folded to a line. A card also shows when a command is queued, still running or failed. The token count is the size of the result the model had to read. Raw opens the untouched request and result. You choose how much of a card opens by default.
 
-### See the page it just tested (`chat-shows-playwright-instant-review`)
+### See the page it just tested (`chat-screenshots-side-by-side`)
 
 - **Where:** Chat
 - **Why and what:** Catch a bad layout without opening the page yourself. When a bot checks its work in the browser, its screenshots land in the chat.
-- **On screen:** The bot takes a desktop screenshot, resizes to 390 × 844 and takes a phone one. These are still pictures, not live video; click one to enlarge it. The browser runs on the computer BawtHub is installed on and is part of the normal install. The bar at the bottom shows the bot is still working, with a Stop button.
+- **On screen:** A bot checks two pages of this site at desktop width. Screenshots taken one after another sit two to a row. These are still pictures, not live video; click one to enlarge it. The browser runs on the computer BawtHub is installed on and is part of the normal install. Captured December 31, 2026 on the development version.
 
 ### Find out why it answered that way (`turn-logs`)
 
