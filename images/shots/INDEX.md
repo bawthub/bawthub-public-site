@@ -173,11 +173,11 @@ One line is covered in each of `regex-approvals`, `bot-profiles` and `turn-logs`
 - **Why and what:** Know which bot used the tokens on one piece of work.
 - **On screen:** Forty-seven turns and 434 model requests by several bots, split by bot and by role. The $17.97 is what the measured turns would cost at API prices. It is a comparison, not a bill, and four turns could not be priced. The page marks what it couldn’t measure instead of showing zero.
 
-### See where the usage went (`usage-month`)
+### See where the usage went (`usage-month-dec31`)
 
 - **Where:** Tasks › Usage
 - **Why and what:** See what each model, account and bot used, with real API charges apart from subscription estimates.
-- **On screen:** November 24 to December 23, 2026: $254.05 in API charges, and $13,780.16 of subscription work priced at API rates, which is an estimate and not a bill. Real figures, checked against the database, shown in the live page. Not every bot is included, and turns with no recorded price are not counted. The picture ends partway down the list of bots. Phones get the top of the model list (`usage-month-phone`).
+- **On screen:** December 2 to 31, 2026, 2:35 PM ET: $206.81 in API charges, and $20,077.58 of subscription work priced at API rates, which is an estimate and not a bill. Task work only. Real figures, shown in the live page. Not every bot is included. The picture ends after the daily chart. Phones get the cost and daily cards (`usage-month-dec31-phone`), captured a moment earlier, so its estimate is $3 lower.
 
 ## Decide what needs your OK
 
