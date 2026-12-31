@@ -336,7 +336,7 @@ main{overflow-x:clip}
 <div class="hero homepart"><div class="wrap names"><h2 class="crewh"><span>Tell Snark what you want.</span> <span>Sparky builds it.</span> <span>Keel checks it.</span></h2>
 <div class="pitch"><p>For coding, each bot is a lasting teammate with its own name, job and chat. They hand work to each other, send it back when it isn’t right, and you can open any of their chats and read along.</p></div>
 <div class="crew" role="img" aria-label="Four code windows. One is gray and empty. The other three belong to Snark, a pink creature, Sparky, a blue one handing Snark a page of code, and Keel, an orange one checking code with a magnifying glass."><div class="strip"><img class="dim" src="images/home/4999ab76.webp" alt=""><img class="lit" src="images/home/4999ab76.webp" alt=""><b class="tab" style="left:26.55%;--i:0"><em>Snark</em></b><b class="tab" style="left:52.150000000000006%;--i:1"><em>Sparky</em></b><b class="tab" style="left:76.95%;--i:2"><em>Keel</em></b></div></div>
-<div class="open listen"><div class="hear"><button type="button" class="hearbtn" aria-label="Hear Snark answer, 20 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5v14l11-7z"/><path class="stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<div class="open listen"><div class="hear"><button type="button" class="hearbtn" aria-label="Hear Snark answer, 19 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5v14l11-7z"/><path class="stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
 <div class="hearsay"><b>Hear Snark answer</b><p class="line" aria-hidden="true">Why did the installer choose my site’s name for me?</p><p class="full">Snark says: That’s a bug: the installer does have a question for picking the name, but the Windows version skips it and grabs a random one, and Sparky is fixing that for the next release. You can change yours now in Settings, under Updates, in the Address section, and the old address will forward to the new one. You’d just have to add your passkey again afterward.</p></div>
 <i class="fill" aria-hidden="true"></i></div>
 <p class="hearnote">A real reply from December 22, in the voice every new install starts with. BawtHub makes it on your own computer.</p></div>
@@ -810,13 +810,13 @@ for (const b of all('[data-copy]')) b.onclick = async () => {
   const btn = box.querySelector('button'), line = box.querySelector('.line'), idle = line.textContent;
   const said = [ // seconds into the clip, words on screen
     [0,'“That’s a bug: the installer does have a question for picking the name,'],
-    [3.7,'but the Windows version skips it and grabs a random one,'],
-    [7.35,'and Sparky is fixing that for the next release.'],
-    [10.3,'You can change yours now in Settings, under Updates, in the Address section,'],
-    [14.65,'and the old address will forward to the new one.'],
-    [17.65,'You’d just have to add your passkey again afterward.”']
+    [3.1,'but the Windows version skips it and grabs a random one,'],
+    [5.8,'and Sparky is fixing that for the next release.'],
+    [8.75,'You can change yours now in Settings, under Updates, in the Address section,'],
+    [13.2,'and the old address will forward to the new one.'],
+    [15.85,'You’d just have to add your passkey again afterward.”']
   ];
-  const audio = new Audio(); audio.preload = 'none'; audio.src = 'images/home/2b00089b.mp3';
+  const audio = new Audio(); audio.preload = 'none'; audio.src = 'images/home/681917c0.mp3';
   function show(){
     if (audio.paused) return;
     if (audio.duration) box.style.setProperty('--p', audio.currentTime / audio.duration);
@@ -824,7 +824,7 @@ for (const b of all('[data-copy]')) b.onclick = async () => {
     if (now && line.textContent !== now[1]) line.textContent = now[1];
     requestAnimationFrame(show);
   }
-  function set(on){ box.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Pause Snark' : 'Hear Snark answer, 20 seconds'); }
+  function set(on){ box.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Pause Snark' : 'Hear Snark answer, 19 seconds'); }
   btn.addEventListener('click', () => audio.paused ? audio.play().catch(() => { line.textContent = 'The sound didn’t load. Try again.'; }) : audio.pause());
   audio.addEventListener('play', () => { set(true); show(); });
   audio.addEventListener('pause', () => set(false));
