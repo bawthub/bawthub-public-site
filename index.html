@@ -311,7 +311,8 @@ main{overflow-x:clip}
 .newtop .plan{margin:16px auto 0}
 .crewh{margin-bottom:12px;font-size:clamp(28px,3.2vw,48px)}
 .crewh span{display:block}
-@media(max-width:600px){.newtop{text-align:left}.newtop .wrap{padding-block:20px 24px}.newtop .actions{justify-content:flex-start;gap:16px;margin:14px 0 18px}.newtop .sub{font-size:17px}}
+.newtop .phones{display:none}
+@media(max-width:600px){.newtop{text-align:left}.newtop .wide{display:none}.newtop .phones{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:1px 1px 8px}.newtop .phones .zoom{flex:0 0 82%;scroll-snap-align:start}.newtop .phones img{display:block;width:100%;height:auto}.newtop .wrap{padding-block:20px 24px}.newtop .actions{justify-content:flex-start;gap:16px;margin:14px 0 18px}.newtop .sub{font-size:17px}}
 </style>
 </head>
 <body id="top">
@@ -329,7 +330,8 @@ main{overflow-x:clip}
 <h1>Your own AI team, on your own hardware.</h1>
 <p class="sub">A web app you install on your own computer and open from any device. Your chats, memory and files are saved there, not in some company’s cloud.</p>
 <div class="actions"><a class="btn main" href="#install">Install</a><a href="#replay">Watch a real job</a><a href="https://github.com/bawthub/bawthub">GitHub ↗</a></div>
-<a class="zoom" href="images/shots/full/home-top.png" aria-label="Enlarge: Home in BawtHub"><picture><source media="(max-width:600px)" srcset="images/shots/view/home-top-phone.webp" width="1170" height="1787"><img src="images/shots/view/home-top-1600.webp" srcset="images/shots/view/home-top-1600.webp 1600w, images/shots/view/home-top-2880.webp 2880w" sizes="(min-width:1467px) 1320px, 90vw" width="1600" height="1000" fetchpriority="high" alt="Home: your bots, tasks and plan limits"></picture></a>
+<a class="zoom wide" href="images/shots/full/home-now.png" aria-label="Enlarge: Home in BawtHub"><picture><source media="(max-width:600px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="images/shots/view/home-now.webp" width="1568" height="1415" fetchpriority="high" alt="Home: your bots, recent tasks, questions waiting for you, and plan limits and API credit"></picture></a>
+<div class="phones"><a class="zoom" href="images/shots/full/home-now-phone.webp" aria-label="Enlarge: Home on an iPhone"><img src="images/shots/full/home-now-phone.webp" width="721" height="1568" loading="lazy" alt="Home on an iPhone: ten bots working, and what each task is up to"></a><a class="zoom" href="images/shots/full/home-now-phone-2.webp" aria-label="Enlarge: Home on an iPhone, further down"><img src="images/shots/full/home-now-phone-2.webp" width="721" height="1568" loading="lazy" alt="Further down Home on an iPhone: questions waiting for you and how much of each plan is used"></a></div>
 <p class="plan">Use the Claude or ChatGPT plan you already pay for, and those messages go to them. Or run a local model.</p></div></div>
 <div class="hero homepart"><div class="wrap names"><h2 class="crewh"><span>Tell Snark what you want.</span> <span>Sparky builds it.</span> <span>Keel checks it.</span></h2>
 <div class="pitch"><p>For coding, each bot is a lasting teammate with its own name, job and chat. They hand work to each other, send it back when it isn’t right, and you can open any of their chats and read along.</p></div>
