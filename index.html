@@ -330,8 +330,8 @@ main{overflow-x:clip}
 <h1>Your own AI team, on your own hardware.</h1>
 <p class="sub">A web app you install on your own computer and open from any device. Your chats, memory and files are saved there, not in some company’s cloud.</p>
 <div class="actions"><a class="btn main" href="#install">Install</a><a href="#replay">Watch a real job</a><a href="https://github.com/bawthub/bawthub">GitHub ↗</a></div>
-<a class="zoom wide" href="images/shots/full/home-now.png" aria-label="Enlarge: Home in BawtHub"><picture><source media="(max-width:600px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="images/shots/view/home-now.webp" width="1568" height="1415" fetchpriority="high" alt="Home: your bots, recent tasks, questions waiting for you, and plan limits and API credit"></picture></a>
-<div class="phones"><a class="zoom" href="images/shots/full/home-now-phone.webp" aria-label="Enlarge: Home on an iPhone"><img src="images/shots/full/home-now-phone.webp" width="721" height="1568" loading="lazy" alt="Home on an iPhone: ten bots working, and what each task is up to"></a><a class="zoom" href="images/shots/full/home-now-phone-2.webp" aria-label="Enlarge: Home on an iPhone, further down"><img src="images/shots/full/home-now-phone-2.webp" width="721" height="1568" loading="lazy" alt="Further down Home on an iPhone: questions waiting for you and how much of each plan is used"></a></div>
+<a class="zoom wide" href="images/shots/full/home-now-1.png" aria-label="Enlarge: Home in BawtHub"><picture><source media="(max-width:600px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="images/shots/view/home-now-1.webp" width="1568" height="1415" fetchpriority="high" alt="Home: your bots, recent tasks, questions waiting for you, and plan limits and API credit"></picture></a>
+<div class="phones"><a class="zoom" href="images/shots/full/home-now-phone-a.webp" aria-label="Enlarge: Home on an iPhone"><img src="images/shots/full/home-now-phone-a.webp" width="721" height="1568" loading="lazy" alt="Home on an iPhone: ten bots working, and what each task is up to"></a><a class="zoom" href="images/shots/full/home-now-phone-b.webp" aria-label="Enlarge: Home on an iPhone, further down"><img src="images/shots/full/home-now-phone-b.webp" width="721" height="1568" loading="lazy" alt="Further down Home on an iPhone: questions waiting for you and how much of each plan is used"></a></div>
 <p class="plan">Use the Claude or ChatGPT plan you already pay for, and those messages go to them. Or run a local model.</p></div></div>
 <div class="hero homepart"><div class="wrap names"><h2 class="crewh"><span>Tell Snark what you want.</span> <span>Sparky builds it.</span> <span>Keel checks it.</span></h2>
 <div class="pitch"><p>For coding, each bot is a lasting teammate with its own name, job and chat. They hand work to each other, send it back when it isn’t right, and you can open any of their chats and read along.</p></div>
@@ -419,7 +419,7 @@ main{overflow-x:clip}
 <dl><div><dt>Do they get it wrong?</dt><dd>Yes. On December 22, 54 of 172 reviews sent the work back. That’s why one bot builds, a different one checks, and another decides when it goes in.</dd></div>
 <div><dt>What have they built?</dt><dd>This. The bots work on BawtHub itself every day: the app, the phone app, the installer and this page. <a href="how-it-was-built">The whole history is here</a>, flops included.</dd></div>
 <div><dt>What does it cost?</dt><dd>BawtHub is free for noncommercial use. You bring a Claude or ChatGPT plan, API keys or a model on your own computer. Running a team this hard uses a lot: one month of mine was worth about $14,000 at API prices. Most of it ran on subscriptions, so that isn’t what I paid. <a href="#usage">See the receipts</a>.</dd></div>
-<div><dt>Can they break things?</dt><dd>They run real commands, and by default they don’t ask first. You can make them stop and ask before the ones that worry you. <a href="#control">How that works</a>.</dd></div>
+<div><dt>Can they break things?</dt><dd>On a new install they can’t work on your computer until you turn on computer access. With it on, they run real commands. You can make Claude Code bots stop and ask before the ones that worry you. <a href="#control">How that works</a>.</dd></div>
 <div><dt>Do I need a whole team?</dt><dd>No. One bot and a chat works fine. Add a second when you want someone to check the first.</dd></div>
 <div><dt>What do I need to run it?</dt><dd>A Windows, Mac or Linux computer that stays on, and one command to install it. <a href="#install">Install BawtHub</a>.</dd></div></dl></section>
 
@@ -584,7 +584,7 @@ main{overflow-x:clip}
   <li>Mac needs Docker Desktop. Linux needs Docker Engine with Compose. The Windows script sets up WSL 2 and Docker for you.</li>
   <li>Give Docker at least 4 GB of memory. The normal install, with voice and agent tools, takes about 31 GB of disk space. Chat and bots alone take about 12 GB.</li>
   <li>Local models work through Ollama or llama.cpp, which you set up yourself.</li>
-  <li>The installer gives bots a shell and Docker access on the computer it runs on unless you turn that off, while installing or later.</li>
+  <li>Bots can’t use the computer BawtHub runs on until you turn on computer access. With it on, they can run any command there, including Docker. You can turn it off again in Settings.</li>
   <li>The source is on GitHub and free for noncommercial use.</li>
 </ul>
 <h3 class="sub">What stays on your computer, and what doesn’t</h3>

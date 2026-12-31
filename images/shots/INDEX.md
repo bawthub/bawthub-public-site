@@ -15,11 +15,11 @@ One line is covered in each of `regex-approvals`, `bot-profiles` and `turn-logs`
 
 ## Top of the page
 
-### Home, the main picture (`home-now`)
+### Home, the main picture (`home-now-1`)
 
 - **Where:** Home
 - **Why and what:** The first thing on the page: the real Home screen, full width.
-- **On screen:** Captured December 30, 2026, from the installation this site is built on: twelve bots, eight of them working, recent tasks, three of 20 things to look at, plan limits and API credit. The development labels are removed, the buttons at the top moved into that space, and the last characters of the API keys are covered. On phones the page shows `home-now-phone` and `home-now-phone-2` instead: the same screen on an iPhone minutes later, at the top and scrolled down, with the development labels removed.
+- **On screen:** Captured December 30, 2026, from the installation this site is built on: twelve bots, eight of them working, recent tasks, three of 20 things to look at, plan limits and API credit. Unedited. On phones the page shows `home-now-phone-a` and `home-now-phone-b` instead: the same screen on an iPhone minutes later, at the top and scrolled down.
 
 ### Home (`homepage`)
 
