@@ -137,7 +137,7 @@ table{border-collapse:collapse;width:100%;max-width:820px;margin:8px 0 26px}th,t
 <li><b>Connected accounts can be misused.</b> If a bot can send your email, so can a bot that was tricked. Connect only what it needs.</li>
 <li><b>Bots aren’t sealed off from each other.</b> Don’t use separate bots to keep secrets apart.</li>
 <li><b>Your home’s public address can change.</b> For up to 60 seconds after that, a bot in the workspace could reach what your router already opens to the internet.</li>
-<li><b>Backups aren’t encrypted.</b> A backup can open every saved sign-in, so keep each copy private.</li>
+<li><b>Older backups aren’t encrypted.</b> New ones are, once you’ve saved your recovery file and confirmed it. Backups made before that can still open every saved sign-in, second copies included, so keep them private or delete them. The database copies each update leaves on the computer aren’t encrypted either.</li>
 <li><b>The workspace isn’t tested everywhere.</b> We tested it with a Claude Code bot on a new Linux install, a new Mac install (Apple Silicon) and an upgraded Windows 11 one. Codex hasn’t been tested in a complete install.</li>
 <li><b>No outside audit.</b> Nobody independent has checked BawtHub’s security yet.</li>
 </ul></section>
@@ -147,6 +147,7 @@ table{border-collapse:collapse;width:100%;max-width:820px;margin:8px 0 26px}th,t
 <li>Decide on purpose. If you want what access gives you, turn it on and keep your approval rules on too.</li>
 <li>Install BawtHub on a computer that doesn’t hold your most sensitive files, if you have the choice.</li>
 <li>Keep backups, with a second copy somewhere bots can’t reach.</li>
+<li>Keep your recovery file away from your backups, in a password manager or on a USB drive. If you lose both the file and the computer, nobody can open your encrypted backups.</li>
 <li>Set a spending limit on API keys, at the provider.</li>
 <li>Never open a router port to BawtHub. Away from home, connect through Tailscale or your own VPN.</li>
 <li>Keep it updated. Security fixes go into the latest release only.</li>
